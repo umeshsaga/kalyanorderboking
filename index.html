@@ -709,27 +709,22 @@ function order(){
   var u=getQty(c.querySelector('.unit'));
   var csEl=c.querySelector('.case');
   var cs=csEl?getQty(csEl):0;
-  var _sch=((c.querySelector('.schemeInp')||{}).value||'').trim(); var _schTxt=_sch?' | Scheme: '+_sch:''; if(u>0){ found=true; var a=Math.round(u*rate); tot+=a; units+=u; lines.push('• '+name+' - '+u+' '+(c.getAttribute('data-unitlabel')||'UNIT')+' x Rs '+rate.toFixed(2)+' = Rs '+a+_schTxt); _items.push(name+' - '+u+' '+(c.getAttribute('data-unitlabel')||'UNIT')+' @ '+rate.toFixed(2)+_schTxt); }
-  if(cs>0){ found=true; var b=Math.round(cs*rate*cq); tot+=b; units+=cs*cq; lines.push('• '+name+' - '+cs+' CASE ('+(cs*cq)+' '+(c.getAttribute('data-unitlabel')||'UNIT')+') x Rs '+(rate*cq).toFixed(2)+' = Rs '+b+_schTxt); _items.push(name+' - '+cs+' CASE ('+(cs*cq)+' '+(c.getAttribute('data-unitlabel')||'UNIT')+') @ '+rate.toFixed(2)+_schTxt); }
+  var _sch=((c.querySelector('.schemeInp')||{}).value||'').trim(); var _schTxt=_sch?' | Scheme: '+_sch:''; if(u>0){ found=true; var a=Math.round(u*rate); tot+=a; units+=u; lines.push('• '+name+' - '+u+' '+(c.getAttribute('data-unitlabel')||'UNIT')+' x Rs '+rate.toFixed(2)+' = Rs '+a); _items.push(name+' - '+u+' '+(c.getAttribute('data-unitlabel')||'UNIT')+' @ '+rate.toFixed(2)+_schTxt); }
+  if(cs>0){ found=true; var b=Math.round(cs*rate*cq); tot+=b; units+=cs*cq; lines.push('• '+name+' - '+cs+' CASE ('+(cs*cq)+' '+(c.getAttribute('data-unitlabel')||'UNIT')+') x Rs '+(rate*cq).toFixed(2)+' = Rs '+b); _items.push(name+' - '+cs+' CASE ('+(cs*cq)+' '+(c.getAttribute('data-unitlabel')||'UNIT')+') @ '+rate.toFixed(2)+_schTxt); }
  try{if(u>0||cs>0) decreaseStock(name, u + cs*cq);}catch(e){} });
  if(!found){ alert('Pehle koi item select karo'); return; }
  lines.push(''); lines.push('*Total: Rs '+Math.round(tot)+' | '+units+' Unit*');
  var payType=window._payScreenOpened ? getPayType() : 'udhar';
  var paidAmt=(payType==='part') ? (parseInt((document.getElementById('payAmt')||{}).value||'0')||0) : (payType==='udhar' ? 0 : Math.round(tot));
  if(payType==='part' && (paidAmt<=0 || paidAmt>=Math.round(tot))){ alert('⚠️ Part Payment me 0 se zyada aur Total se kam rakam dalo'); return; }
- lines.push('*Payment Type:* '+(payType==='part'?'PART PAYMENT':payType==='udhar'?'UDHAR (Payment Baad Me)':'FULL PAYMENT'));
- lines.push('*Abhi Mila:* Rs '+paidAmt);
- var payMode=(document.getElementById('payMode')||{}).value||'Cash';
+   var payMode=(document.getElementById('payMode')||{}).value||'Cash';
  var payReceivedBy=(document.getElementById('payReceivedBy')||{}).value||_salesman||'';
  var payReceiptNo=(document.getElementById('payReceiptNo')||{}).value||'';
  if(payType==='udhar'){ payMode=''; payReceivedBy=''; payReceiptNo=''; }
  else if(!payReceiptNo) payReceiptNo='RCP-'+orderNo;
  if(payType!=='udhar'){
- lines.push('*Payment Mode:* '+payMode);
- if(payReceivedBy) lines.push('*Received By:* '+payReceivedBy);
- lines.push('*Receipt No:* '+payReceiptNo);
  }
- if(payType==='part') lines.push('*Baaki:* Rs '+(Math.round(tot)-paidAmt)); lines.push(''); lines.push('Min Order 500/- | Delivery FREE | T.P. Nagar, Korba');
+
  // 1) Sheet me background me save karo - WhatsApp rukega nahi
  try{ saveOrderToSheet(shop,mobile,_items.join(' | '),String(Math.round(tot)),units,orderNo,_salesman,payType,paidAmt,{mode:payMode,receivedBy:payReceivedBy,receiptNo:payReceiptNo}); }catch(e){}
  // 2) WhatsApp turant kholo - message pehle se likha hua milega, bas SEND dabana hai
