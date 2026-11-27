@@ -3056,5 +3056,164 @@ function afterOrderDone(shop,mobile,orderNo,salesman){
   showSelected();
 })();
 </script>
+
+<script>
+/* === CUSTOMER SAVE / SYNC FIX (500+ customers) ===
+   1) Cloud se customer PAGE-BY-PAGE aate hain (1000 ki limit khatam)
+   2) Cloud save fail ho to chup nahi rehta: pending queue me rakhta hai, SYNC pe dobara bhejta hai
+   3) SYNC pe saare customers 200-200 ke batch me upload hote hain (tez)
+   4) Same mobile dobara add karne pe warning (warna purana customer overwrite hota tha)
+   5) Customer REMOVE ab cloud se bhi hata hai, warna wapas aa jata tha */
+(function(){
+  var PEND='kalyan_cust_pending_v1';
+  function cleanMobile(m){ m=String(m||'').replace(/[^0-9]/g,''); return m.length>10 ? m.slice(-10) : m; }
+  function getPend(){ try{return JSON.parse(localStorage.getItem(PEND)||'{}');}catch(e){return {};} }
+  function setPend(p){ try{localStorage.setItem(PEND, JSON.stringify(p));}catch(e){} }
+  function row(c){ return {name:String(c.name||'').trim(), mobile:cleanMobile(c.mobile), addr:c.addr||'', gst:c.gst||''}; }
+
+  /* bulk upsert: pehle on_conflict=mobile, fail ho to ek-ek karke */
+  async function upsertBatch(sb, rows){
+    if(!rows.length) return true;
+    try{
+      var r=await sbFetch(sb,'customers?on_conflict=mobile','POST',rows);
+      if(r.ok) return true;
+    }catch(e){}
+    var allOk=true;
+    for(var i=0;i<rows.length;i++){
+      var ok=false;
+      try{ var r1=await sbFetch(sb,'customers?on_conflict=mobile','POST',rows[i]); ok=r1.ok; }catch(e){}
+      if(!ok){ /* unique constraint na ho to: PATCH, phir POST */
+        try{
+          var r2=await fetch(sb.url+'/rest/v1/customers?mobile=eq.'+encodeURIComponent(rows[i].mobile),{method:'PATCH',headers:{'apikey':sb.key,'Authorization':'Bearer '+sb.key,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(rows[i])});
+          var j=r2.ok ? await r2.json() : null;
+          if(j && j.length) ok=true;
+          else { var r3=await fetch(sb.url+'/rest/v1/customers',{method:'POST',headers:{'apikey':sb.key,'Authorization':'Bearer '+sb.key,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(rows[i])}); ok=r3.ok; }
+        }catch(e){}
+      }
+      if(!ok) allOk=false;
+    }
+    return allOk;
+  }
+
+  /* 1) single customer push - ab result bhi batata hai aur fail pe queue me rakhta hai */
+  window.pushCustomerToSb=async function(c){
+    var r=row(c); if(!r.mobile||!r.name) return false;
+    var sb=null; try{sb=getSB();}catch(e){}
+    var p=getPend();
+    if(!sb){ p[r.mobile]=r; setPend(p); return false; }
+    var ok=await upsertBatch(sb,[r]);
+    if(ok){ if(p[r.mobile]){ delete p[r.mobile]; setPend(p); } }
+    else { p[r.mobile]=r; setPend(p); try{ if(typeof sbStatus==='function') sbStatus('\u26A0\uFE0F '+r.name+' cloud me save nahi hua - SYNC dabane pe dobara bhejega',false); }catch(e){} }
+    return ok;
+  };
+
+  /* queue + saare local customers cloud pe bhejo */
+  window.pushAllCustomersToSb=async function(){
+    var sb=null; try{sb=getSB();}catch(e){} if(!sb) return {sent:0,failed:0};
+    var map={};
+    try{ getCustomers().forEach(function(c){ var r=row(c); if(r.mobile&&r.name) map[r.mobile]=r; }); }catch(e){}
+    var p=getPend(); Object.keys(p).forEach(function(k){ if(!map[k]) map[k]=p[k]; });
+    var rows=Object.keys(map).map(function(k){return map[k];});
+    var sent=0, failed=0, np={};
+    for(var i=0;i<rows.length;i+=200){
+      var chunk=rows.slice(i,i+200);
+      var ok=await upsertBatch(sb,chunk);
+      if(ok) sent+=chunk.length; else { failed+=chunk.length; chunk.forEach(function(r){np[r.mobile]=r;}); }
+    }
+    setPend(np);
+    return {sent:sent,failed:failed};
+  };
+
+  /* 2) cloud se saare customer, 1000-1000 ke page me */
+  window.pullCustomersFromSb=async function(showMsg){
+    var sb=null; try{sb=getSB();}catch(e){}
+    if(!sb){ if(showMsg) alert('\u26D4 Supabase juda nahi hai. Admin me URL + Anon Key SAVE karo, phir SYNC dabao.'); return 0; }
+    try{
+      var rows=[], off=0, PAGE=1000;
+      while(true){
+        var res=await fetch(sb.url+'/rest/v1/customers?select=name,mobile,addr,gst&order=mobile.asc',{headers:{'apikey':sb.key,'Authorization':'Bearer '+sb.key,'Range-Unit':'items','Range':off+'-'+(off+PAGE-1)}});
+        if(!res.ok && res.status!==206) throw new Error('Cloud error: '+res.status);
+        var part=await res.json(); if(!Array.isArray(part)) part=[];
+        rows=rows.concat(part);
+        if(part.length<PAGE) break;
+        off+=PAGE; if(off>50000) break;
+      }
+      var shops=JSON.parse(localStorage.getItem('kalyan_shops_v1')||'[]');
+      var custs=getCustomers();
+      var cm={}; custs.forEach(function(c){ cm[cleanMobile(c.mobile)]=1; });
+      var sm={}; shops.forEach(function(s){ sm[cleanMobile(s.mobile)]=1; });
+      var added=0;
+      rows.forEach(function(r){
+        var name=(r.name||'').trim(), mobile=cleanMobile(r.mobile);
+        if(!name||!mobile) return;
+        if(!cm[mobile]){ custs.push({name:name,mobile:mobile,addr:r.addr||'',gst:r.gst||''}); cm[mobile]=1; added++; }
+        if(!sm[mobile]){ shops.push({shopName:name,name:name,mobile:mobile,address1:r.addr||'',address2:'',landmark:'',location:'',beat:'',district:'',state:'',dt:'',salesman:''}); sm[mobile]=1; }
+      });
+      try{
+        localStorage.setItem('kalyan_customers_v1', JSON.stringify(custs));
+        localStorage.setItem('kalyan_shops_v1', JSON.stringify(shops));
+      }catch(e){ if(showMsg) alert('\u26D4 Phone ki storage full hai - customer save nahi ho paye. Purane orders ka BACKUP lekar saaf karo.'); }
+      try{ populateCustomerSelect(); }catch(e){}
+      try{ renderFullCustomerList(); }catch(e){}
+      try{ renderCustomers(); }catch(e){}
+      if(showMsg) alert('\u2705 Cloud se '+rows.length+' customer mile, '+added+' naye add hue');
+      return rows.length;
+    }catch(e){ if(showMsg) alert('\u274C Cloud se customer nahi aaye: '+(e&&e.message||e)); return 0; }
+  };
+  window.pullCustomersSilent=function(){ try{ window.pullCustomersFromSb(false); }catch(e){} };
+
+  /* 3) SYNC dabane pe saare customers bhi upload hon (batch) */
+  var _sync=window.syncAllToSb;
+  if(typeof _sync==='function'){
+    window.syncAllToSb=async function(){
+      var r=await _sync.apply(this,arguments);
+      try{
+        var res=await window.pushAllCustomersToSb();
+        var n=getCustomers().length;
+        if(typeof sbStatus==='function') sbStatus(res.failed ? '\u26A0\uFE0F Customers: '+res.sent+' cloud me gaye, '+res.failed+' fail (RLS policy / customers table check karo)' : '\u2705 SYNC HO GAYA! Customers: '+n+' (sab cloud me)', !res.failed);
+        await window.pullCustomersFromSb(false);
+      }catch(e){}
+      return r;
+    };
+  }
+
+  /* 4) addCustomer: duplicate mobile warning + save ka result */
+  var _add=window.addCustomer;
+  if(typeof _add==='function'){
+    window.addCustomer=function(){
+      var m=cleanMobile((document.getElementById('cuMobile')||{}).value);
+      var nm=((document.getElementById('cuName')||{}).value||'').trim();
+      if(m && nm){
+        var ex=null; try{ ex=getAllCustomers().find(function(c){return cleanMobile(c.mobile)===m;}); }catch(e){}
+        if(ex){ alert('\u26A0\uFE0F Ye mobile pehle se hai: '+ex.name+' ('+m+')\n\nEk mobile par ek hi customer ban sakta hai. Dusra mobile number dalo.'); return; }
+      }
+      var before=getCustomers().length;
+      var r=_add.apply(this,arguments);
+      try{ if(getCustomers().length===before && m && nm) alert('\u26D4 Customer phone me save nahi hua - storage full ho sakti hai.'); }catch(e){}
+      return r;
+    };
+  }
+
+  /* 5) remove: cloud se bhi hatao */
+  var _rm=window.removeCustomerByMobile;
+  if(typeof _rm==='function'){
+    window.removeCustomerByMobile=function(mobile){
+      var before=getCustomers().length;
+      var r=_rm.apply(this,arguments);
+      try{
+        if(getCustomers().length<before){
+          var sb=getSB();
+          if(sb) fetch(sb.url+'/rest/v1/customers?mobile=eq.'+encodeURIComponent(mobile),{method:'DELETE',headers:{'apikey':sb.key,'Authorization':'Bearer '+sb.key}}).catch(function(){});
+          var p=getPend(); if(p[mobile]){ delete p[mobile]; setPend(p); }
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+
+  /* app khulte hi: pending customers cloud bhejo, phir sab laao */
+  setTimeout(async function(){ try{ await window.pushAllCustomersToSb(); }catch(e){} try{ await window.pullCustomersFromSb(false); }catch(e){} }, 3000);
+})();
+</script>
 </body>
 </html>
