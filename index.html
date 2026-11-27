@@ -323,22 +323,10 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 <div class="gateNote">Bina Shop Naam aur Mobile ke order page nahi khulega.<br>Ye detail WhatsApp order me bhi jayegi.</div>
 </div></div>
 
-<div class="header"><h1>Kalyan Enterprises</h1><p>Ashok Vatika ke Samne, SBI Main Branch ke Bagal me, T.P. Nagar, Korba • 9329888634 • Subah 9 - Raat 9</p><button id="deskBtn" onclick="toggleDesktopView()" style="margin-top:8px;background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer">🖥️ Desktop View</button><button id="logoutBtn" onclick="doLogout()" style="margin-top:8px;margin-left:6px;background:#D32F2F;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer">🚪 Logout</button><button id="fsBtn" onclick="toggleFullscreen()" style="margin-top:8px;margin-left:6px;background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer">⛶ Full Screen</button></div>
-<div id="adminMenuDrop" class="dropWrap" style="display:none;padding:8px 12px">
+<div class="header"><h1>Kalyan Enterprises</h1><p>Ashok Vatika ke Samne, SBI Main Branch ke Bagal me, T.P. Nagar, Korba • 9329888634 • Subah 9 - Raat 9</p><button id="backBtn" onclick="goBack()" style="margin-top:8px;margin-right:6px;background:#fff;color:#1A8A3A;border:2px solid #fff;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:900;cursor:pointer">← Go Back</button><button id="deskBtn" onclick="toggleDesktopView()" style="margin-top:8px;background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer">🖥️ Desktop View</button><button id="logoutBtn" onclick="doLogout()" style="margin-top:8px;margin-left:6px;background:#D32F2F;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer">🚪 Logout</button><button id="fsBtn" onclick="toggleFullscreen()" style="margin-top:8px;margin-left:6px;background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer">⛶ Full Screen</button></div>
+<style> #adminMenuPanel .subWrap{position:relative} #adminMenuPanel .subMenu{display:none;margin:4px 0 4px 10px;border-left:3px solid #1A8A3A;padding-left:6px} #adminMenuPanel .subWrap.open>.subMenu{display:block} #adminMenuPanel .subMenu .dropItem{font-size:14px} </style> <style> .dashBanner{background:#1A8A3A;color:#fff;text-align:center;font-size:20px;font-weight:900;padding:14px;border-radius:12px;margin-bottom:10px} .dashPeriod{display:flex;gap:8px;margin-bottom:10px} .dashPBtn{flex:1;background:#0F2A1A;color:#3ECF8E;border:1.5px solid #1A8A3A;border-radius:12px;padding:10px 4px;font-size:14px;font-weight:900;cursor:pointer} .dashPBtn.active{background:#1A8A3A;color:#fff} .dashGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px} .dashBox{background:#12291C;border:1.5px solid #1A8A3A;border-radius:12px;padding:12px;cursor:pointer} .dashBox.dashOrange{border-color:#FF7A00} .dashBox.dashRed{border-color:#D32F2F} .dashBox.dashGreen2{border-color:#3ECF8E} .dashBox.dashWide{margin-bottom:6px} .dashLbl{font-size:14px;font-weight:900;color:#3ECF8E;margin:0 0 4px} .dashOrange .dashLbl{color:#FF7A00} .dashRed .dashLbl{color:#FF5252} .dashGreen2 .dashLbl{color:#3ECF8E} .dashBig{font-size:24px;color:#fff} .dashSub{font-size:13px;color:#ccc;margin:4px 0 0} .dashDetail{display:none;margin-top:8px;border-top:1px solid rgba(255,255,255,.2);padding-top:6px;font-size:12px;color:#eee} .dashDetail.open{display:block} body.desktop-view .dashDetail{display:block} .dashDetail .drow{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.08)} </style> <div id="adminMenuDrop" class="dropWrap" style="display:none;padding:8px 12px">
 <button class="sheetBtn" onclick="toggleAdminMenu(event)" style="width:100%">☰ MENU ▾</button>
-<div class="dropMenu" id="adminMenuPanel">
-<button class="dropItem" onclick="closeAdminMenu();showTab('admin')">👑 Admin Dashboard</button>
-<button class="dropItem" onclick="closeAdminMenu();showTab('order')">🛒 ORDER</button>
-<button class="dropItem" onclick="closeAdminMenu();showTab('history')">📋 HISTORY</button>
-<button class="dropItem" onclick="closeAdminMenu();showTab('vasuli')">🧾 BILL</button>
-<button class="dropItem" onclick="closeAdminMenu();showTab('delivery')">🚚 DELIVERY BOARD</button>
-<button class="dropItem" onclick="closeAdminMenu();showTab('stock')">📦 STOCK MODIFICATION</button>
-<button class="dropItem" onclick="closeAdminMenu();doSync()">🔄 SYNC</button>
-<button class="dropItem" onclick="closeAdminMenu();showTab('vasuli')">💳 PAYMENT</button>
-<button class="dropItem" onclick="closeAdminMenu();openSettings()">⚙️ SETTING</button>
-<button class="dropItem" onclick="closeAdminMenu();doLogout()">🚪 Logout</button> <button class="dropItem close" onclick="closeAdminMenu()">✖ Close</button>
-</div></div>
-<div class="appTabs" id="topTabs"><button id="tabAdmin" onclick="showTab('admin')">👑 ADMIN</button><button id="tabOrder" class="active" onclick="showTab('order')">🛒 ORDER</button><button id="tabHist" onclick="showTab('history')">📋 HISTORY</button><button id="tabVasuli" onclick="showTab('vasuli')">🧾 BILL</button><button id="tabSync" class="syncBtn" onclick="doSync()">🔄 SYNC</button><button id="tabPay" onclick="showTab('vasuli')">💳 PAYMENT</button></div>
+<div class="dropMenu" id="adminMenuPanel"><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subAdd')">➕ ADD ▸</button><div class="subMenu" id="subAdd"><button class="dropItem" onclick="closeAdminMenu();menuAdd('order')">🛒 Order</button><button class="dropItem" onclick="closeAdminMenu();menuAdd('customer')">👥 Customer</button><button class="dropItem" onclick="closeAdminMenu();menuAdd('product')">📦 Product</button><button class="dropItem" onclick="closeAdminMenu();menuAdd('salesman')">🧑‍💼 Salesman</button><button class="dropItem" onclick="closeAdminMenu();menuAdd('supplier')">🚚 Supplier</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subRemove')">➖ REMOVE ▸</button><div class="subMenu" id="subRemove"><button class="dropItem" onclick="closeAdminMenu();menuRemove('order')">🛒 Order</button><button class="dropItem" onclick="closeAdminMenu();menuRemove('customer')">👥 Customer</button><button class="dropItem" onclick="closeAdminMenu();menuRemove('product')">📦 Product</button><button class="dropItem" onclick="closeAdminMenu();menuRemove('salesman')">🧑‍💼 Salesman</button><button class="dropItem" onclick="closeAdminMenu();menuRemove('supplier')">🚚 Supplier</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subOrder')">🛒 ORDER ▸</button><div class="subMenu" id="subOrder"><button class="dropItem" onclick="closeAdminMenu();showTab('order')">➕ Create Order</button><button class="dropItem" onclick="closeAdminMenu();showTab('history')">✏️ Modify Order</button><button class="dropItem" onclick="closeAdminMenu();showTab('history')">🗑️ Delete Order</button><button class="dropItem" onclick="closeAdminMenu();showTab('history')">🔄 Update Order</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subBill')">🧾 BILL ▸</button><div class="subMenu" id="subBill"><button class="dropItem" onclick="closeAdminMenu();showTab('vasuli')">🧾 Bill Detail</button><button class="dropItem" onclick="closeAdminMenu();showTab('vasuli')">💳 Payment</button><button class="dropItem" onclick="closeAdminMenu();showTab('history')">🖨️ Bill Print</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subStock')">📦 STOCK ▸</button><div class="subMenu" id="subStock"><button class="dropItem" onclick="closeAdminMenu();showTab('stock')">📦 Stock List</button><button class="dropItem" onclick="closeAdminMenu();showTab('report')">📊 Stock Report</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subReport')">📊 REPORT ▸</button><div class="subMenu" id="subReport"><button class="dropItem" onclick="closeAdminMenu();showTab('report')">📊 Report</button><button class="dropItem" onclick="closeAdminMenu();showTab('report')">💰 Sales Report</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subPrint')">🖨️ PRINT ONLY ▸</button><div class="subMenu" id="subPrint"><button class="dropItem" onclick="closeAdminMenu();showTab('history')">🖨️ Print Option</button><button class="dropItem" onclick="closeAdminMenu();openSettings()">⚙️ Print Setting</button><button class="dropItem" onclick="closeAdminMenu();showTab('history')">🖨️ Print</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subDelivery')">🚚 DELIVERY BOARD ▸</button><div class="subMenu" id="subDelivery"><button class="dropItem" onclick="closeAdminMenu();showTab('delivery')">🚚 Delivery Board</button><button class="dropItem" onclick="closeAdminMenu();showTab('delivery')">📦 Delivery Stages</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subCloud')">☁️ CLOUD SE BILL LAO ▸</button><div class="subMenu" id="subCloud"><button class="dropItem" onclick="closeAdminMenu();pullAllFromSb(true)">☁️ Cloud se Bill Lao</button><button class="dropItem" onclick="closeAdminMenu();doSync()">🔄 Sync</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subSync')">🔄 SYNC ▸</button><div class="subMenu" id="subSync"><button class="dropItem" onclick="closeAdminMenu();doSync()">🔄 Sync Now</button><button class="dropItem" onclick="closeAdminMenu();openSettings()">⚙️ Sync Setting</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subBackup')">💾 BACKUP ▸</button><div class="subMenu" id="subBackup"><button class="dropItem" onclick="closeAdminMenu();backupDownload()">⬇️ Backup Download</button><button class="dropItem" onclick="closeAdminMenu();openBackupSection()">⬆️ Backup Restore</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subDash')">📊 DASHBOARD ▸</button><div class="subMenu" id="subDash"><button class="dropItem" onclick="closeAdminMenu();showDashboardStats()">📊 Dashboard Stats</button><button class="dropItem" onclick="closeAdminMenu();showRecentOrders()">📋 Recent Orders</button></div></div><div class="subWrap"><button class="dropItem" onclick="toggleSubMenu(event,'subSetting')">⚙️ SETTING ▸</button><div class="subMenu" id="subSetting"><button class="dropItem" onclick="closeAdminMenu();openSettings()">⚙️ Settings</button><button class="dropItem" onclick="closeAdminMenu();openBoxSetting()">📦 Box Setting</button><button class="dropItem" onclick="closeAdminMenu();openSettings()">🖨️ Printer Setting</button></div></div><button class="dropItem close" onclick="closeAdminMenu()">✖ Close</button> </div></div> <div class="appTabs" id="topTabs"><button id="tabAdmin" onclick="showTab('admin')">👑 ADMIN</button><button id="tabOrder" class="active" onclick="showTab('order')">🛒 ORDER</button><button id="tabHist" onclick="showTab('history')">📋 HISTORY</button><button id="tabVasuli" onclick="showTab('vasuli')">🧾 BILL</button><button id="tabSync" class="syncBtn" onclick="doSync()">🔄 SYNC</button><button id="tabPay" onclick="showTab('vasuli')">💳 PAYMENT</button></div>
 <div id="salesmanBar" style="display:none;background:#fff;border-bottom:1px solid #ddd;padding:10px 12px;gap:8px;flex-wrap:wrap">
 <button onclick="openAddShopPage()" style="flex:1;background:#1A8A3A;color:#fff;border:none;border-radius:10px;padding:13px 6px;font-size:15px;font-weight:900">➕ ADD SHOP</button>
 <button onclick="openAddOrder()" style="flex:1;background:#FF7A00;color:#fff;border:none;border-radius:10px;padding:13px 6px;font-size:15px;font-weight:900">🛒 ADD ORDER</button>
@@ -347,11 +335,12 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 </div>
 
 
-<div id="customerListPage" style="display:none;padding:12px;background:#F2F4F2;min-height:100vh">
+<div id="customerListPage" style="display:none;padding:12px;padding-bottom:160px;background:#F2F4F2;min-height:100vh">
   <div style="background:#fff;border-radius:16px;padding:18px">
     <h2 style="font-size:22px;color:#1A8A3A">👥 Customer List</h2>
     <p style="font-size:13px;color:#888;margin:6px 0 12px">Add Shop + Customer - sabhi shops yahan dikhengi</p>
     <input id="custSearch" class="inp" placeholder="Search... naam ya mobile" oninput="renderFullCustomerList()">
+    <div id="custTotal" style="font-size:14px;font-weight:900;color:#1A8A3A;margin:0 0 10px"></div>
     <div id="fullCustomerList"></div>
     <div id="custEmpty" style="display:none;color:#888;font-size:14px;text-align:center;padding:16px">Abhi koi customer nahi hai. Pehle Add Shop se shop add karo.</div>
     <button onclick="pullCustomersFromSb(true)" style="width:100%;background:#FF7A00;color:#fff;border:none;padding:15px;border-radius:12px;font-size:17px;font-weight:900;margin-bottom:10px">🔄 CLOUD SE CUSTOMER LAO</button>
@@ -390,9 +379,15 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 <div class="wrap">
 <input id="shop" class="inp" placeholder="Shop Name *" style="display:none">
 <div id="shopBar"></div>
+<div id="orderDoneBanner" style="display:none;background:#E8F5E9;border:2px solid #1A8A3A;border-radius:12px;padding:12px;margin-bottom:12px;font-size:15px;line-height:1.6"></div>
 <div id="customerSelectBar" style="background:#FFF3E0;border:2px solid #FF7A00;border-radius:12px;padding:12px;margin-bottom:12px">
   <label style="font-size:15px;font-weight:900;color:#E65100">👤 Customer Name Select Karo *</label>
-  <select id="customerSelect" onchange="onCustomerSelect()" style="width:100%;padding:14px;border-radius:10px;border:1.5px solid #FF7A00;font-size:16px;font-weight:700;background:#fff;margin-top:8px;outline:none">
+  <div id="csWrap" style="position:relative;margin-top:8px">
+    <input id="csSearch" type="text" autocomplete="off" placeholder="🔍 Shop / Customer ka naam ya mobile type karo..." style="width:100%;padding:14px 44px 14px 14px;border-radius:10px;border:1.5px solid #FF7A00;font-size:16px;font-weight:700;background:#fff;outline:none">
+    <button id="csClear" type="button" style="display:none;position:absolute;right:8px;top:8px;width:34px;height:34px;border:none;border-radius:50%;background:#eee;font-size:16px;font-weight:bold;cursor:pointer">✖</button>
+    <div id="csList" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;max-height:50vh;overflow-y:auto;background:#fff;border:1.5px solid #FF7A00;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.2);z-index:500"></div>
+  </div>
+  <select id="customerSelect" onchange="onCustomerSelect()" style="display:none;width:100%;padding:14px;border-radius:10px;border:1.5px solid #FF7A00;font-size:16px;font-weight:700;background:#fff;margin-top:8px;outline:none">
     <option value="">-- Customer Select Karo --</option>
   </select>
   <div id="customerSelectedInfo" style="display:none;margin-top:8px;font-size:15px;line-height:1.5"></div>
@@ -410,35 +405,7 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 
 <div id="adminPage">
 <div style="background:#1A8A3A;color:#fff;text-align:center;padding:16px;border-radius:12px"><h2 style="font-size:22px">👑 ADMIN DASHBOARD</h2><p style="font-size:13px;margin-top:4px" id="adminNameLine">Kalyan Enterprises</p></div>
-<div class="adminStats"><div class="statBox"><b id="aOrders" style="font-size:20px">0</b><br><span style="font-size:12px">Total Orders</span></div><div class="statBox"><b id="aAmt" style="font-size:20px">Rs 0</b><br><span style="font-size:12px">Total Amount</span></div><div class="statBox" style="background:#FFF3E0"><b id="aPending" style="font-size:20px;color:#D32F2F">Rs 0</b><br><span style="font-size:12px">Bill</span></div><div class="statBox"><b id="aCollected" style="font-size:20px">Rs 0</b><br><span style="font-size:12px">Paid Amount</span></div></div>
-<div class="adminBtns">
-<div class="dropWrap"><button class="sheetBtn" onclick="toggleMenu(event,'add')">➕ ADD ▾</button>
-<div class="dropMenu" id="addMenu">
-<button class="dropItem" onclick="menuAdd('order')">🛒 Order</button>
-<button class="dropItem" onclick="menuAdd('customer')">👥 Customer</button>
-<button class="dropItem" onclick="menuAdd('product')">📦 Product</button>
-<button class="dropItem" onclick="menuAdd('salesman')">🧑‍💼 Salesman</button>
-<button class="dropItem" onclick="menuAdd('supplier')">🚚 Supplier</button>
-<button class="dropItem close" onclick="closeMenus()">✖ Close</button>
-</div></div>
-<div class="dropWrap"><button class="sheetBtn" onclick="toggleMenu(event,'remove')">➖ REMOVE ▾</button>
-<div class="dropMenu" id="removeMenu">
-<button class="dropItem" onclick="menuRemove('order')">🛒 Order</button>
-<button class="dropItem" onclick="menuRemove('customer')">👥 Customer</button>
-<button class="dropItem" onclick="menuRemove('product')">📦 Product</button>
-<button class="dropItem" onclick="menuRemove('salesman')">🧑‍💼 Salesman</button>
-<button class="dropItem" onclick="menuRemove('supplier')">🚚 Supplier</button>
-<button class="dropItem close" onclick="closeMenus()">✖ Close</button>
-</div></div>
-<button class="sheetBtn" onclick="showTab('order')">🛒 ORDER</button>
-<button class="sheetBtn" onclick="showTab('stock')">📦 STOCK</button>
-<button class="sheetBtn" onclick="showTab('report')">📊 REPORT</button>
-<button class="sheetBtn" onclick="showTab('vasuli')">🧾 BILL</button>
-<button class="sheetBtn" onclick="showTab('history')">🖨️ BILL PRINT</button>
-<button class="sheetBtn" onclick="showTab('delivery')">🚚 DELIVERY BOARD</button>
-<button class="sheetBtn" onclick="pullAllFromSb(true)">☁️ CLOUD SE BILL LAO</button>
-</div>
-<div id="adminAddSection" style="display:none;background:#fff;border:1.5px solid #1A8A3A;border-radius:12px;padding:14px;margin-top:6px">
+<div class="adminStats"> <div class="dashBanner">👑 ADMIN DASHBOARD<br><span id="dashAdminName" style="font-size:14px;font-weight:600">Admin: Admin</span></div> <div class="dashPeriod"> <button class="dashPBtn" id="dp_today" onclick="setDashPeriod('today')">TODAY</button> <button class="dashPBtn" id="dp_week" onclick="setDashPeriod('week')">WEEK WISE</button> <button class="dashPBtn" id="dp_month" onclick="setDashPeriod('month')">MONTH WISE</button> </div>  <div class="dashGrid"> <div class="dashBox dashGreen" onclick="toggleDashBox('db_sale')"> <p class="dashLbl">TOTAL SALE ▾</p> <b class="dashBig" id="dbSaleAmt">Rs 0</b> <p class="dashSub" id="dbSaleSub">0 Bill | 0 Unit</p> <div class="dashDetail" id="db_sale"></div> </div> <div class="dashBox dashOrange" onclick="toggleDashBox('db_bill')"> <p class="dashLbl">TOTAL BILL ▾</p> <b class="dashBig" id="dbBillN">0</b> <p class="dashSub" id="dbBillSub">Rs 0</p> <div class="dashDetail" id="db_bill"></div> </div> <div class="dashBox dashRed" onclick="toggleDashBox('db_pend')"> <p class="dashLbl">PENDING ORDER ▾</p> <b class="dashBig" id="dbPendN">0</b> <p class="dashSub" id="dbPendSub">Rs 0 | Udhari Rs 0</p> <div class="dashDetail" id="db_pend"></div> </div> <div class="dashBox dashGreen2" onclick="toggleDashBox('db_del')"> <p class="dashLbl">DELIVERED BILL ▾</p> <b class="dashBig" id="dbDelN">0</b> <p class="dashSub" id="dbDelSub">Rs 0</p> <div class="dashDetail" id="db_del"></div> </div> </div> <div class="dashBox dashGreen dashWide" onclick="toggleDashBox('db_sm')"> <p class="dashLbl">SALESMAN WISE SALE ▾</p> <p class="dashSub" id="dbSmSub" style="font-size:15px">Koi sale nahi</p> <div class="dashDetail" id="db_sm"></div> </div>  </div> <div id="boxSettingSection" style="display:none;background:#fff;border:1.5px solid #FF7A00;border-radius:12px;padding:14px;margin-top:6px"> <h3 style="font-size:17px">📦 BOX SETTING</h3> <p style="font-size:13px;color:#666;margin:4px 0 10px">Neeche wale box yahan se on / off honge. Band box menu se bhi nahi khulega.</p> <p style="font-weight:900;font-size:14px">📊 Upar wale Box</p> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_stats"> 📊 Dashboard Stats (Total Sale / Bill / Pending / Delivered)</label> <p style="font-weight:900;font-size:14px;margin-top:10px">📦 Neeche wale Box</p> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_add"> ➕ Add Product Box</label> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_remove"> ➖ Remove Product Box</label> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_customer"> 👥 Customer Box</label> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_supplier"> 🚚 Supplier Box</label> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_salesmanBox"> 🧑‍💼 Salesman Manage Box</label> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_recent"> 📋 Recent Orders List</label> <button class="sheetBtn" onclick="saveBoxSetting()" style="margin-top:10px">✅ BOX SETTING SAVE KARO</button> <button class="sheetBtn" onclick="closeBoxSetting()" style="margin-top:6px;background:#fff;color:#D32F2F;border:1.5px solid #D32F2F">✖ Close</button> </div> <div id="adminAddSection" style="display:none;background:#fff;border:1.5px solid #1A8A3A;border-radius:12px;padding:14px;margin-top:6px">
 <h3 style="font-size:17px">➕ NAYA PRODUCT ADD KARO</h3>
 <input id="npName" class="inp" placeholder="Product ka Naam * (jaise: Marie Gold 10/-)">
 <input id="npCat" class="inp" placeholder="Category * (jaise: Cremica - Biscuits)">
@@ -479,7 +446,7 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 <div id="supplierList" style="margin-top:10px"></div>
 </div>
 <div class="adminCards">
-<div id="salesmanCard" style="background:#fff;border:1.5px solid #1A8A3A;border-radius:12px;padding:14px;margin-top:12px">
+<div id="salesmanCard" style="display:none;background:#fff;border:1.5px solid #1A8A3A;border-radius:12px;padding:14px;margin-top:12px">
 <h3 style="font-size:17px">🧑‍💼 SALESMAN MANAGE <span id="smCount" style="font-size:13px;color:#666"></span></h3>
 <p style="font-size:13px;color:#666;margin:4px 0 10px">Yahan se Salesman ka Login ID + Password banao. Salesman isi se login karega.</p>
 <input id="smName" class="inp" placeholder="Salesman ka Naam *">
@@ -487,22 +454,21 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 <input id="smPw" class="inp" placeholder="Password * (jaise: 1234)" type="text">
 <div id="smErr" style="color:#D32F2F;font-size:14px;display:none;margin-bottom:8px"></div>
 <button class="sheetBtn" onclick="addSalesman()">➕ SALESMAN ADD KARO</button>
-<div id="smList" style="margin-top:10px"></div>
-</div>
-<div id="adminSettings" style="background:#fff;border:1.5px solid #FF7A00;border-radius:12px;padding:14px;margin-top:12px">
+<div id="smList" style="margin-top:10px"></div> <button class="sheetBtn" onclick="closeSalesmanManage()" style="margin-top:10px;background:#fff;color:#D32F2F;border:1.5px solid #D32F2F">✖ Close</button> </div>
+<div id="adminSettings" style="display:none;background:#fff;border:1.5px solid #FF7A00;border-radius:12px;padding:14px;margin-top:12px">
 <h3 style="font-size:17px">🔐 ADMIN PASSWORD</h3>
 <p style="font-size:13px;color:#666;margin:4px 0 10px">Admin Login ID: <b id="adminIdShow">ad</b> (ye nahi badlega)</p>
 <input id="adminNewPw" class="inp" placeholder="Naya Admin Password *" type="text">
 <button class="sheetBtn" onclick="changeAdminPw()">🔐 ADMIN PASSWORD BADLO</button>
 </div>
-<div style="background:#fff;border:1.5px solid #FF7A00;border-radius:12px;padding:14px;margin-top:12px">
+<div id="upiSettingBlock" style="display:none;background:#fff;border:1.5px solid #FF7A00;border-radius:12px;padding:14px;margin-top:12px">
 <h3 style="font-size:17px">💳 UPI ID (Bill pe QR ke liye)</h3>
 <p style="font-size:13px;color:#666;margin:4px 0 10px">Bill pe Payment QR banane ke liye UPI ID dalo. Khali chhoda to QR nahi dikhega.</p>
 <input id="upiId" class="inp" placeholder="UPI ID (jaise: 9329888634@okhdfc)">
 <button class="sheetBtn" onclick="saveUpiId()">💳 UPI ID SAVE KARO</button>
 </div>
 
-<div style="background:#fff;border:1.5px solid #3ECF8E;border-radius:12px;padding:10px;margin-top:8px">
+<div id="sbSettingBlock" style="display:none;background:#fff;border:1.5px solid #3ECF8E;border-radius:12px;padding:10px;margin-top:8px">
 <h3 style="font-size:14px">🗄️ SUPABASE (Cloud Sync)</h3>
 <p style="font-size:12px;color:#666;margin:4px 0 10px">Supabase jodne se orders cloud me save honge aur Report kisi bhi device se fast khulegi. Internet na ho to bhi app local se chalega.</p>
 <input id="sbUrl" class="inp" placeholder="Supabase Project URL (https://xyzcompany.supabase.co)">
@@ -511,7 +477,7 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 <button class="sheetBtn" onclick="saveSbSettings()">💾 SUPABASE SAVE KARO</button>
 <button class="sheetBtn" onclick="testSb()">🔌 CONNECTION TEST</button>
 <p style="font-size:13px;color:#666;margin:6px 0">SYNC ke liye upar wala <b>🔄 SYNC</b> button dabao — SYNC neeche nahi hai.</p>
-<div style="background:#FFF3F3;border:1.5px solid #D32F2F;border-radius:12px;padding:14px;margin-top:12px">
+<div id="dbCleanBlock" style="display:none;background:#FFF3F3;border:1.5px solid #D32F2F;border-radius:12px;padding:14px;margin-top:12px">
   <h3 style="font-size:17px;color:#D32F2F">🗑️ MANUAL DATABASE CLEAN & UPDATE</h3>
   <p style="font-size:13px;color:#666;margin:4px 0 10px">3 Step me, MANUAL - koi auto-delete nahi. Har step tum khud dabaoge.</p>
   <div id="dbCleanStatus" style="background:#fff;border:1px solid #E0A0A0;border-radius:8px;padding:10px;font-size:13px;line-height:1.7;margin-bottom:10px">📱 Phone ka data load ho raha hai...</div>
@@ -571,7 +537,7 @@ create policy "kalyan_all" on payments for all using (true) with check (true);</
 </div>
 </div>
 </div>
-<div id="adminList" style="margin-top:10px"></div>
+<div id="adminList" style="display:none;margin-top:10px"></div>
 <div id="vasuliPage">
 <div style="background:#FF7A00;color:#fff;text-align:center;padding:16px;border-radius:12px"><h2 style="font-size:22px">🧾 BILL / UDHAR</h2><p style="font-size:13px;margin-top:4px" id="vasuliNameLine">Bill Detail</p></div>
 <div style="display:flex;gap:8px;margin:10px 0"><div class="statBox" style="background:#FFEBEE"><b id="vPending" style="font-size:20px;color:#D32F2F">Rs 0</b><br><span style="font-size:12px">Pending Amount</span></div><div class="statBox"><b id="vCollected" style="font-size:20px">Rs 0</b><br><span style="font-size:12px">Paid Amount</span></div><div class="statBox"><b id="vCount" style="font-size:20px">0</b><br><span style="font-size:12px">Bills</span></div></div>
@@ -709,29 +675,35 @@ function order(){
   var u=getQty(c.querySelector('.unit'));
   var csEl=c.querySelector('.case');
   var cs=csEl?getQty(csEl):0;
-  var _sch=((c.querySelector('.schemeInp')||{}).value||'').trim(); var _schTxt=_sch?' | Scheme: '+_sch:''; if(u>0){ found=true; var a=Math.round(u*rate); tot+=a; units+=u; lines.push('• '+name+' - '+u+' '+(c.getAttribute('data-unitlabel')||'UNIT')+' x Rs '+rate.toFixed(2)+' = Rs '+a); _items.push(name+' - '+u+' '+(c.getAttribute('data-unitlabel')||'UNIT')+' @ '+rate.toFixed(2)+_schTxt); }
-  if(cs>0){ found=true; var b=Math.round(cs*rate*cq); tot+=b; units+=cs*cq; lines.push('• '+name+' - '+cs+' CASE ('+(cs*cq)+' '+(c.getAttribute('data-unitlabel')||'UNIT')+') x Rs '+(rate*cq).toFixed(2)+' = Rs '+b); _items.push(name+' - '+cs+' CASE ('+(cs*cq)+' '+(c.getAttribute('data-unitlabel')||'UNIT')+') @ '+rate.toFixed(2)+_schTxt); }
+  var _sch=((c.querySelector('.schemeInp')||{}).value||'').trim(); var _schTxt=_sch?' | Scheme: '+_sch:''; if(u>0){ found=true; var a=Math.round(u*rate); tot+=a; units+=u; lines.push('• '+name+' - '+u+' '+(c.getAttribute('data-unitlabel')||'UNIT')+' x Rs '+rate.toFixed(2)+' = Rs '+a+_schTxt); _items.push(name+' - '+u+' '+(c.getAttribute('data-unitlabel')||'UNIT')+' @ '+rate.toFixed(2)+_schTxt); }
+  if(cs>0){ found=true; var b=Math.round(cs*rate*cq); tot+=b; units+=cs*cq; lines.push('• '+name+' - '+cs+' CASE ('+(cs*cq)+' '+(c.getAttribute('data-unitlabel')||'UNIT')+') x Rs '+(rate*cq).toFixed(2)+' = Rs '+b+_schTxt); _items.push(name+' - '+cs+' CASE ('+(cs*cq)+' '+(c.getAttribute('data-unitlabel')||'UNIT')+') @ '+rate.toFixed(2)+_schTxt); }
  try{if(u>0||cs>0) decreaseStock(name, u + cs*cq);}catch(e){} });
  if(!found){ alert('Pehle koi item select karo'); return; }
  lines.push(''); lines.push('*Total: Rs '+Math.round(tot)+' | '+units+' Unit*');
  var payType=window._payScreenOpened ? getPayType() : 'udhar';
  var paidAmt=(payType==='part') ? (parseInt((document.getElementById('payAmt')||{}).value||'0')||0) : (payType==='udhar' ? 0 : Math.round(tot));
  if(payType==='part' && (paidAmt<=0 || paidAmt>=Math.round(tot))){ alert('⚠️ Part Payment me 0 se zyada aur Total se kam rakam dalo'); return; }
-   var payMode=(document.getElementById('payMode')||{}).value||'Cash';
+ lines.push('*Payment Type:* '+(payType==='part'?'PART PAYMENT':payType==='udhar'?'UDHAR (Payment Baad Me)':'FULL PAYMENT'));
+ lines.push('*Abhi Mila:* Rs '+paidAmt);
+ var payMode=(document.getElementById('payMode')||{}).value||'Cash';
  var payReceivedBy=(document.getElementById('payReceivedBy')||{}).value||_salesman||'';
  var payReceiptNo=(document.getElementById('payReceiptNo')||{}).value||'';
  if(payType==='udhar'){ payMode=''; payReceivedBy=''; payReceiptNo=''; }
  else if(!payReceiptNo) payReceiptNo='RCP-'+orderNo;
  if(payType!=='udhar'){
+ lines.push('*Payment Mode:* '+payMode);
+ if(payReceivedBy) lines.push('*Received By:* '+payReceivedBy);
+ lines.push('*Receipt No:* '+payReceiptNo);
  }
-
+ if(payType==='part') lines.push('*Baaki:* Rs '+(Math.round(tot)-paidAmt)); lines.push(''); lines.push('Min Order 500/- | Delivery FREE | T.P. Nagar, Korba');
  // 1) Sheet me background me save karo - WhatsApp rukega nahi
  try{ saveOrderToSheet(shop,mobile,_items.join(' | '),String(Math.round(tot)),units,orderNo,_salesman,payType,paidAmt,{mode:payMode,receivedBy:payReceivedBy,receiptNo:payReceiptNo}); }catch(e){}
  // 2) WhatsApp turant kholo - message pehle se likha hua milega, bas SEND dabana hai
  var waUrl='https://wa.me/9644554496?text='+encodeURIComponent(lines.join('\n'));
  // Mobile pe sabse fast: same tab me kholo, popup block nahi hoga
  try{ resetPayScreen(); }catch(e){}
- window.location.href=waUrl;
+ try{ afterOrderDone(shop,mobile,orderNo,_salesman); }catch(e){}
+window.location.href=waUrl;
 }
 </script>
 
@@ -848,8 +820,10 @@ function clearSheet(){if(!confirm('Kya sab saved orders delete karne hain?'))ret
 
 <script>
 function showTab(t){
+  if(window._curTab && window._curTab!==t) window._prevTab=window._curTab; window._curTab=t;
+  try{ if(t==='admin' && boxAllowed('stats')){ var _ds=document.querySelector('#adminPage .adminStats'); if(_ds) _ds.style.display=''; } }catch(e){}
   try{var _asp=document.getElementById('addShopPage'); if(_asp) _asp.style.display='none'; var _clp=document.getElementById('customerListPage'); if(_clp) _clp.style.display='none';}catch(e){}
-  try{closeMenus();}catch(e){}
+  try{closeMenus();}catch(e){} try{closeAdminMenu();}catch(e){}
   try{document.body.classList.toggle('admin-view', ['admin','stock','report'].indexOf(t)!==-1);}catch(e){}
   try{document.body.classList.toggle('admin-page-view', t==='admin');}catch(e){}  /* Admin Page pe top bar chhupao */
   try{var _tt=document.getElementById('topTabs'); if(_tt){ if(t==='admin') _tt.style.setProperty('display','none','important'); else _tt.style.removeProperty('display'); } var _md=document.getElementById('adminMenuDrop'); if(_md) _md.style.display=(t==='admin')?'block':'none';}catch(e){}  /* Admin pe tab patti ki jagah MENU dropdown */
@@ -1163,11 +1137,11 @@ function renderAdmin(){
   var tot=0,pending=0,collected=0;
   arr.forEach(function(o){var t=parseFloat(o.total)||0; tot+=t; if(o.paid) collected+=t; else pending+=t;});
   var r=getRole();
-  document.getElementById('adminNameLine').innerText = r&&r.name ? 'Admin: '+r.name : 'Kalyan Enterprises';
-  document.getElementById('aOrders').innerText=arr.length;
-  document.getElementById('aAmt').innerText='Rs '+Math.round(tot);
-  document.getElementById('aPending').innerText='Rs '+Math.round(pending);
-  document.getElementById('aCollected').innerText='Rs '+Math.round(collected);
+  document.getElementById('adminNameLine').innerText = r&&r.name ? 'Admin: '+r.name : 'Kalyan Enterprises'; try{ renderNewDash(); }catch(e){}
+  var _ao=document.getElementById('aOrders'); if(_ao) _ao.innerText=arr.length;
+  var _aa=document.getElementById('aAmt'); if(_aa) _aa.innerText='Rs '+Math.round(tot);
+  var _ap=document.getElementById('aPending'); if(_ap) _ap.innerText='Rs '+Math.round(pending);
+  var _ac=document.getElementById('aCollected'); if(_ac) _ac.innerText='Rs '+Math.round(collected);
   var _newBills=arr.filter(function(o){return getStage(o)==='order';});
   var _nbHtml=_newBills.length?'<div style="background:#FFF3E0;border:1.5px solid #FF7A00;border-radius:12px;padding:12px;margin-bottom:12px"><p style="font-weight:900;font-size:16px">🆕 NAYE SYNCED BILL - Update Karo ('+_newBills.length+')</p><p style="font-size:12px;color:#666">Salesman se aaye naye bill. UPDATE dabate hi bill Pending for Delivery me chala jayega.</p>'+_newBills.map(function(o){return '<div style="border-top:1px solid #eee;padding:8px 0"><b>'+o.shop+'</b> - '+o.mobile+'<br>Order No: '+(o.orderNo||'-')+' | Total: Rs '+o.total+(o.salesman?' | Salesman: '+o.salesman:'')+'<br><span style="font-size:13px;color:#666">'+(o.items||'')+'</span><br><button class="paidBtn" onclick="confirmBill(\''+(o.orderNo||'')+'\')">✅ BILL UPDATE - Pending for Delivery</button></div>';}).join('')+'</div>':'';
   document.getElementById('adminList').innerHTML='<p style="font-weight:900;margin-bottom:8px">Recent Orders</p>'+_nbHtml+arr.slice(0,20).map(function(o){return '<div class="histCard"><b style="color:#1A8A3A">Order No: '+(o.orderNo||'-')+'</b>'+(o.salesman?' <span style="font-size:13px;color:#666">(Salesman: '+o.salesman+')</span>':'')+'<br><b>'+o.shop+'</b> - '+o.mobile+'<br><span style="font-size:13px;color:#666">'+o.dt+'</span><br><b>Total: Rs '+o.total+'</b> | <span class="'+(o.paid?'paidTag':'unpaidTag')+'">'+(o.paid?'✅ Paid':'⏳ Udhar')+'</span></div>'}).join(''); try{var _ad2=getAdminCred(); var _el=document.getElementById('adminIdShow'); if(_el) _el.innerText=_ad2.id;}catch(e){}
@@ -1448,7 +1422,7 @@ function getCatalog(){
   return all.filter(function(p){return removed.indexOf(p.name)===-1;});
 }
 function rebuildCatalog(){ try{ buildProducts(getCatalog()); setTimeout(function(){ try{buildChips();}catch(e){} },300); }catch(e){} }
-function showAdminSection(which){
+function showAdminSection(which){ if(which==='add' && !boxAllowed('add')){ boxSettingAlert(); return; } if(which!=='add' && !boxAllowed('remove')){ boxSettingAlert(); return; } hideAllAdminBoxes();
   var a=document.getElementById('adminAddSection');
   var r=document.getElementById('adminRemoveSection');
   var cu=document.getElementById('adminCustomerSection');
@@ -1724,13 +1698,31 @@ function toggleMenu(e, which){
 }
 function closeMenus(){ ['addMenu','removeMenu'].forEach(function(id){var el=document.getElementById(id); if(el) el.classList.remove('open');}); }
 document.addEventListener('click', function(e){ if(!e.target.closest('.dropWrap')) closeMenus(); });
-function scrollToSalesman(){ var c=document.getElementById('salesmanCard'); if(c) c.scrollIntoView({behavior:'smooth', block:'start'}); }
+function getBoxSetting(){ var d={stats:true,add:true,remove:true,customer:true,supplier:true,salesmanBox:true,recent:true}; try{ var s=JSON.parse(localStorage.getItem('kalyan_box_settings_v1')||'{}'); Object.keys(d).forEach(function(k){ if(typeof s[k]==='boolean') d[k]=s[k]; }); }catch(e){} return d; }
+function boxAllowed(k){ return getBoxSetting()[k]!==false; }
+function boxSettingAlert(){ alert('⚠️ Ye box Setting me band hai.\nMENU > SETTING > Box Setting se on karo.'); }
+function hideAllAdminBoxes(){ ['adminAddSection','adminRemoveSection','adminCustomerSection','adminSupplierSection','salesmanCard','adminSettings','upiSettingBlock','sbSettingBlock','dbCleanBlock','adminList','boxSettingSection'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display='none'; }); var st=document.querySelector('#adminPage .adminStats'); if(st) st.style.display='none'; }
+function showSalesmanManage(mode){ if(!boxAllowed('salesmanBox')){ boxSettingAlert(); return; } hideAllAdminBoxes(); var c=document.getElementById('salesmanCard'); if(!c) return; c.style.display='block'; try{ renderSalesmen(); }catch(e){} try{ c.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} if(mode==='remove'){ setTimeout(function(){ try{ var l=document.getElementById('smList'); if(l) l.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }, 400); } }
+function closeSalesmanManage(){ var c=document.getElementById('salesmanCard'); if(c) c.style.display='none'; try{ if(boxAllowed('stats')){ var _ds=document.querySelector('#adminPage .adminStats'); if(_ds) _ds.style.display=''; } }catch(e){} }
+function showDashboardStats(){ try{ renderNewDash(); }catch(e){} if(!boxAllowed('stats')){ boxSettingAlert(); return; } hideAllAdminBoxes(); var st=document.querySelector('#adminPage .adminStats'); if(st){ st.style.display=''; try{ st.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} } }
+function showRecentOrders(){ if(!boxAllowed('recent')){ boxSettingAlert(); return; } hideAllAdminBoxes(); var l=document.getElementById('adminList'); if(l){ l.style.display=''; try{ l.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} } }
+function toggleSubMenu(e,id){ if(e) e.stopPropagation(); var el=document.getElementById(id); if(!el) return; var w=el.parentElement; var was=w.classList.contains('open'); document.querySelectorAll('#adminMenuPanel .subWrap').forEach(function(s){ s.classList.remove('open'); }); if(!was) w.classList.add('open'); }
+function openBackupSection(){ closeAdminMenu(); hideAllAdminBoxes(); var el=document.getElementById('dbCleanBlock'); if(el) el.style.display='block'; var bk=document.getElementById('bkId'); if(bk){ try{ bk.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} } }
+function openBoxSetting(){ closeAdminMenu(); hideAllAdminBoxes(); var s=document.getElementById('boxSettingSection'); if(!s) return; var bs=getBoxSetting(); ['stats','add','remove','customer','supplier','salesmanBox','recent'].forEach(function(k){ var cb=document.getElementById('bs_'+k); if(cb) cb.checked=!!bs[k]; }); s.style.display='block'; try{ s.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} }
+function closeBoxSetting(){ var s=document.getElementById('boxSettingSection'); if(s) s.style.display='none'; try{ if(boxAllowed('stats')){ var _ds=document.querySelector('#adminPage .adminStats'); if(_ds) _ds.style.display=''; } }catch(e){} }
+function saveBoxSetting(){ var o={}; ['stats','add','remove','customer','supplier','salesmanBox','recent'].forEach(function(k){ var cb=document.getElementById('bs_'+k); o[k]=cb?!!cb.checked:true; }); try{ localStorage.setItem('kalyan_box_settings_v1', JSON.stringify(o)); }catch(e){} alert('✅ Box Setting save ho gayi'); closeBoxSetting(); try{ renderAdmin(); }catch(e){} }
+function goBack(){ if(window._prevTab){ var p=window._prevTab; window._prevTab=null; showTab(p); } else { alert('⬅️ Peechhe jaane ke liye koi page nahi hai'); } }
+function parseDashDate(s){ var d=null; try{ var p=(s||'').split(',')[0].trim().split('/'); if(p.length===3){ d=new Date(parseInt(p[2]), parseInt(p[1])-1, parseInt(p[0])); } }catch(e){} if(!d || isNaN(d.getTime())){ try{ d=new Date(s); }catch(e){} } if(!d || isNaN(d.getTime())) d=new Date(); return d; }
+function setDashPeriod(p){ window._dashPeriod=p; ['today','week','month'].forEach(function(k){ var b=document.getElementById('dp_'+k); if(b) b.classList.toggle('active', k===p); }); renderNewDash(); }
+function toggleDashBox(id){ var el=document.getElementById(id); if(el) el.classList.toggle('open'); }
+function renderNewDash(){ var arr=[]; try{arr=JSON.parse(localStorage.getItem('kalyan_orders_v1')||'[]')}catch(e){arr=[]} var period=window._dashPeriod||'today'; var now=new Date(); now.setHours(0,0,0,0); var list=arr.filter(function(o){ var d=parseDashDate(o.dt); d.setHours(0,0,0,0); if(period==='today') return d.getTime()===now.getTime(); if(period==='week'){ var diff=(now.getTime()-d.getTime())/86400000; return diff>=0 && diff<7; } if(period==='month') return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth(); return true; }); var sale=0, units=0, pendN=0, pendAmt=0, udhari=0, delN=0, delAmt=0, bySm={}; list.forEach(function(o){ var v=parseFloat(o.total)||0; sale+=v; units+=parseInt(o.units)||0; var st=(o.stage||'order'); var bal=Math.max(0, v-(parseFloat(o.paidAmt)||0)); if(st==='delivered'){ delN++; delAmt+=v; } else { pendN++; pendAmt+=v; udhari+=bal; } var sm=o.salesman||'Shop / Direct'; bySm[sm]=bySm[sm]||{n:0,amt:0}; bySm[sm].n++; bySm[sm].amt+=v; }); var set=function(id,txt){ var e=document.getElementById(id); if(e) e.innerText=txt; }; set('dbSaleAmt','Rs '+Math.round(sale)); set('dbSaleSub', list.length+' Bill | '+units+' Unit'); set('dbBillN', list.length); set('dbBillSub','Rs '+Math.round(sale)); set('dbPendN', pendN); set('dbPendSub','Rs '+Math.round(pendAmt)+' | Udhari Rs '+Math.round(udhari)); set('dbDelN', delN); set('dbDelSub','Rs '+Math.round(delAmt)); var smKeys=Object.keys(bySm).sort(function(a,b){ return bySm[b].amt-bySm[a].amt; }); set('dbSmSub', smKeys.length? smKeys.map(function(k){ return k+' — Rs '+Math.round(bySm[k].amt)+' ('+bySm[k].n+' Bill)'; }).join(' • ') : 'Koi sale nahi'); try{ var r=getRole(); if(r&&r.name) set('dashAdminName','Admin: '+r.name); }catch(e){} var row=function(o){ return '<div class="drow"><span>'+(o.shop||'—')+' • '+(o.orderNo||'')+'</span><span>Rs '+Math.round(parseFloat(o.total)||0)+'</span></div>'; }; window._dashData={list:list, pend:list.filter(function(o){ return (o.stage||'order')!=='delivered'; }), del:list.filter(function(o){ return (o.stage||'order')==='delivered'; }), bySm:bySm, smKeys:smKeys, sale:sale, units:units}; var det=function(id,html){ var e=document.getElementById(id); if(e) e.innerHTML=html||'<div class="drow"><span>Kuch nahi</span></div>'; }; det('db_sale', list.map(row).join('')); det('db_bill', list.map(row).join('')); det('db_pend', list.filter(function(o){ return (o.stage||'order')!=='delivered'; }).map(row).join('')); det('db_del', list.filter(function(o){ return (o.stage||'order')==='delivered'; }).map(row).join('')); det('db_sm', smKeys.map(function(k){ return '<div class="drow"><span>'+k+'</span><span>Rs '+Math.round(bySm[k].amt)+' • '+bySm[k].n+' Bill</span></div>'; }).join('')); }
+function scrollToSalesman(){ showSalesmanManage('add'); }
 function menuAdd(w){
   closeMenus();
   if(w==='order') showTab('order');
   else if(w==='customer') showAdminEntity('customer');
   else if(w==='product') showAdminSection('add');
-  else if(w==='salesman') scrollToSalesman();
+  else if(w==='salesman') showSalesmanManage('add');
   else if(w==='supplier') showAdminEntity('supplier');
 }
 function menuRemove(w){
@@ -1738,10 +1730,10 @@ function menuRemove(w){
   if(w==='order') showTab('history');
   else if(w==='customer') showAdminEntity('customer');
   else if(w==='product') showAdminSection('remove');
-  else if(w==='salesman') scrollToSalesman();
+  else if(w==='salesman') showSalesmanManage('remove');
   else if(w==='supplier') showAdminEntity('supplier');
 }
-function showAdminEntity(which){
+function showAdminEntity(which){ if(which==='customer' && !boxAllowed('customer')){ boxSettingAlert(); return; } if(which!=='customer' && !boxAllowed('supplier')){ boxSettingAlert(); return; } hideAllAdminBoxes();
   var cu=document.getElementById('adminCustomerSection');
   var sp=document.getElementById('adminSupplierSection');
   var a=document.getElementById('adminAddSection');
@@ -2140,7 +2132,7 @@ function openSalesmanLogin(){ try{ openLoginGateway('gate'); }catch(e){} try{ pi
 <script>
 function openCustomerList(){
   try{document.querySelectorAll('.wrap, #orderBottom').forEach(function(e){e.style.display='none';});}catch(e){}
-  try{['historyPage','adminPage','vasuliPage','stockPage','reportPage'].forEach(function(id){var el=document.getElementById(id); if(el){el.classList.remove('show'); el.style.display='none';}});}catch(e){}
+  try{['historyPage','adminPage','vasuliPage','stockPage','reportPage','deliveryPage'].forEach(function(id){var el=document.getElementById(id); if(el){el.classList.remove('show'); el.style.display='none';}});}catch(e){}
   try{var asp=document.getElementById('addShopPage'); if(asp) asp.style.display='none';}catch(e){}
   var p=document.getElementById('customerListPage'); if(p) p.style.display='block';
   var cs=document.getElementById('custSearch'); if(cs) cs.value='';
@@ -2149,17 +2141,38 @@ function openCustomerList(){
   window.scrollTo(0,0);
 }
 function closeCustomerList(){ var p=document.getElementById('customerListPage'); if(p) p.style.display='none'; try{showTab('order');}catch(e){} }
+function getFullCustomerListData(){
+  var list=getAllCustomers().slice();
+  var seenM={}, seenN={};
+  list.forEach(function(c){ seenM[c.mobile]=1; seenN[String(c.name||'').toLowerCase().trim()]=1; });
+  function add(n,m,addr,dist,st){
+    n=String(n||'').trim(); m=String(m||'').replace(/[^0-9]/g,'');
+    if(!n && !m) return;
+    if(m && seenM[m]) return;
+    if(!m && seenN[n.toLowerCase()]) return;
+    if(m) seenM[m]=1; seenN[n.toLowerCase()]=1;
+    list.push({name:n||'(No Name)', mobile:m, addr:addr||'', district:dist||'', state:st||''});
+  }
+  try{ JSON.parse(localStorage.getItem('kalyan_shops_v1')||'[]').forEach(function(x){ add(x.shopName||x.name, x.mobile, x.address1, x.district, x.state); }); }catch(e){}
+  try{ JSON.parse(localStorage.getItem('kalyan_customers_v1')||'[]').forEach(function(x){ add(x.name, x.mobile, x.addr); }); }catch(e){}
+  try{ JSON.parse(localStorage.getItem('kalyan_orders_v1')||'[]').forEach(function(o){ add(o.shop, o.mobile); }); }catch(e){}
+  list.sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); });
+  return list;
+}
 function renderFullCustomerList(){
-  var list=getAllCustomers();
+  var list=getFullCustomerListData();
+  var total=list.length;
   var q=((document.getElementById('custSearch')||{}).value||'').toLowerCase().trim();
   if(q) list=list.filter(function(c){ return (c.name||'').toLowerCase().includes(q) || (c.mobile||'').includes(q); });
   var el=document.getElementById('fullCustomerList');
   var emp=document.getElementById('custEmpty');
+  var tt=document.getElementById('custTotal'); if(tt) tt.innerText='Total Customer: '+total+(q?' | Mile: '+list.length:'');
   if(!el) return;
   if(!list.length){ el.innerHTML=''; if(emp) emp.style.display='block'; return; }
   if(emp) emp.style.display='none';
   el.innerHTML=list.map(function(c){
-    return '<div style="display:flex;justify-content:space-between;align-items:center;background:#F2F4F2;border-radius:10px;padding:12px;margin-bottom:8px"><div><b>'+String(c.name||'').replace(/</g,'')+'</b><br><span style="font-size:13px;color:#555">📱 '+c.mobile+'</span>' + (c.addr ? '<br><span style="font-size:12px;color:#777">📍 '+String(c.addr).replace(/</g,'')+'</span>' : '') + ((c.district||c.state) ? '<br><span style="font-size:12px;color:#777">'+[c.district||'',c.state||''].filter(Boolean).join(', ')+'</span>' : '') + '</div><button onclick="selectCustomerFromList(\''+c.mobile+'\')" style="background:#1A8A3A;color:#fff;border:none;border-radius:8px;padding:9px 12px;font-weight:900;white-space:nowrap">ORDER</button></div>';
+    var btn = c.mobile ? '<button onclick="selectCustomerFromList(\''+c.mobile+'\')" style="background:#1A8A3A;color:#fff;border:none;border-radius:8px;padding:9px 12px;font-weight:900;white-space:nowrap">ORDER</button>' : '';
+    return '<div style="display:flex;justify-content:space-between;align-items:center;background:#F2F4F2;border-radius:10px;padding:12px;margin-bottom:8px"><div><b>'+String(c.name||'').replace(/</g,'')+'</b><br><span style="font-size:13px;color:#555">\uD83D\uDCF1 '+(c.mobile||'Mobile nahi hai')+'</span>' + (c.addr ? '<br><span style="font-size:12px;color:#777">\uD83D\uDCCD '+String(c.addr).replace(/</g,'')+'</span>' : '') + ((c.district||c.state) ? '<br><span style="font-size:12px;color:#777">'+[c.district||'',c.state||''].filter(Boolean).join(', ')+'</span>' : '') + '</div>'+btn+'</div>';
   }).join('');
 }
 function selectCustomerFromList(mobile){
@@ -2298,13 +2311,13 @@ body.shop-view #customerSelectBar{display:none !important;}
 </style>
 <style>
 /* ADMIN PAGE - top bar (header + tab patti) hatao */
-body.admin-page-view #topTabs{display:none !important}  /* Kalyan Enterprises wali patti rahegi, sirf tab patti hatayegi */
+#topTabs{display:none!important}  /* Kalyan Enterprises wali patti rahegi, sirf tab patti hatayegi */
 #adminPage .adminStats{display:none !important}  /* Total Orders / Total Amount wali line hatao */
 </style>
 <script>
 /* ADMIN MENU DROPDOWN - header ke neeche wali patti ki jagah */
 function toggleAdminMenu(e){ if(e) e.stopPropagation(); var p=document.getElementById('adminMenuPanel'); if(p) p.classList.toggle('open'); }
-function closeAdminMenu(){ var p=document.getElementById('adminMenuPanel'); if(p) p.classList.remove('open'); }
+function closeAdminMenu(){ var p=document.getElementById('adminMenuPanel'); if(p) p.classList.remove('open'); document.querySelectorAll('#adminMenuPanel .subWrap').forEach(function(s){ s.classList.remove('open'); }); }
 document.addEventListener('click', function(e){ if(!e.target.closest || !e.target.closest('#adminMenuDrop')) closeAdminMenu(); });
 </script>
 
@@ -2313,7 +2326,7 @@ document.addEventListener('click', function(e){ if(!e.target.closest || !e.targe
 function openSettings(){
   try{ showTab('admin'); }catch(e){}
   setTimeout(function(){
-    try{ var s=document.getElementById('adminSettings'); if(s) s.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+    try{ hideAllAdminBoxes(); ['adminSettings','upiSettingBlock','sbSettingBlock','dbCleanBlock'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display='block'; }); var s=document.getElementById('adminSettings'); if(s) s.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
   }, 300);
 }
 </script>
@@ -2566,7 +2579,7 @@ document.addEventListener('fullscreenchange', function(){
 <style>
 /* === APP START: login screen pe mobile me navigation button mat dikhao === */
 @media (max-width:768px){
-  body.gateLocked .appTabs, body.gateLocked .bottom, body.gateLocked #logoutBtn, body.gateLocked #deskBtn{display:none!important}
+  body.gateLocked .appTabs, body.gateLocked .bottom, body.gateLocked #logoutBtn, body.gateLocked #deskBtn, body.gateLocked #backBtn{display:none!important}
 }
 body.gateLocked #logoutBtn{display:none!important}
 </style>
@@ -2928,7 +2941,7 @@ function autoFillLiveLocation(){
       if(st) st.innerText='📍 GPS mil gaya: '+window._liveLocText+' — address aa raha hai...';
       var locEl=document.getElementById('asLocation');
       if(locEl && !locEl.value.trim()) locEl.value=window._liveLocText;
-      fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lon+'&addressdetails=1&accept-language=hi,en', {headers:{'Accept':'application/json'}})
+      fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lon+'&addressdetails=1&accept-language=en', {headers:{'Accept':'application/json'}})
       .then(function(r){ return r.json(); })
       .then(function(data){
         var a=(data&&data.address)||{};
@@ -2949,6 +2962,99 @@ function autoFillLiveLocation(){
     }, {enableHighAccuracy:true, timeout:10000, maximumAge:60000});
   }catch(e){ if(st) st.innerText='⚠️ Location nahi mila'; }
 }
+</script>
+
+<script>
+/* === ORDER DONE: customer name dikhao, quantity clear, salesman page pe wapas === */
+var LASTDONE_KEY='kalyan_last_done_v1';
+function clearOrderQuantities(){
+  try{
+    document.querySelectorAll('.card').forEach(function(c){
+      var u=c.querySelector('.unit'); if(u){ if(u.value!==undefined) u.value='0'; else u.innerText='0'; }
+      var cs=c.querySelector('.case'); if(cs){ if(cs.value!==undefined) cs.value='0'; else cs.innerText='0'; }
+      var sc=c.querySelector('.schemeInp'); if(sc) sc.value='';
+    });
+    var se=document.getElementById('search'); if(se) se.value='';
+    try{ filter(); }catch(e){}
+    try{ update(); }catch(e){}
+  }catch(e){}
+}
+function showOrderDoneBanner(d){
+  var el=document.getElementById('orderDoneBanner'); if(!el||!d) return;
+  var esc=function(x){ return String(x||'').replace(/</g,''); };
+  el.innerHTML='\u2705 <b>ORDER DONE</b>'+(d.orderNo?' ('+esc(d.orderNo)+')':'')+'<br>\uD83D\uDC64 Customer: <b>'+esc(d.shop)+'</b>'+(d.mobile?'<br>\uD83D\uDCF1 Mobile: <b>'+esc(d.mobile)+'</b>':'')+'<br><span style="font-size:13px;color:#555">Agla order ke liye naya Customer select karo</span>';
+  el.style.display='block';
+}
+function afterOrderDone(shop,mobile,orderNo,salesman){
+  var d={shop:shop,mobile:mobile,orderNo:orderNo,t:Date.now()};
+  try{ localStorage.setItem(LASTDONE_KEY, JSON.stringify(d)); }catch(e){}
+  clearOrderQuantities();
+  if(salesman){
+    try{ openAddOrder(); }catch(e){ try{ showTab('order'); }catch(e2){} }
+  }
+  showOrderDoneBanner(d);
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+(function(){
+  var _o=window.onCustomerSelect;
+  if(typeof _o==='function'){
+    window.onCustomerSelect=function(){ var r=_o.apply(this,arguments); try{ var sel=document.getElementById('customerSelect'); if(sel&&sel.value){ var b=document.getElementById('orderDoneBanner'); if(b) b.style.display='none'; } }catch(e){} return r; };
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    try{ var d=JSON.parse(localStorage.getItem(LASTDONE_KEY)||'null'); if(d && Date.now()-d.t<600000) showOrderDoneBanner(d); }catch(e){}
+  });
+})();
+</script>
+
+<script>
+/* === SEARCHABLE CUSTOMER SELECT (salesman/admin) ===
+   Asli #customerSelect hidden rehta hai (baaki sab code usi se chalta hai).
+   Ye box uske options ko type karke search + select karne deta hai. */
+(function(){
+  var sel=document.getElementById('customerSelect'), inp=document.getElementById('csSearch'),
+      list=document.getElementById('csList'), clr=document.getElementById('csClear');
+  if(!sel||!inp||!list||!clr) return;
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function items(){
+    var a=[]; for(var i=0;i<sel.options.length;i++){ var o=sel.options[i]; if(!o.value) continue;
+      var p=o.text.split(' \u2014 '); a.push({mobile:o.value,name:p[0],text:o.text}); }
+    return a;
+  }
+  function render(){
+    var q=inp.value.trim().toLowerCase(), words=q?q.split(/\s+/):[];
+    var all=items(), res=all.filter(function(c){ var t=(c.name+' '+c.mobile).toLowerCase(); return words.every(function(w){return t.indexOf(w)>-1;}); });
+    var html=res.slice(0,60).map(function(c){
+      return '<div class="csItem" data-m="'+esc(c.mobile)+'" style="padding:12px 14px;border-bottom:1px solid #eee;font-size:16px;cursor:pointer"><b>'+esc(c.name)+'</b><br><span style="font-size:13px;color:#666">\uD83D\uDCF1 '+esc(c.mobile)+'</span></div>';
+    }).join('');
+    if(!res.length) html='<div style="padding:14px;color:#888;font-size:15px">Koi customer nahi mila</div>';
+    else if(res.length>60) html+='<div style="padding:10px;color:#888;font-size:13px;text-align:center">Aur '+(res.length-60)+' hain — type karke chhota karo</div>';
+    list.innerHTML=html; list.style.display='block';
+  }
+  function closeList(){ list.style.display='none'; }
+  function showSelected(){
+    var o=sel.options[sel.selectedIndex];
+    if(sel.value && o){ inp.value=o.text; clr.style.display='block'; inp.style.borderColor='#1A8A3A'; }
+    else { inp.value=''; clr.style.display='none'; inp.style.borderColor='#FF7A00'; }
+  }
+  function pick(m){
+    sel.value=m; closeList(); showSelected(); inp.blur();
+    sel.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  inp.addEventListener('focus',function(){ if(sel.value) inp.select(); render(); });
+  inp.addEventListener('input',function(){ clr.style.display=inp.value?'block':'none'; render(); });
+  list.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  list.addEventListener('click',function(e){ var it=e.target.closest('.csItem'); if(it) pick(it.getAttribute('data-m')); });
+  clr.addEventListener('click',function(){
+    sel.value=''; inp.value=''; clr.style.display='none'; inp.style.borderColor='#FF7A00';
+    sel.dispatchEvent(new Event('change',{bubbles:true})); inp.focus();
+  });
+  document.addEventListener('click',function(e){ if(!document.getElementById('csWrap').contains(e.target)){ closeList(); if(document.activeElement!==inp) showSelected(); } });
+  inp.addEventListener('blur',function(){ setTimeout(function(){ closeList(); showSelected(); },150); });
+  /* sel.value code se badle (openAddOrder, reset, etc.) to box bhi badal jaye */
+  var last=sel.value;
+  setInterval(function(){ if(sel.value!==last){ last=sel.value; if(document.activeElement!==inp) showSelected(); } },300);
+  showSelected();
+})();
 </script>
 </body>
 </html>
