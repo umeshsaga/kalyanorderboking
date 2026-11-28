@@ -656,6 +656,118 @@ function order(){
   KE._pendingOrder={shop:shop, mobile:mobile, salesman:_salesman, items:items, payType:payType, paidAmt:paidAmt, payMode:payMode, receivedBy:payReceivedBy, receiptNo:payReceiptNo, editNo:KE._editingOrderNo||''};
   showOrderSummary();
 }
+
+/* ===== v16 SCHEME - SIRF SALESMAN / ADMIN - SHOP OWNER KE LIYE NAHI =====
+   Type 1 - QUANTITY: Scheme 10+1 -> included products ka total qty dekh ke free qty nikalta hai,
+           phir system puchta hai FREE me kaunsa product dena hai (Case/Unit select karke).
+   Type 2 - RATE: Included products pe naya rate apply ho jata hai.
+   Scheme single product pe bhi, aur multiple products milake bhi lag sakti hai (editable). */
+function isSchemeAllowed(){ try{var _r=JSON.parse(localStorage.getItem('kalyan_role_v1')||'null'); return !(_r&&_r.role==='shop');}catch(e){return true;} }
+function parseSchemePattern(s){ var m=String(s||'').match(/(\d+)\s*\+\s*(\d+)/); if(!m) return null; return {buy:parseInt(m[1])||0, free:parseInt(m[2])||0}; }
+function getSchemeCheckedNames(){
+  var out=[]; document.querySelectorAll('#schProductList input[type="checkbox"]:checked').forEach(function(c){ out.push(c.getAttribute('data-name')||''); }); return out;
+}
+function toggleSchemeType(){
+  var ty=(document.getElementById('schType')||{}).value||'quantity';
+  var rp=document.getElementById('schPatternRow'); if(rp) rp.style.display=(ty==='quantity')?'':'none';
+  var rr=document.getElementById('schRateRow'); if(rr) rr.style.display=(ty==='rate')?'':'none';
+  var res=document.getElementById('schResult'); if(res) res.innerHTML='';
+  try{ setTimeout(function(){ autoCalcSchemeRate(); }, 50); }catch(e){}
+}
+function autoCalcSchemeRate(){
+  /* v17: Scheme ka rate AUTOMATIC calculate - editable hai, Admin/Salesman badal sakta hai */
+  var ty=(document.getElementById('schType')||{}).value||'quantity';
+  var pat=parseSchemePattern((document.getElementById('schPattern')||{}).value||'');
+  var info=document.getElementById('schAutoRateInfo');
+  if(!pat||pat.buy<=0){ if(info) info.innerHTML=''; return; }
+  var names=getSchemeCheckedNames();
+  if(!names.length){ if(info) info.innerHTML=''; return; }
+  var rows={}; document.querySelectorAll('#orderSummaryModal .osRow').forEach(function(r){ rows[r.getAttribute('data-name')||'']=r; });
+  var firstRate=0; names.forEach(function(n){ if(!firstRate){ var r=rows[n]; if(r) firstRate=parseFloat((r.querySelector('.osRate')||{}).value||'0')||0; } });
+  if(!firstRate){ if(info) info.innerHTML=''; return; }
+  var eff=firstRate*pat.buy/(pat.buy+pat.free); eff=Math.round(eff*100)/100;
+  if(ty==='rate'){
+    /* Auto bhardo - lekin agar Admin/Salesman ne haath se badla hai toh usko mat chhedo */
+    if(!KE._schemeRateManual){ var nr=document.getElementById('schNewRate'); if(nr) nr.value=eff; }
+    if(info) info.innerHTML='<div style="color:#1A7A2E;font-size:12px;font-weight:800">🤖 Auto Rate: Rs '+eff.toFixed(2)+' (Purana Rs '+firstRate.toFixed(2)+' × '+pat.buy+' ÷ '+(pat.buy+pat.free)+') - chaaho toh badal sakte ho</div>';
+  } else {
+    if(info) info.innerHTML='<div style="color:#1A7A2E;font-size:12px">🤖 Quantity Scheme: '+pat.buy+'+'+pat.free+' pe Effective Rate Rs '+eff.toFixed(2)+' / pc banta hai (Purana Rs '+firstRate.toFixed(2)+')</div>';
+  }
+}
+function markSchemeRateManual(){ KE._schemeRateManual=true; }
+function applySchemeInSummary(){
+  if(!isSchemeAllowed()){ alert('Scheme sirf Salesman / Admin laga sakte hain'); return; }
+  var ty=(document.getElementById('schType')||{}).value||'quantity';
+  var names=getSchemeCheckedNames();
+  if(!names.length){ alert('Pehle kam se kam 1 product select karo - Scheme kis pe lagani hai'); return; }
+  var rows={}; document.querySelectorAll('#orderSummaryModal .osRow').forEach(function(r){ rows[r.getAttribute('data-name')||'']=r; });
+  if(ty==='rate'){
+    var nrEl=document.getElementById('schNewRate');
+    var nr=parseFloat((nrEl||{}).value||'0')||0;
+    var pat2=parseSchemePattern((document.getElementById('schPattern')||{}).value||'');
+    var msg='';
+    if(nr>0){
+      /* Admin/Salesman ne haath se rate badla hai - wahi lagega */
+      names.forEach(function(n){ var r=rows[n]; if(!r) return; var inp=r.querySelector('.osRate'); if(inp) inp.value=nr; });
+      msg='✅ Rate Scheme lag gaya - Rs '+nr.toFixed(2)+' (aapke badle hue rate se, '+names.length+' product pe)';
+    } else if(pat2&&pat2.buy>0){
+      /* Khali hai toh AUTO per-product rate: har product ka apna rate × buy ÷ (buy+free) */
+      names.forEach(function(n){ var r=rows[n]; if(!r) return; var inp=r.querySelector('.osRate'); if(!inp) return;
+        var oldR=parseFloat(inp.value||'0')||0; var eff2=Math.round(oldR*pat2.buy/(pat2.buy+pat2.free)*100)/100; inp.value=eff2; });
+      msg='✅ Rate Scheme lag gaya - AUTO Rate (har product ka apna rate × '+pat2.buy+' ÷ '+(pat2.buy+pat2.free)+')';
+    } else { alert('Naya Rate dalo ya Scheme jaise 10+1 likho'); return; }
+    updateSummaryTotals();
+    var res=document.getElementById('schResult'); if(res) res.innerHTML='<div style="color:#1A7A2E;font-weight:800;font-size:13px">'+msg+'</div>';
+    return;
+  }
+  /* QUANTITY type */
+  var pat=parseSchemePattern((document.getElementById('schPattern')||{}).value||'');
+  if(!pat||pat.buy<=0){ alert('Scheme sahi likho - jaise 10+1'); return; }
+  var totalQty=0; names.forEach(function(n){ var r=rows[n]; if(!r) return;
+    var u=parseInt((r.querySelector('.osUnit')||{}).value||'0')||0;
+    var cs=parseInt((r.querySelector('.osCase')||{}).value||'0')||0;
+    var cq=parseInt(r.getAttribute('data-cq'))||0; totalQty+=(u+cs*cq); });
+  var freeQty=Math.floor(totalQty/pat.buy)*pat.free;
+  if(freeQty<=0){ alert('Scheme nahi bani - Total qty '+totalQty+' hai, '+pat.buy+'+'+pat.free+' ke liye kam se kam '+pat.buy+' qty chahiye'); return; }
+  var opts=names.map(function(n){ return '<option value="'+esc(n).replace(/"/g,'&quot;')+'">'+esc(n)+'</option>'; }).join('');
+  var res=document.getElementById('schResult');
+  if(res) res.innerHTML='<div style="background:#E8F5E9;border:1px solid #1A7A2E;border-radius:8px;padding:8px;font-size:13px">'
+    +'<b>🎁 Scheme bani! Total: '+totalQty+' | Scheme: '+pat.buy+'+'+pat.free+' | FREE qty: '+freeQty+'</b><br>'
+    +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'
+    +'<label style="flex:1">Free Product<br><select id="schFreeName" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px">'+opts+'</select></label>'
+    +'<label>Free me kya?<br><select id="schFreeKind" style="padding:6px;border:1px solid #ccc;border-radius:6px"><option value="UNIT">Pcs / Unit</option><option value="CASE">Case</option></select></label>'
+    +'<label>Free Qty<br><input id="schFreeQty" type="number" min="1" value="'+freeQty+'" style="width:70px;padding:6px;border:1px solid #ccc;border-radius:6px"></label></div>'
+    +'<button onclick="addFreeProductRow()" style="margin-top:8px;background:#1A7A2E;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:900;cursor:pointer">➕ FREE PRODUCT ADD KARO</button>'
+    +'<div style="font-size:11px;color:#555;margin-top:4px">Free product ka rate Rs 0 hoga - paisa nahi lagega, stock se katega.</div></div>';
+}
+function addFreeProductRow(){
+  if(!isSchemeAllowed()) return;
+  var name=(document.getElementById('schFreeName')||{}).value||'';
+  var kind=(document.getElementById('schFreeKind')||{}).value||'UNIT';
+  var qty=Math.max(1, parseInt((document.getElementById('schFreeQty')||{}).value||'1')||1);
+  var pat=(document.getElementById('schPattern')||{}).value||'';
+  var srcRow=null; document.querySelectorAll('#orderSummaryModal .osRow').forEach(function(r){ if((r.getAttribute('data-name')||'')===name) srcRow=r; });
+  if(!srcRow){ alert('Free product nahi mila'); return; }
+  var cq=parseInt(srcRow.getAttribute('data-cq'))||0;
+  var ul=srcRow.getAttribute('data-unitlabel')||'UNIT';
+  var u=(kind==='UNIT')?qty:0, cs=(kind==='CASE')?qty:0;
+  var q=function(s){ return esc(s).replace(/"/g,'&quot;'); };
+  var rowsBox=document.getElementById('osRowsBox');
+  var html='<div class="osRow" data-name="'+q(name)+' (FREE)" data-cq="'+cq+'" data-orig="0" data-scheme-orig="" data-unitlabel="'+q(ul)+'" style="border:2px solid #1A7A2E;border-radius:10px;padding:8px;margin-bottom:8px;background:#F1F8E9">'
+    +'<div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">🎁 '+esc(name)+' (FREE - Scheme '+esc(pat)+')</b>'
+    +'<button onclick="removeSummaryRow(this)" style="background:#D32F2F;color:#fff;border:none;border-radius:6px;padding:2px 8px;font-weight:900;cursor:pointer">✖</button></div>'
+    +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'
+    +'<label style="flex:1;font-size:12px">UNIT<br><input class="osUnit" type="number" min="0" value="'+u+'" oninput="updateSummaryTotals()" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px"></label>'
+    +'<label style="flex:1;font-size:12px">CASE<br><input class="osCase" type="number" min="0" value="'+cs+'" oninput="updateSummaryTotals()" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px"></label>'
+    +'<label style="flex:1;font-size:12px">RATE 🔒<br><input class="osRate" type="number" min="0" step="0.01" value="0" readonly disabled style="width:100%;padding:6px;border:1px solid #ddd;border-radius:6px;background:#eee;color:#666"></label></div>'
+    +'<div style="display:flex;gap:6px;margin-top:6px"><input class="osScheme" value="FREE - Scheme '+q(pat)+'" readonly style="flex:1;padding:6px;border:1px solid #ccc;border-radius:6px">'
+    +'<span class="osLineTot" style="font-weight:900;font-size:14px;align-self:center">Rs 0</span></div>'
+    +'<div style="font-size:11px;color:#1A7A2E">🎁 FREE product - paisa nahi lagega | 1 CASE = '+cq+' '+esc(ul)+'</div></div>';
+  if(rowsBox) rowsBox.insertAdjacentHTML('beforeend', html); else { var m=document.getElementById('orderSummaryModal'); if(m) m.insertAdjacentHTML('beforeend', html); }
+  var res=document.getElementById('schResult'); if(res) res.innerHTML='<div style="color:#1A7A2E;font-weight:800;font-size:13px">✅ FREE product add ho gaya - '+esc(name)+' ('+qty+' '+kind+') - Rs 0</div>';
+  updateSummaryTotals();
+}
+
 /* STEP 2 — EDITABLE SUMMARY: qty / rate / scheme badlo, item hatao, total live dekho */
 function showOrderSummary(){
   var p=KE._pendingOrder; if(!p) return;
@@ -683,7 +795,19 @@ function showOrderSummary(){
     +'<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🧾 ORDER SUMMARY</h3><button onclick="cancelOrderSummary()" style="background:#eee;border:none;border-radius:8px;padding:4px 10px;font-weight:900;cursor:pointer">✖</button></div>'
     +'<div style="font-size:13px;color:#444;margin:6px 0">'+esc(p.shop)+' • '+esc(p.mobile)+(p.editNo?'<br><b style="color:#B26A00">✏️ MODIFY MODE — Order No: '+esc(p.editNo)+'</b>':'')+'</div>'
     +(_isShopOwner?'<div style="font-size:12px;color:#B71C1C;margin-bottom:8px">🔒 Rate / Scheme locked hai — sirf Qty badal sakte ho. Rate change sirf Salesman / Admin kar sakte hain.</div>':'<div style="font-size:12px;color:#777;margin-bottom:8px">Qty / Rate / Scheme badal sakte ho. Item hatane ke liye ✖ dabao.</div>')
-    +rows
+    +'<div id="osRowsBox">'+rows+'</div>'
+    +(_isShopOwner?'':'<div id="schPanel" style="border:2px dashed #FF7A00;border-radius:10px;padding:10px;margin:10px 0;background:#FFF8E1">'
+      +'<b style="font-size:14px">🎁 SCHEME LAGAO <span style="font-size:11px;color:#666">(Sirf Salesman / Admin)</span></b>'
+      +'<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'
+      +'<label style="flex:1;font-size:12px">Scheme Type<br><select id="schType" onchange="KE._schemeRateManual=false;toggleSchemeType();autoCalcSchemeRate()" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px"><option value="quantity">Quantity - Free Product</option><option value="rate">Rate - Naya Rate</option></select></label>'
+      +'<label id="schPatternRow" style="flex:1;font-size:12px">Scheme (jaise 10+1)<br><input id="schPattern" value="10+1" placeholder="10+1" oninput="KE._schemeRateManual=false;autoCalcSchemeRate()" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px"></label>'
+      +'<label id="schRateRow" style="flex:1;font-size:12px;display:none">Naya Rate (Rs)<br><input id="schNewRate" type="number" min="0" step="0.01" placeholder="Naya Rate" oninput="markSchemeRateManual()" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px"></label></div>'
+      +'<div id="schAutoRateInfo" style="margin-top:6px"></div>'
+      +'<div style="font-size:12px;font-weight:800;margin-top:8px">Scheme kis product pe lagegi? (tick karo - editable)</div>'
+      +'<div id="schProductList" style="max-height:120px;overflow:auto;margin-top:4px">'+p.items.map(function(it){ return '<label style="display:block;font-size:13px;padding:3px 0"><input type="checkbox" checked data-name="'+q(it.name)+'" onchange="KE._schemeRateManual=false;autoCalcSchemeRate()"> '+esc(it.name)+'</label>'; }).join('')+'</div>'
+      +'<button onclick="applySchemeInSummary()" style="margin-top:8px;background:#FF7A00;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:900;cursor:pointer">🎁 SCHEME APPLY KARO</button>'
+      +'<div id="schResult" style="margin-top:8px"></div>'
+      +'<div style="font-size:11px;color:#666;margin-top:4px">Example: Lahori Jeera 5cs + Niboo 5cs tick karo + 10+1 likho = Total 10cs, FREE 1 milega. System puchega FREE me kaunsa product dena hai.</div></div>')
     +'<div style="border-top:2px solid #222;padding-top:8px;font-size:14px"><div style="display:flex;justify-content:space-between"><span>Total</span><b id="osTotal">Rs 0</b></div>'
     +'<div style="display:flex;justify-content:space-between"><span>Payment</span><b>💳 CREDIT (Udhar)</b></div></div>'
     +'<div style="display:flex;gap:8px;margin-top:12px"><button onclick="cancelOrderSummary()" style="flex:1;background:#eee;border:none;border-radius:10px;padding:12px;font-weight:900;cursor:pointer">✖ CANCEL</button>'
