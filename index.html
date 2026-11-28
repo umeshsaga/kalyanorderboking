@@ -659,20 +659,21 @@ function order(){
 /* STEP 2 — EDITABLE SUMMARY: qty / rate / scheme badlo, item hatao, total live dekho */
 function showOrderSummary(){
   var p=KE._pendingOrder; if(!p) return;
+  var _isShopOwner=false; try{var _rr0=JSON.parse(localStorage.getItem('kalyan_role_v1')||'null'); if(_rr0&&_rr0.role==='shop') _isShopOwner=true;}catch(e){} /* v14: Owner page me Rate lock */
   var q=function(s){ return esc(s).replace(/"/g,'&quot;'); }; /* attribute me " tootega nahi */
   var m=document.getElementById('orderSummaryModal');
   if(!m){ m=document.createElement('div'); m.id='orderSummaryModal'; m.style.cssText='position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding:12px;overflow:auto'; document.body.appendChild(m); }
   var rows='';
   p.items.forEach(function(it){
-    rows+='<div class="osRow" data-name="'+q(it.name)+'" data-cq="'+it.cq+'" data-unitlabel="'+q(it.unitLabel)+'" style="border:1px solid #eee;border-radius:10px;padding:8px;margin-bottom:8px">'
+    rows+='<div class="osRow" data-name="'+q(it.name)+'" data-cq="'+it.cq+'" data-orig="'+it.rate+'" data-scheme-orig="'+q(it.scheme||'')+'" data-unitlabel="'+q(it.unitLabel)+'" style="border:1px solid #eee;border-radius:10px;padding:8px;margin-bottom:8px">'
       +'<div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">'+esc(it.name)+'</b>'
       +'<button onclick="removeSummaryRow(this)" style="background:#D32F2F;color:#fff;border:none;border-radius:6px;padding:2px 8px;font-weight:900;cursor:pointer">✖</button></div>'
       +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'
       +'<label style="flex:1;font-size:12px">UNIT<br><input class="osUnit" type="number" min="0" value="'+it.u+'" oninput="updateSummaryTotals()" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px"></label>'
       +'<label style="flex:1;font-size:12px">CASE<br><input class="osCase" type="number" min="0" value="'+it.cs+'" oninput="updateSummaryTotals()" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px"></label>'
-      +'<label style="flex:1;font-size:12px">RATE<br><input class="osRate" type="number" min="0" step="0.01" value="'+it.rate+'" oninput="updateSummaryTotals()" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px"></label>'
+      +(_isShopOwner?'<label style="flex:1;font-size:12px">RATE 🔒<br><input class="osRate" type="number" min="0" step="0.01" value="'+it.rate+'" readonly disabled style="width:100%;padding:6px;border:1px solid #ddd;border-radius:6px;background:#eee;color:#666"></label>':'<label style="flex:1;font-size:12px">RATE<br><input class="osRate" type="number" min="0" step="0.01" value="'+it.rate+'" oninput="updateSummaryTotals()" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px"></label>')
       +'</div>'
-      +'<div style="display:flex;gap:6px;margin-top:6px"><input class="osScheme" value="'+q(it.scheme)+'" placeholder="Scheme (optional)" style="flex:1;padding:6px;border:1px solid #ccc;border-radius:6px">'
+      +'<div style="display:flex;gap:6px;margin-top:6px"><input class="osScheme" value="'+q(it.scheme)+'" placeholder="Scheme (optional)" '+(_isShopOwner?'readonly disabled style="flex:1;padding:6px;border:1px solid #ddd;border-radius:6px;background:#eee;color:#666"':'style="flex:1;padding:6px;border:1px solid #ccc;border-radius:6px"')+'>'
       +'<span class="osLineTot" style="font-weight:900;font-size:14px;align-self:center">Rs 0</span></div>'
       +'<div style="font-size:11px;color:#777">1 CASE = '+it.cq+' '+esc(it.unitLabel)+'</div>'
       +'</div>';
@@ -681,7 +682,7 @@ function showOrderSummary(){
   m.innerHTML='<div style="background:#fff;border-radius:16px;width:100%;max-width:480px;padding:14px;margin:auto">'
     +'<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🧾 ORDER SUMMARY</h3><button onclick="cancelOrderSummary()" style="background:#eee;border:none;border-radius:8px;padding:4px 10px;font-weight:900;cursor:pointer">✖</button></div>'
     +'<div style="font-size:13px;color:#444;margin:6px 0">'+esc(p.shop)+' • '+esc(p.mobile)+(p.editNo?'<br><b style="color:#B26A00">✏️ MODIFY MODE — Order No: '+esc(p.editNo)+'</b>':'')+'</div>'
-    +'<div style="font-size:12px;color:#777;margin-bottom:8px">Qty / Rate / Scheme badal sakte ho. Item hatane ke liye ✖ dabao.</div>'
+    +(_isShopOwner?'<div style="font-size:12px;color:#B71C1C;margin-bottom:8px">🔒 Rate / Scheme locked hai — sirf Qty badal sakte ho. Rate change sirf Salesman / Admin kar sakte hain.</div>':'<div style="font-size:12px;color:#777;margin-bottom:8px">Qty / Rate / Scheme badal sakte ho. Item hatane ke liye ✖ dabao.</div>')
     +rows
     +'<div style="border-top:2px solid #222;padding-top:8px;font-size:14px"><div style="display:flex;justify-content:space-between"><span>Total</span><b id="osTotal">Rs 0</b></div>'
     +'<div style="display:flex;justify-content:space-between"><span>Payment</span><b>💳 CREDIT (Udhar)</b></div></div>'
@@ -720,8 +721,11 @@ function confirmOrderSummary(){
     var cs=Math.max(0, parseInt((r.querySelector('.osCase')||{}).value||'0')||0);
     var rate=Math.max(0, parseFloat((r.querySelector('.osRate')||{}).value||'0')||0);
     var sch=((r.querySelector('.osScheme')||{}).value||'').trim();
+    var orig=Math.max(0, parseFloat(r.getAttribute('data-orig')||'0')||0); /* v13: Summary khulne ke time wala catalog rate */
+    var _isShop2=false; try{var _rr2=JSON.parse(localStorage.getItem('kalyan_role_v1')||'null'); if(_rr2&&_rr2.role==='shop') _isShop2=true;}catch(e){} /* v14: Owner ke liye final guard */
+    if(_isShop2){ rate=orig; sch=r.getAttribute('data-scheme-orig')||''; }
     if(u<=0 && cs<=0) return;
-    items.push({name:name, u:u, cs:cs, cq:cq, rate:rate, unitLabel:r.getAttribute('data-unitlabel')||'UNIT', scheme:sch});
+    items.push({name:name, u:u, cs:cs, cq:cq, rate:rate, orig:orig, unitLabel:r.getAttribute('data-unitlabel')||'UNIT', scheme:sch});
   });
   if(!items.length){ alert('Koi item nahi bacha — kam se kam 1 item ki qty dalo'); return; }
   var tot=0, units=0;
@@ -735,13 +739,13 @@ function confirmOrderSummary(){
   var _items=[], _toDec=[];
   items.forEach(function(it){
     var schTxt=it.scheme?' | Scheme: '+it.scheme:'';
-    if(it.u>0){ var a=Math.round(it.u*it.rate); lines.push('• '+it.name+' - '+it.u+' '+it.unitLabel+' x Rs '+it.rate.toFixed(2)+' = Rs '+a+schTxt); _items.push(it.name+' - '+it.u+' '+it.unitLabel+' @ '+it.rate.toFixed(2)+schTxt); }
-    if(it.cs>0){ var b=Math.round(it.cs*it.rate*it.cq); lines.push('• '+it.name+' - '+it.cs+' CASE ('+(it.cs*it.cq)+' '+it.unitLabel+') x Rs '+(it.rate*it.cq).toFixed(2)+' = Rs '+b+schTxt); _items.push(it.name+' - '+it.cs+' CASE ('+(it.cs*it.cq)+' '+it.unitLabel+') @ '+it.rate.toFixed(2)+schTxt); }
+    if(it.u>0){ var a=Math.round(it.u*it.rate); lines.push('• '+it.name+' - '+it.u+' '+it.unitLabel+' x Rs '+it.rate.toFixed(2)+' = Rs '+a); _items.push(it.name+' - '+it.u+' '+it.unitLabel+' @ '+it.rate.toFixed(2)+schTxt); }
+    if(it.cs>0){ var b=Math.round(it.cs*it.rate*it.cq); lines.push('• '+it.name+' - '+it.cs+' CASE ('+(it.cs*it.cq)+' '+it.unitLabel+') x Rs '+(it.rate*it.cq).toFixed(2)+' = Rs '+b); _items.push(it.name+' - '+it.cs+' CASE ('+(it.cs*it.cq)+' '+it.unitLabel+') @ '+it.rate.toFixed(2)+schTxt); }
+    if(it.orig>0 && Math.abs(it.rate-it.orig)>0.005) lines.push('Note :- rate changed in this product'); /* v13: rate badla to usi product ke neeche note */
     _toDec.push([it.name, it.u + it.cs*it.cq]);
   });
   lines.push(''); lines.push('*Total: Rs '+tot+' | '+units+' Unit*');
-  lines.push('*Payment:* CREDIT (Udhar)');
-  lines.push('');
+  /* v13: Payment line nahi — message Total pe khatam */
   _toDec.forEach(function(d){ safeCall(function(){ decreaseStock(d[0], d[1]); }); }); /* STOCK AB katega — validation pass ho chuki */
   try{ saveOrderToSheet(p.shop,p.mobile,_items.join(' | '),String(tot),units,orderNo,p.salesman,p.payType,paidAmt,{mode:p.payMode,receivedBy:p.receivedBy,receiptNo:payReceiptNo}); }catch(e){}
   var waUrl='https://wa.me/9644554496?text='+encodeURIComponent(lines.join('\n'));
@@ -1312,10 +1316,7 @@ function renderAdmin(){
   arr.forEach(function(o){var t=parseFloat(o.total)||0; tot+=t; if(o.paid) collected+=t; else pending+=t;});
   var r=getRole();
   document.getElementById('adminNameLine').innerText = r&&r.name ? 'Admin: '+r.name : 'Kalyan Enterprises'; safeCall(function(){ renderNewDash(); });
-  var _ao=document.getElementById('aOrders'); if(_ao) _ao.innerText=arr.length;
-  var _aa=document.getElementById('aAmt'); if(_aa) _aa.innerText='Rs '+Math.round(tot);
-  var _ap=document.getElementById('aPending'); if(_ap) _ap.innerText='Rs '+Math.round(pending);
-  var _ac=document.getElementById('aCollected'); if(_ac) _ac.innerText='Rs '+Math.round(collected);
+  /* v15: Dead code saaf - aOrders/aAmt/aPending/aCollected HTML me hai hi nahi, isliye ye 4 lines hata di */
   var _newBills=arr.filter(function(o){return getStage(o)==='order';});
   var _nbHtml=_newBills.length?'<div style="background:#FFF3E0;border:1.5px solid #FF7A00;border-radius:12px;padding:12px;margin-bottom:12px"><p style="font-weight:900;font-size:16px">🆕 NAYE SYNCED BILL - Update Karo ('+_newBills.length+')</p><p style="font-size:12px;color:#666">Salesman se aaye naye bill. UPDATE dabate hi bill Pending for Delivery me chala jayega.</p>'+_newBills.map(function(o){return '<div style="border-top:1px solid #eee;padding:8px 0"><b>'+o.shop+'</b> - '+o.mobile+'<br>Order No: '+(o.orderNo||'-')+' | Total: Rs '+o.total+(o.salesman?' | Salesman: '+o.salesman:'')+'<br><span style="font-size:13px;color:#666">'+(o.items||'')+'</span><br><button class="paidBtn" onclick="confirmBill(\''+(o.orderNo||'')+'\')">✅ BILL UPDATE - Pending for Delivery</button></div>';}).join('')+'</div>':'';
   document.getElementById('adminList').innerHTML='<p style="font-weight:900;margin-bottom:8px">Recent Orders</p>'+_nbHtml+arr.slice(0,20).map(function(o){return '<div class="histCard"><b style="color:#1A8A3A">Order No: '+(o.orderNo||'-')+'</b>'+(o.salesman?' <span style="font-size:13px;color:#666">(Salesman: '+o.salesman+')</span>':'')+'<br><b>'+o.shop+'</b> - '+o.mobile+'<br><span style="font-size:13px;color:#666">'+o.dt+'</span><br><b>Total: Rs '+o.total+'</b> | <span class="'+(o.paid?'paidTag':'unpaidTag')+'">'+(o.paid?'✅ Paid':'⏳ Udhar')+'</span></div>'}).join(''); try{var _ad2=getAdminCred(); var _el=document.getElementById('adminIdShow'); if(_el) _el.innerText=_ad2.id;}catch(e){}
@@ -2412,7 +2413,7 @@ body.salesman-view .wrap{padding:0 8px !important;}
 </script>
 <script>
 function rateChanged(inp){
-  try{
+  try{ var _rs=false; try{var _rr3=JSON.parse(localStorage.getItem('kalyan_role_v1')||'null'); if(_rr3&&_rr3.role==='shop') _rs=true;}catch(e){} if(_rs) return; /* v14: Owner rate nahi badal sakta */
     var card=inp.closest ? inp.closest('.card') : null; if(!card) return;
     var v=parseFloat(inp.value); if(isNaN(v)||v<0) v=0;
     card.setAttribute('data-rate', v);
@@ -3103,20 +3104,19 @@ function clearOrderQuantities(){
     safeCall(function(){ update(); });
   }catch(e){}
 }
-function showOrderDoneBanner(d){
-  var el=document.getElementById('orderDoneBanner'); if(!el||!d) return; 
-  el.innerHTML='\u2705 <b>ORDER DONE</b>'+(d.orderNo?' ('+esc(d.orderNo)+')':'')+'<br>\uD83D\uDC64 Customer: <b>'+esc(d.shop)+'</b>'+(d.mobile?'<br>\uD83D\uDCF1 Mobile: <b>'+esc(d.mobile)+'</b>':'')+'<br><span style="font-size:13px;color:#555">Agla order ke liye naya Customer select karo</span>';
-  el.style.display='block';
+function showOrderDoneBanner(d){ /* v15: ORDER DONE banner hamesha band - kabhi dobara nahi dikhega */
+  var el=document.getElementById('orderDoneBanner'); if(el) el.style.display='none';
 }
 function afterOrderDone(shop,mobile,orderNo,salesman){
   var d={shop:shop,mobile:mobile,orderNo:orderNo,t:Date.now()};
-  safeCall(function(){ localStorage.setItem(LASTDONE_KEY, JSON.stringify(d)); });
+  /* v15: ORDER DONE banner band - LASTDONE save nahi, purana key bhi clear */
+  safeCall(function(){ localStorage.removeItem(LASTDONE_KEY); });
   clearOrderQuantities();
   safeCall(function(){ localStorage.removeItem(GATE_KEY); });
   if(salesman){
     try{ openAddOrder(); }catch(e){ safeCall(function(){ showTab('order'); }); }
   }
-  showOrderDoneBanner(d);
+  safeCall(function(){ var _b=document.getElementById('orderDoneBanner'); if(_b) _b.style.display='none'; });
   safeCall(function(){ window.scrollTo(0,0); });
 }
 (function(){
@@ -3124,9 +3124,7 @@ function afterOrderDone(shop,mobile,orderNo,salesman){
   if(typeof _o==='function'){
     window.onCustomerSelect=function(){ var r=_o.apply(this,arguments); try{ var sel=document.getElementById('customerSelect'); if(sel&&sel.value){ var b=document.getElementById('orderDoneBanner'); if(b) b.style.display='none'; } }catch(e){} return r; };
   }
-  document.addEventListener('DOMContentLoaded', function(){
-    try{ var d=JSON.parse(localStorage.getItem(LASTDONE_KEY)||'null'); if(d && Date.now()-d.t<600000) showOrderDoneBanner(d); }catch(e){}
-  });
+  /* v15: Reload pe ORDER DONE banner wapas lane wala listener HATA DIYA - banner kabhi dobara nahi aayega */
 })();
 </script>
 
