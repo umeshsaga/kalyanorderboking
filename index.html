@@ -962,7 +962,8 @@ function updateSummaryTotals(){
     var line=(u + cs*cq)*rate; tot+=line; units+=(u + cs*cq);
     var lt=r.querySelector('.osLineTot'); if(lt) lt.textContent='Rs '+Math.round(line);
   });
-  var _ro2=roundOffPaise(tot); /* v36 ROUND OFF paise me */
+  var _lineSum=0; document.querySelectorAll('#orderSummaryModal .osRow').forEach(function(r){ var _cq=parseInt(r.getAttribute('data-cq'))||0; var _u=Math.max(0,parseInt((r.querySelector('.osUnit')||{}).value||'0')||0); var _cs=Math.max(0,parseInt((r.querySelector('.osCase')||{}).value||'0')||0); var _rt=Math.max(0,parseFloat((r.querySelector('.osRate')||{}).value||'0')||0); _lineSum+=Math.round((_u+_cs*_cq)*_rt); });
+  var _ro2={total:_lineSum, paise:Math.round((_lineSum-tot)*100)};
   var roEl=document.getElementById('osRoundOff'); if(roEl) roEl.textContent=roundOffText(_ro2.paise);
   var tEl=document.getElementById('osTotal'); if(tEl) tEl.textContent='Rs '+_ro2.total;
 }
@@ -1005,9 +1006,9 @@ function confirmOrderSummary(){
     items.push({name:name, u:u, cs:cs, cq:cq, rate:rate, orig:orig, unitLabel:r.getAttribute('data-unitlabel')||'UNIT', scheme:sch});
   });
   if(!items.length){ alert('No items left - enter quantity for at least 1 item'); return; }
-  var tot=0, units=0;
-  items.forEach(function(it){ tot+=(it.u + it.cs*it.cq)*it.rate; units+=(it.u + it.cs*it.cq); });
-  tot=Math.round(tot);
+  var tot=0, units=0, _rawTot2=0;
+  items.forEach(function(it){ _rawTot2+=(it.u + it.cs*it.cq)*it.rate; units+=(it.u + it.cs*it.cq); if(it.u>0) tot+=Math.round(it.u*it.rate); if(it.cs>0) tot+=Math.round(it.cs*it.rate*it.cq); });
+  var _roFix={total:tot, paise:Math.round((tot-_rawTot2)*100)};
   var paidAmt=0; /* CREDIT ONLY — koi payment nahi */
   var orderNo=p.editNo || nextOrderNo(); /* Order No AB banega */
   var payReceiptNo='';
@@ -1021,10 +1022,10 @@ function confirmOrderSummary(){
     if(it.orig>0 && Math.abs(it.rate-it.orig)>0.005) lines.push('Note :- rate changed in this product'); /* v13: rate badla to usi product ke neeche note */
     _toDec.push([String(it.name||'').replace(/\s*\(FREE\)\s*$/,''), it.u + it.cs*it.cq]); /* v19: FREE row ka stock sahi naam se kate */
   });
-  var _rawTot=0; items.forEach(function(it){ _rawTot+=(it.u + it.cs*it.cq)*it.rate; });
-  var _ro3=roundOffPaise(_rawTot); /* v36 ROUND OFF paise me */
+  var _ro3=_roFix;
   if(_ro3.paise!==0) lines.push('Round Off: '+roundOffText(_ro3.paise));
   lines.push(''); lines.push('*Total: Rs '+tot+' | '+units+' Unit*');
+  lines.push('Payment: CREDIT');
   /* v34 ORDER MSG PREVIEW: pehle message ka preview dikhao - save / stock / WhatsApp SEND dabane par hoga */
   var waUrl='https://wa.me/919644554496?text='+encodeURIComponent(lines.join('\n')); /* v59: WHATSAPP BUTTON - 91 ke bina number galat khul raha tha */
   KE._previewOrder={p:p, items:items, tot:tot, units:units, orderNo:orderNo, lines:lines, waUrl:waUrl, _items:_items, _toDec:_toDec};
@@ -1052,7 +1053,9 @@ function closeMsgPreview(){
   var s=document.getElementById('orderSummaryModal'); if(s) s.style.display='flex';
 }
 function sendOrderFromPreview(){
-  var pv=KE._previewOrder; if(!pv) return;
+  if(KE._sending) return; KE._sending=true; setTimeout(function(){ KE._sending=false; }, 5000);
+  var pv=KE._previewOrder; if(!pv){ KE._sending=false; return; }
+  var _waUrl=pv.waUrl;
   var p=pv.p;
   pv._toDec.forEach(function(d){ decreaseStock(d[0], d[1]); }); /* STOCK AB katega - SEND dabane par */
   try{ saveOrderToSheet(p.shop,p.mobile,pv._items.join(' | '),String(pv.tot),pv.units,pv.orderNo,p.salesman,p.payType,0,{mode:p.payMode,receivedBy:p.receivedBy,receiptNo:''}); }catch(e){}
@@ -1063,7 +1066,7 @@ function sendOrderFromPreview(){
   KE._pendingOrder=null; KE._ordering=false; KE._previewOrder=null;
   afterOrderDone(p.shop,p.mobile,pv.orderNo,p.salesman); /* quantities clear + gate clear + banner */
   /* FIX: pehle saves network pe nikal jaye, phir WhatsApp kholo (turant jaane se Sheet/Supabase save cancel ho jata tha) */
-  setTimeout(function(){ window.location.href=pv.waUrl; }, 900);
+  setTimeout(function(){ try{ window.open(_waUrl,'_blank'); }catch(e){ window.location.href=_waUrl; } }, 900);
 }
 
 </script>
@@ -2361,14 +2364,15 @@ function parseBillItems(itemsStr, total){
   var parts=(itemsStr||'').split(' | ').filter(function(s){return s.trim();});
   var cat={}; try{ getCatalog().forEach(function(p){ cat[p.name.toLowerCase()]=p; }); }catch(e){}
   var lines=parts.map(function(s){
-    var m=s.match(/^(.+?) - (\d+) CASE \((\d+) (UNIT|JAR)\)(?: @ ([\d.]+))?$/);
+    var _sch=''; var _sp=s.indexOf(' | Scheme:'); if(_sp>=0){ _sch=s.slice(_sp+10).trim(); s=s.slice(0,_sp); }
+    var m=s.match(/^(.+?) - (\d+) CASE \((\d+) ([A-Z]+)\)(?: @ ([\d.]+))?$/);
     var name='', qtyTxt='', units=0, rate=0, hsn='';
     if(m){ name=m[1].trim(); qtyTxt=m[2]+' CASE ('+m[3]+' '+m[4]+')'; units=parseInt(m[2])*parseInt(m[3]); rate=m[5]?parseFloat(m[5]):0; }
-    else { var m2=s.match(/^(.+?) - (\d+) (UNIT|JAR)(?: @ ([\d.]+))?$/); if(m2){ name=m2[1].trim(); qtyTxt=m2[2]+' '+m2[3]; units=parseInt(m2[2]); rate=m2[4]?parseFloat(m2[4]):0; } else { name=s; qtyTxt=''; units=0; rate=0; } }
+    else { var m2=s.match(/^(.+?) - (\d+) ([A-Z]+)(?: @ ([\d.]+))?$/); if(m2){ name=m2[1].trim(); qtyTxt=m2[2]+' '+m2[3]; units=parseInt(m2[2]); rate=m2[4]?parseFloat(m2[4]):0; } else { name=s; qtyTxt=''; units=0; rate=0; } }
     var prod=cat[name.toLowerCase()];
     if(!rate && prod) rate=parseFloat(prod.rate)||0;
     if(prod && prod.hsn) hsn=prod.hsn;
-    return {name:name, qtyTxt:qtyTxt, units:units, rate:rate, hsn:hsn, amount:0};
+    return {name:name, qtyTxt:qtyTxt, units:units, rate:rate, hsn:hsn, amount:0, scheme:_sch};
   });
   // Rate na mile to total ko units ke hisab se baant do
   if(lines.some(function(l){return !l.rate;})){
@@ -2395,7 +2399,7 @@ function openBill(orderNo){
   var current=prev+total-received;
   var rows=lines.map(function(l){
     var tax=l.amount - l.amount/1.05;
-    return '<tr><td>'+escBill(l.name)+'</td><td>'+escBill(l.hsn||'—')+'</td><td>'+escBill(l.qtyTxt)+'</td><td class="num">₹ '+(l.rate?l.rate.toFixed(2):'—')+'</td><td class="num">₹ '+tax.toFixed(2)+'</td><td class="num">₹ '+l.amount.toFixed(2)+'</td></tr>';
+    return '<tr><td>'+escBill(l.name)+(l.scheme?' <span style="font-size:11px;color:#666">(Scheme: '+escBill(l.scheme)+')</span>':'')+'</td><td>'+escBill(l.hsn||'—')+'</td><td>'+escBill(l.qtyTxt)+'</td><td class="num">₹ '+(l.rate?l.rate.toFixed(2):'—')+'</td><td class="num">₹ '+tax.toFixed(2)+'</td><td class="num">₹ '+l.amount.toFixed(2)+'</td></tr>';
   }).join('');
   var upi=getUpiId();
   var qrHtml = upi
@@ -2448,10 +2452,14 @@ function shareBillFromPreview(){
   var lines=parseBillItems(o.items, parseFloat(o.total)||0);
   var msg=['*KALYAN ENTERPRISES - BILL*','*Invoice No:* '+(o.orderNo||'-'),'*Date:* '+(o.dt||''),'','*Shop:* '+o.shop,'*Mobile:* '+o.mobile,''];
   if(o.salesman) msg.push('*Salesman:* '+o.salesman,'');
-  lines.forEach(function(l){ msg.push('\u2022 '+l.name+' - '+l.qtyTxt+' = Rs '+l.amount.toFixed(2)); });
+  lines.forEach(function(l){ msg.push('\u2022 '+l.name+' - '+l.qtyTxt+' x Rs '+(l.rate?l.rate.toFixed(2):'-')+(l.scheme?' | Scheme: '+l.scheme:'')+' = Rs '+l.amount.toFixed(2)); });
   var total=parseFloat(o.total)||0;
   var received=o.paid?(parseFloat(o.paidAmt)||total):0;
-  msg.push('', '*Total: Rs '+total.toFixed(2)+'*', 'Received: Rs '+received.toFixed(2), 'Balance: Rs '+(total-received).toFixed(2));
+  var _arr2=[]; try{ _arr2=JSON.parse(localStorage.getItem('kalyan_orders_v1')||'[]'); }catch(e){ _arr2=[]; }
+  var _prev=0; _arr2.forEach(function(x){ if(x.shop===o.shop && (x.orderNo||'')<(o.orderNo||'') && !x.paid) _prev+=Math.max(0,(parseFloat(x.total)||0)-(parseFloat(x.paidAmt)||0)); });
+  var _sub=0; lines.forEach(function(l){ _sub+=l.amount; }); var _roB=Math.round((total-_sub)*100);
+  if(_roB!==0) msg.push('Round Off: '+(_roB>=0?'+':'-')+Math.abs(_roB)+' paise');
+  msg.push('', '*Total: Rs '+total.toFixed(2)+'*', 'Received: Rs '+received.toFixed(2), 'Previous Balance: Rs '+_prev.toFixed(2), 'Current Balance: Rs '+(_prev+total-received).toFixed(2));
   window.open('https://wa.me/'+(function(){var _m=String(o.mobile||'').replace(/\D/g,'').replace(/^0+/,''); if(_m.length===10) _m='91'+_m; return _m;})()+'?text='+encodeURIComponent(msg.join('\n')), '_blank'); /* v59: Bill wala WhatsApp - dukaan ka number 10-digit ho to 91 lagao */
 }
 function shareBill(orderNo){ /* v37 FIX: Bill Detail ka SHARE BILL button pehle toota tha (function tha hi nahi) */
