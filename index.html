@@ -770,7 +770,9 @@ function order(){
   var _salesman=''; try{var _r=JSON.parse(localStorage.getItem('kalyan_role_v1')||'null'); if(_r&&_r.role==='salesman') _salesman=_r.name||'';}catch(e){}
   var items=[];
   document.querySelectorAll('.card').forEach(function(c){
-    var name=c.querySelector('h3').innerText;
+    var _nmEl=c.querySelector('.pc-name')||c.querySelector('h3'); /* FIX: card me naam ab .pc-name me hota hai, h3 nahi - isse WhatsApp button crash hota tha */
+    if(!_nmEl) return;
+    var name=(_nmEl.innerText||_nmEl.textContent||'').trim();
     var rate=parseFloat(c.getAttribute('data-rate'))||0;
     var cq=parseInt(c.getAttribute('data-case'))||0;
     var u=getQty(c.querySelector('.unit'));
@@ -778,6 +780,7 @@ function order(){
     var cs=csEl?getQty(csEl):0;
     if(u<=0 && cs<=0) return;
     var sch=((c.querySelector('.schemeInp')||{}).value||'').trim();
+    if(/^\s*margin\b/i.test(sch)) sch=''; /* FIX: card pe 'Margin Rs..' company ka margin hai, scheme nahi - summary/bill/order me nahi jana chahiye */
     items.push({name:name, u:u, cs:cs, cq:cq, rate:rate, unitLabel:c.getAttribute('data-unitlabel')||'UNIT', scheme:sch});
   });
   if(!items.length){ KE._ordering=false; alert('Select an item first'); return; }
@@ -1059,7 +1062,8 @@ function sendOrderFromPreview(){
   var m=document.getElementById('msgPreviewModal'); if(m) m.style.display='none';
   KE._pendingOrder=null; KE._ordering=false; KE._previewOrder=null;
   afterOrderDone(p.shop,p.mobile,pv.orderNo,p.salesman); /* quantities clear + gate clear + banner */
-  window.location.href=pv.waUrl;
+  /* FIX: pehle saves network pe nikal jaye, phir WhatsApp kholo (turant jaane se Sheet/Supabase save cancel ho jata tha) */
+  setTimeout(function(){ window.location.href=pv.waUrl; }, 900);
 }
 
 </script>
@@ -1283,7 +1287,7 @@ function saveOrderToSheet(shop,mobile,items,tot,units,orderNo,salesman,payType,p
   safeCall(function(){ pushOrderToSb(o); });
   // Google Sheet me bhejo agar URL saved hai
   var url=''; try{url=localStorage.getItem(GS_KEY)||DEFAULT_GS_URL}catch(e){url=DEFAULT_GS_URL;}
-  if(url){ try{ var q='?dt='+encodeURIComponent(o.dt)+'&shop='+encodeURIComponent(o.shop)+'&mobile='+encodeURIComponent(o.mobile)+'&items='+encodeURIComponent(o.items)+'&total='+encodeURIComponent(o.total)+'&units='+encodeURIComponent(o.units)+'&orderNo='+encodeURIComponent(o.orderNo)+'&salesman='+encodeURIComponent(o.salesman)+'&paid='+encodeURIComponent(o.paid); var img=new Image(); img.src=url+q; fetch(url+q,{method:'GET',mode:'no-cors'}).catch(function(){}); }catch(e){} } updateSyncBadge();
+  if(url){ try{ var q='?dt='+encodeURIComponent(o.dt)+'&shop='+encodeURIComponent(o.shop)+'&mobile='+encodeURIComponent(o.mobile)+'&items='+encodeURIComponent(o.items)+'&total='+encodeURIComponent(o.total)+'&units='+encodeURIComponent(o.units)+'&orderNo='+encodeURIComponent(o.orderNo)+'&salesman='+encodeURIComponent(o.salesman)+'&paid='+encodeURIComponent(o.paid); var img=new Image(); img.src=url+q; fetch(url+q,{method:'GET',mode:'no-cors',keepalive:true}).catch(function(){}); }catch(e){} } updateSyncBadge();
   return o;
 }
 function renderSheet(){
@@ -1487,6 +1491,8 @@ function loadProducts(){ /* v52: FILE WALI PHOTO LIST - custom product ka naam l
 if(KE.SHEET_PRODUCTS && KE.SHEET_PRODUCTS.length){ safeCall(function(){ buildProducts(KE.SHEET_PRODUCTS); setTimeout(buildChips,300); }); } if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',loadProducts); else loadProducts();
   /* FIX v12: IIFE ke andar qaid helpers ko global karo — bahar ke blocks (Order Summary, customer search, rebuildCatalog) inhe call karte hain */
   window.esc = esc; window.cleanCat = cleanCat; window.catDetailText = catDetailText; window.normalizeHardcodedCategories = normalizeHardcodedCategories; window.buildProducts = buildProducts; window.loadProducts = loadProducts;
+  /* FIX: Admin product-edit (photo URL) ye helpers IIFE ke bahar se call karta hai - global karo */
+  window.cleanCardPhotoUrl = cleanCardPhotoUrl; window.getAdminPhotoMap = getAdminPhotoMap; window.KE_PHOTO_LIST = KE_PHOTO_LIST; window._normPhotoName = _normPhotoName; window.ADMIN_PHOTO_KEY = ADMIN_PHOTO_KEY;
 })();
 </script>
 
@@ -1958,6 +1964,7 @@ function restoreProduct(name){
 function renderRemoveRow(p){
   var _e = p.name.replace(/'/g, "\\'");
   var _id = 'ph_' + p.name.replace(/[^a-zA-Z0-9]/g, '_');
+  var _th = p.img ? '<img id="'+_id+'" src="'+String(p.img).replace(/"/g,'&quot;')+'" onerror="this.style.display=\'none\'" style="width:44px;height:44px;border-radius:8px;object-fit:cover;margin-right:10px">' : '<div id="'+_id+'" style="width:44px;height:44px;min-width:44px;border-radius:8px;background:#E8F5E9;color:#1A8A3A;font-weight:900;display:flex;align-items:center;justify-content:center;margin-right:10px">'+esc(String(p.name||'?').charAt(0).toUpperCase())+'</div>';
   return '<div style="background:#F2F4F2;border-radius:10px;padding:10px;margin-bottom:6px">'
     + '<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center">' + _th
     + '<div><b>' + p.name + '</b><br><span style="font-size:13px;color:#555">' + p.cat + ' | Rs ' + p.rate + '</span></div></div>'
@@ -2663,7 +2670,7 @@ function getSB(){
 function sbFetch(sb, path, method, body){
   var h={'apikey':sb.key,'Authorization':'Bearer '+sb.key,'Content-Type':'application/json'};
   if(method==='POST') h['Prefer']='return=minimal,resolution=merge-duplicates';
-  return fetch(sb.url + '/rest/v1/' + path, {method:method, headers:h, body: body ? JSON.stringify(body) : undefined});
+  return fetch(sb.url + '/rest/v1/' + path, {method:method, headers:h, body: body ? JSON.stringify(body) : undefined, keepalive: (method!=='GET')}); /* FIX: WhatsApp pe jaate waqt save cancel na ho */
 }
 function sbStatus(msg, ok){
   var el=document.getElementById('sbStatus'); if(!el) return;
@@ -4243,6 +4250,119 @@ function zoomProductPhoto(el){ /* v53: card ki photo pe tap = badi photo */
   document.getElementById('photoZoomModal').style.display='flex';
 }
 function closePhotoZoom(){ var m=document.getElementById('photoZoomModal'); if(!m||m.style.display==='none') return false; m.style.display='none'; return true; }
+</script>
+<script>
+/* ===== OFFLINE ORDERS: phone pe backup + internet aate hi auto-sync =====
+   1) Order hamesha pehle phone me save hota hai (localStorage) + IndexedDB me doosri copy (backup).
+   2) Net band ho to order phone me safe rehta hai, banner dikhta hai.
+   3) Net wapas aate hi Supabase / Google Sheet me apne aap chala jata hai. */
+(function(){
+  var OKEY='kalyan_orders_v1', GSQ='kalyan_gs_queue_v1', DBN='kalyan_offline_db', STORE='kv';
+  var _ls=window.localStorage, _setI=Storage.prototype.setItem, _remI=Storage.prototype.removeItem, _clr=Storage.prototype.clear;
+
+  /* ---------- IndexedDB backup ---------- */
+  function idb(){ return new Promise(function(res,rej){ try{ var r=indexedDB.open(DBN,1); r.onupgradeneeded=function(){ r.result.createObjectStore(STORE); }; r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }catch(e){ rej(e); } }); }
+  function idbSet(k,v){ return idb().then(function(d){ return new Promise(function(res,rej){ var t=d.transaction(STORE,'readwrite'); t.objectStore(STORE).put(v,k); t.oncomplete=function(){ d.close(); res(); }; t.onerror=function(){ d.close(); rej(t.error); }; }); }); }
+  function idbGet(k){ return idb().then(function(d){ return new Promise(function(res,rej){ var q=d.transaction(STORE,'readonly').objectStore(STORE).get(k); q.onsuccess=function(){ d.close(); res(q.result); }; q.onerror=function(){ d.close(); rej(q.error); }; }); }); }
+  function idbDel(k){ return idb().then(function(d){ return new Promise(function(res){ var t=d.transaction(STORE,'readwrite'); t.objectStore(STORE).delete(k); t.oncomplete=function(){ d.close(); res(); }; t.onerror=function(){ d.close(); res(); }; }); }); }
+
+  var _t=null, _last=null;
+  function mirror(v){ _last=v; clearTimeout(_t); _t=setTimeout(function(){ idbSet(OKEY,_last).catch(function(){}); }, 250); }
+  Storage.prototype.setItem=function(k,v){
+    if(this===_ls && k===OKEY){ mirror(String(v)); } /* IDB me pehle - localStorage full ho jaye tab bhi copy bachi rahe */
+    return _setI.apply(this,arguments);
+  };
+  Storage.prototype.removeItem=function(k){
+    if(this===_ls && k===OKEY){ clearTimeout(_t); idbDel(OKEY).catch(function(){}); } /* app ne jaan-boojh ke delete kiya = backup bhi delete */
+    return _remI.apply(this,arguments);
+  };
+  Storage.prototype.clear=function(){
+    if(this===_ls){ clearTimeout(_t); idbDel(OKEY).catch(function(){}); }
+    return _clr.apply(this,arguments);
+  };
+
+  /* Browser ne localStorage uda diya ho to backup se orders wapas lao */
+  function restoreIfWiped(){
+    var cur=null; try{ cur=_ls.getItem(OKEY); }catch(e){ return; }
+    if(cur!==null) { try{ if(cur) mirror(cur); }catch(e){} return; }
+    idbGet(OKEY).then(function(v){
+      if(!v) return; var arr=[]; try{ arr=JSON.parse(v); }catch(e){}
+      if(!arr||!arr.length) return;
+      try{ if(_ls.getItem(OKEY)!==null) return; }catch(e){ return; }
+      _setI.call(_ls,OKEY,v);
+      try{ updateSyncBadge(); }catch(e){}
+      showBar('♻️ '+arr.length+' order backup se wapas aaye', '#1565C0', 4000);
+    }).catch(function(){});
+  }
+
+  /* ---------- Banner ---------- */
+  var bar=null, hideT=null;
+  function showBar(txt,bg,ms){
+    if(!bar){ bar=document.createElement('div'); bar.id='offlineBar'; bar.style.cssText='position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:9000;padding:10px 12px;border-radius:12px;color:#fff;font:700 14px/1.4 Arial,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;display:none'; document.body.appendChild(bar); }
+    clearTimeout(hideT); bar.style.background=bg; bar.textContent=txt; bar.style.display='block';
+    if(ms) hideT=setTimeout(function(){ bar.style.display='none'; }, ms);
+  }
+  function hideBar(){ if(bar) bar.style.display='none'; }
+  function pendingCount(){ try{ return getUnsyncedCount(); }catch(e){ return 0; } }
+  function offlineBanner(){ var n=pendingCount(); showBar('📴 Internet nahi hai — order phone me SAFE hai'+(n?' ('+n+' bhejna baki)':'')+'. Net aate hi apne aap chala jayega.', '#E65100'); }
+
+  /* ---------- Google Sheet queue (sirf offline me bane orders) ---------- */
+  function gsq(){ try{ return JSON.parse(_ls.getItem(GSQ)||'[]'); }catch(e){ return []; } }
+  function gsqSave(a){ try{ _setI.call(_ls,GSQ,JSON.stringify(a)); }catch(e){} }
+  function gsUrl(){ try{ return _ls.getItem('kalyan_gs_url_v2')||DEFAULT_GS_URL; }catch(e){ return ''; } }
+  function gsSend(o){
+    var url=gsUrl(); if(!url) return Promise.resolve();
+    var q='?dt='+encodeURIComponent(o.dt)+'&shop='+encodeURIComponent(o.shop)+'&mobile='+encodeURIComponent(o.mobile)+'&items='+encodeURIComponent(o.items)+'&total='+encodeURIComponent(o.total)+'&units='+encodeURIComponent(o.units)+'&orderNo='+encodeURIComponent(o.orderNo)+'&salesman='+encodeURIComponent(o.salesman)+'&paid='+encodeURIComponent(o.paid);
+    return fetch(url+q,{method:'GET',mode:'no-cors',keepalive:true});
+  }
+  var _origSave=window.saveOrderToSheet;
+  if(typeof _origSave==='function'){
+    window.saveOrderToSheet=function(shop,mobile,items,tot,units,orderNo){
+      var o=_origSave.apply(this,arguments);
+      try{ if(!navigator.onLine && o && o.orderNo){ var q=gsq(); if(q.indexOf(o.orderNo)<0){ q.push(o.orderNo); gsqSave(q); } offlineBanner(); } }catch(e){}
+      return o;
+    };
+  }
+
+  /* ---------- Auto-sync ---------- */
+  var busy=false;
+  async function syncPending(){
+    if(busy || !navigator.onLine) return; busy=true;
+    try{
+      var orders=[]; try{ orders=JSON.parse(_ls.getItem(OKEY)||'[]'); }catch(e){}
+      var sm={}; try{ sm=JSON.parse(_ls.getItem('kalyan_synced_v1')||'{}'); }catch(e){}
+      var todo=orders.filter(function(o){ return !sm[o.orderNo||'']; });
+      var gq=gsq();
+      if(!todo.length && !gq.length){ return; }
+      showBar('🔄 '+(todo.length||gq.length)+' order bhej rahe hain...', '#1565C0');
+      if(todo.length && getSB()){ for(var i=0;i<todo.length;i++){ if(!navigator.onLine) break; await pushOrderToSb(todo[i]); } }
+      if(gq.length){
+        var left=[];
+        for(var j=0;j<gq.length;j++){
+          var o=null; for(var k=0;k<orders.length;k++){ if(orders[k].orderNo===gq[j]){ o=orders[k]; break; } }
+          if(!o) continue;
+          try{ await gsSend(o); }catch(e){ left.push(gq[j]); }
+        }
+        gsqSave(left);
+      }
+      try{ updateSyncBadge(); }catch(e){}
+      var rem=pendingCount();
+      if(rem===0) showBar('✅ Sab orders send ho gaye', '#2E7D32', 3000); else showBar('⚠️ '+rem+' order abhi baki hain — thodi der me dobara koshish hogi', '#E65100', 4000);
+    }catch(e){ }
+    finally{ busy=false; }
+  }
+  window.syncPendingOrders=syncPending;
+
+  window.addEventListener('online', function(){ hideBar(); setTimeout(syncPending, 800); });
+  window.addEventListener('offline', function(){ offlineBanner(); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ if(navigator.onLine) syncPending(); else offlineBanner(); } });
+  setInterval(function(){ if(navigator.onLine) syncPending(); }, 60000);
+
+  /* ---------- Start ---------- */
+  restoreIfWiped();
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){} /* browser ko bolo: ye data mat udana */
+  setTimeout(function(){ if(!navigator.onLine) offlineBanner(); else syncPending(); }, 3500);
+})();
 </script>
 </body>
 </html>
