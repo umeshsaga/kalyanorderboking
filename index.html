@@ -1042,8 +1042,9 @@ function confirmOrderSummary(){
   var m=document.getElementById('orderSummaryModal'); if(m) m.style.display='none';
   KE._pendingOrder=null; KE._ordering=false;
   
+  /* WHATSAPP FIX ONLY: pehle WhatsApp kholo, phir afterOrderDone - warna afterOrderDone ka openAddOrder/showTab navigation kaat deta tha */
+  try{ var _waWin=window.open(waUrl,'_blank'); if(!_waWin) window.location.href=waUrl; }catch(e){ window.location.href=waUrl; }
   afterOrderDone(p.shop,p.mobile,orderNo,p.salesman); /* quantities clear + gate clear + banner */
-  window.location.href=waUrl;
 }
 
 </script>
