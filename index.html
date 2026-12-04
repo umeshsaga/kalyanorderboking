@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- KE_x5f_VER32: Salesman - MENU button hata, direct SYNC page -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -301,6 +302,7 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 
 <button class="dropItem" onclick="closeAdminMenu();openMenuPage('setting')">⚙️ SETTING</button>
 
+<button class="dropItem" onclick="closeAdminMenu();openChangePassword()">🔑 CHANGE PASSWORD</button>
 <button class="dropItem close" onclick="closeAdminMenu()">✖ Close</button> </div></div>
 <div id="shopNavBar" style="display:none;padding:8px 12px">
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
@@ -320,6 +322,8 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 <button onclick="openAddOrder()" style="flex:1;background:#FF7A00;color:#fff;border:none;border-radius:10px;padding:13px 6px;font-size:15px;font-weight:900">🛒 ADD ORDER</button>
 <button onclick="showTab('history')" style="flex:1;background:#fff;color:#1A8A3A;border:2px solid #1A8A3A;border-radius:10px;padding:11px 6px;font-size:15px;font-weight:900">📋 ORDER HISTORY</button>
 <button onclick="openCustomerList()" style="flex:1;background:#fff;color:#1A8A3A;border:2px solid #1A8A3A;border-radius:10px;padding:11px 6px;font-size:15px;font-weight:900">👥 CUSTOMER LIST</button>
+<button onclick="openSalesmanSync()" style="flex:1;background:#fff;color:#1A8A3A;border:2px solid #1A8A3A;border-radius:10px;padding:11px 6px;font-size:15px;font-weight:900">🔄 SYNC</button>
+<button onclick="openChangePassword()" style="flex:1;background:#fff;color:#1A8A3A;border:2px solid #1A8A3A;border-radius:10px;padding:11px 6px;font-size:15px;font-weight:900">🔑 PASSWORD</button>
 </div>
 
 
@@ -352,7 +356,7 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
     <input id="asLandmark" class="inp" placeholder="Landmark" style="margin-top:6px">
     <label style="font-size:14px;font-weight:700">Location</label>
     <input id="asLocation" class="inp" placeholder="Location" style="margin-top:6px">
-    <div style="display:flex;gap:6px;align-items:center;margin-top:4px"><button type="button" onclick="autoFillLiveLocation()" style="background:#1565C0;color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700">📍 Live Location Lo</button><button type="button" onclick="resetShopLocation()" style="background:#fff;color:#D32F2F;border:1.5px solid #D32F2F;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700">🔄 RESET</button><span id="asLocStatus" style="font-size:11px;color:#555"></span></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:4px"><button type="button" onclick="autoFillLiveLocation()" style="background:#1565C0;color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700">📍 Live Location Lo</button><span id="asLocStatus" style="font-size:11px;color:#555"></span></div>
     <label style="font-size:14px;font-weight:700">Beat</label>
     <input id="asBeat" class="inp" placeholder="Beat" style="margin-top:6px">
     <label style="font-size:14px;font-weight:700">District *</label>
@@ -387,11 +391,6 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 <div id="searchInfo"></div>
 <div style="font-size:13px;font-weight:700;color:#555;margin:4px 0 8px">📦 Total Products: <span id="prodCount">0</span></div>
 <div class="cat-chips" id="catChips"><button class="chip active" onclick="filterCat('ALL',this)">All <span class="cnt" id="cntAll"></span></button></div>
-<div id="mrpSortRow" style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap">
-  <button id="sortMrpAsc" onclick="setMrpSort('asc')" style="flex:1;padding:9px 6px;border-radius:10px;border:1.5px solid #1A8A3A;background:#1A8A3A;color:#fff;font-size:13px;font-weight:900;cursor:pointer">MRP ↓ Kam se Zyada</button>
-  <button id="sortMrpDesc" onclick="setMrpSort('desc')" style="flex:1;padding:9px 6px;border-radius:10px;border:1.5px solid #1A8A3A;background:#fff;color:#1A8A3A;font-size:13px;font-weight:900;cursor:pointer">MRP ↑ Zyada se Kam</button>
-  <button id="sortNormal" onclick="setMrpSort('none')" style="flex:1;padding:9px 6px;border-radius:10px;border:1.5px solid #ccc;background:#fff;color:#555;font-size:13px;font-weight:900;cursor:pointer">Normal Order</button>
-</div>
 <div id="catDetail"><div class="cd-top"><div><div class="cd-name" id="cdName">All Products</div><div class="cd-sub" id="cdSub"></div></div><div class="cd-count" id="cdCount"></div></div><button class="cd-clear" id="cdClear" onclick="filterCat('ALL',document.querySelector('#catChips .chip'))">✕ Clear Filter - Show All</button></div>
 <div id="all"><div style="background:#fff;border-radius:14px;padding:24px 16px;text-align:center;color:#666;font-size:16px;line-height:1.6">Loading products...</div></div>
 <div class="addr"><b>KALYAN ENTERPRISES</b><br>Opposite Ashok Vatika, next to SBI Main Branch,<br>T.P. Nagar, Korba<br>9329888634 | Subah 9 - Raat 9</div>
@@ -403,7 +402,6 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 <div class="adminStats">
 
  <div class="dashBanner">👑 ADMIN DASHBOARD<br><span id="dashAdminName" style="font-size:14px;font-weight:600">Admin: Admin</span></div> <div class="dashPeriod"> <button class="dashPBtn" id="dp_today" onclick="setDashPeriod('today')">TODAY</button> <button class="dashPBtn" id="dp_week" onclick="setDashPeriod('week')">WEEK WISE</button> <button class="dashPBtn" id="dp_month" onclick="setDashPeriod('month')">MONTH WISE</button> </div>  <div class="dashGrid"> <div class="dashBox dashGreen" onclick="toggleDashBox('db_sale')"> <p class="dashLbl">TOTAL SALE ▾</p> <b class="dashBig" id="dbSaleAmt">Rs 0</b> <p class="dashSub" id="dbSaleSub">0 Bill | 0 Unit</p> <div class="dashDetail" id="db_sale"></div> </div> <div class="dashBox dashOrange" onclick="toggleDashBox('db_bill')"> <p class="dashLbl">TOTAL BILL ▾</p> <b class="dashBig" id="dbBillN">0</b> <p class="dashSub" id="dbBillSub">Rs 0</p> <div class="dashDetail" id="db_bill"></div> </div> <div class="dashBox dashRed" onclick="toggleDashBox('db_pend')"> <p class="dashLbl">PENDING ORDER ▾</p> <b class="dashBig" id="dbPendN">0</b> <p class="dashSub" id="dbPendSub">Rs 0 | Udhari Rs 0</p> <div class="dashDetail" id="db_pend"></div> </div> <div class="dashBox dashGreen2" onclick="toggleDashBox('db_del')"> <p class="dashLbl">DELIVERED BILL ▾</p> <b class="dashBig" id="dbDelN">0</b> <p class="dashSub" id="dbDelSub">Rs 0</p> <div class="dashDetail" id="db_del"></div> </div> </div> <div class="dashBox dashGreen dashWide" onclick="toggleDashBox('db_sm')"> <p class="dashLbl">SALESMAN WISE SALE ▾</p> <p class="dashSub" id="dbSmSub" style="font-size:15px">No sales</p> <div class="dashDetail" id="db_sm"></div> </div>  </div> <div id="boxSettingSection" style="display:none;background:#fff;border:1.5px solid #FF7A00;border-radius:12px;padding:14px;margin-top:6px"> <h3 style="font-size:17px">📦 BOX SETTING</h3> <p style="font-size:13px;color:#666;margin:4px 0 10px">Neeche wale box yahan se on / off honge. Band box menu se bhi nahi khulega.</p> <p style="font-weight:900;font-size:14px">📊 Top Boxes</p> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_stats"> 📊 Dashboard Stats (Total Sale / Bill / Pending / Delivered)</label> <p style="font-weight:900;font-size:14px;margin-top:10px">📦 Bottom Boxes</p> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_add"> ➕ Add Product Box</label> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_remove"> ➖ Remove Product Box</label> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_customer"> 👥 Customer Box</label> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_supplier"> 🚚 Supplier Box</label> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_salesmanBox"> 🧑‍💼 Salesman Manage Box</label> <label style="display:block;font-size:14px;margin:4px 0"><input type="checkbox" id="bs_recent"> 📋 Recent Orders List</label> <button class="sheetBtn" onclick="saveBoxSetting()" style="margin-top:10px">✅ SAVE BOX SETTING</button> <button class="sheetBtn" onclick="closeBoxSetting()" style="margin-top:6px;background:#fff;color:#D32F2F;border:1.5px solid #D32F2F">✖ Close</button> </div> <style>#adminAddSection.fullPage{position:fixed;inset:0;z-index:9000;background:#F2F4F2!important;border:none!important;border-radius:0!important;padding:12px!important;padding-bottom:120px;overflow-y:auto;display:block!important}#adminAddSection.fullPage h3{font-size:22px!important;text-align:center;margin:8px 0 14px}#adminAddSection.fullPage .inp{padding:14px!important;font-size:16px!important}</style>
-<style>.card img.prodPhoto{width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:block;background:#E8F5E9}.card .noPhoto{width:100%;height:64px;border-radius:10px;margin-bottom:8px;background:#E8F5E9;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#1A8A3A}</style>
 <div id="adminAddSection" style="display:none;background:#fff;border:1.5px solid #1A8A3A;border-radius:12px;padding:14px;margin-top:6px">
 <h3 style="font-size:17px">➕ ADD NEW PRODUCT</h3>
 <input id="npName" class="inp" placeholder="Product ka Naam * (jaise: Marie Gold 10/-)">
@@ -458,8 +456,7 @@ body.gateLocked .cat-chips, body.gateLocked #catDetail{display:none!important}
 <div id="adminSettings" style="display:none;background:#fff;border:1.5px solid #FF7A00;border-radius:12px;padding:14px;margin-top:12px">
 <h3 style="font-size:17px">🔐 ADMIN PASSWORD</h3>
 <p style="font-size:13px;color:#666;margin:4px 0 10px">Admin Login ID: <b id="adminIdShow">ad</b> (ye nahi badlega)</p>
-<input id="adminNewPw" class="inp" placeholder="Naya Admin Password *" type="text">
-<button class="sheetBtn" onclick="changeAdminPw()">🔐 CHANGE ADMIN PASSWORD</button>
+<button class="sheetBtn" onclick="openChangePassword()">🔑 CHANGE PASSWORD</button>
 </div>
 <div id="upiSettingBlock" style="display:none;background:#fff;border:1.5px solid #FF7A00;border-radius:12px;padding:14px;margin-top:12px">
 <h3 style="font-size:17px">💳 UPI ID (for QR on bill)</h3>
@@ -612,7 +609,6 @@ create policy "kalyan_all" on payments for all using (true) with check (true);</
 </div>
 <div id="modifyProductPage" style="display:none;padding:12px;padding-bottom:140px;background:#F2F4F2;min-height:100vh">
   <div style="background:#1A8A3A;color:#fff;border-radius:12px;padding:16px;text-align:center"><h2 style="font-size:22px">✏️ MODIFY PRODUCT</h2><p style="font-size:13px;margin-top:4px">Tap a product - edit it there and SAVE</p></div>
-  <input id="modifyProductSearch" class="inp" placeholder="Search product... naam ya category" oninput="renderModifyProductList()" style="margin:12px 0 10px">
   <div id="modifyProductList" style="display:grid;gap:10px"></div>
   <button onclick="backFromModifyProductPage()" style="width:100%;margin-top:14px;background:#fff;color:#D32F2F;border:1.5px solid #D32F2F;border-radius:12px;padding:13px;font-size:16px;font-weight:900;cursor:pointer">← Back</button>
  </div>
@@ -735,11 +731,11 @@ function filter(){
  if(aliases[q]) q=aliases[q];
  var info=document.getElementById('searchInfo');
  var cards=document.querySelectorAll('.card');
- var shown=0, first=null;
+ var shown=0, first=null; var _acF=KE.activeCat||'ALL'; /* v61: search bhi category ka samman karega */
  cards.forEach(function(c){
   var n=(c.getAttribute('data-name')||'').toLowerCase();
   var h=(c.querySelector('h3')?c.querySelector('h3').innerText.toLowerCase():'');
-  var ok=!q || q.split(/\s+/).every(function(w){return n.includes(w)||h.includes(w);});
+  var ok=(!q || q.split(/\s+/).every(function(w){return n.includes(w)||h.includes(w);})) && (_acF==='ALL' || (c.getAttribute('data-cat')||'').trim()===_acF);
   c.style.display=ok?'block':'none';
   c.classList.toggle('hit', ok && !!q);
   if(ok){shown++; if(!first) first=c;}
@@ -753,7 +749,7 @@ function filter(){
   }
   cat.style.display=(any||!q)?'':'none';
  });
- if(!q){ if(info) info.style.display='none'; _lastFirst=null; try{ var _cur2=''; var _all=document.getElementById('all'); if(_all) Array.prototype.forEach.call(_all.children,function(el){ if(el.classList.contains('cat')){ _cur2=el.getAttribute('data-cat')||''; } else if(el.classList.contains('card')){ el.style.display=(KE.expandedCats&&KE.expandedCats[_cur2])?'':'none'; } }); }catch(e){} return; }
+ if(!q){ if(info) info.style.display='none'; _lastFirst=null; try{ var _ac2=KE.activeCat||'ALL'; var _cur2=''; var _all=document.getElementById('all'); if(_all) Array.prototype.forEach.call(_all.children,function(el){ if(el.classList.contains('cat')){ _cur2=el.getAttribute('data-cat')||''; el.style.display=(_ac2==='ALL'||_cur2===_ac2)?'':'none'; } else if(el.classList.contains('card')){ var _cc=(el.getAttribute('data-cat')||'').trim()||_cur2; el.style.display=(_ac2!=='ALL')?(_cc===_ac2?'':'none'):((KE.expandedCats&&KE.expandedCats[_cur2])?'':'none'); } }); }catch(e){} return; } /* v61: khaali search pe category filter na ude */
  if(info){ info.style.display='block'; info.innerHTML = shown? ('<b>'+shown+'</b> product mile — "'+raw+'"') : ('"'+raw+'" ke liye koi product nahi mila. Spelling badal ke try karo.'); }
  if(first && first!==_lastFirst){ _lastFirst=first; setTimeout(function(){ first.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
 }
@@ -770,9 +766,7 @@ function order(){
   var _salesman=''; try{var _r=JSON.parse(localStorage.getItem('kalyan_role_v1')||'null'); if(_r&&_r.role==='salesman') _salesman=_r.name||'';}catch(e){}
   var items=[];
   document.querySelectorAll('.card').forEach(function(c){
-    var _nmEl=c.querySelector('.pc-name')||c.querySelector('h3'); /* FIX: card me naam ab .pc-name me hota hai, h3 nahi - isse WhatsApp button crash hota tha */
-    if(!_nmEl) return;
-    var name=(_nmEl.innerText||_nmEl.textContent||'').trim();
+    var name=c.querySelector('h3').innerText;
     var rate=parseFloat(c.getAttribute('data-rate'))||0;
     var cq=parseInt(c.getAttribute('data-case'))||0;
     var u=getQty(c.querySelector('.unit'));
@@ -780,7 +774,6 @@ function order(){
     var cs=csEl?getQty(csEl):0;
     if(u<=0 && cs<=0) return;
     var sch=((c.querySelector('.schemeInp')||{}).value||'').trim();
-    if(/^\s*margin\b/i.test(sch)) sch=''; /* FIX: card pe 'Margin Rs..' company ka margin hai, scheme nahi - summary/bill/order me nahi jana chahiye */
     items.push({name:name, u:u, cs:cs, cq:cq, rate:rate, unitLabel:c.getAttribute('data-unitlabel')||'UNIT', scheme:sch});
   });
   if(!items.length){ KE._ordering=false; alert('Select an item first'); return; }
@@ -962,8 +955,7 @@ function updateSummaryTotals(){
     var line=(u + cs*cq)*rate; tot+=line; units+=(u + cs*cq);
     var lt=r.querySelector('.osLineTot'); if(lt) lt.textContent='Rs '+Math.round(line);
   });
-  var _lineSum=0; document.querySelectorAll('#orderSummaryModal .osRow').forEach(function(r){ var _cq=parseInt(r.getAttribute('data-cq'))||0; var _u=Math.max(0,parseInt((r.querySelector('.osUnit')||{}).value||'0')||0); var _cs=Math.max(0,parseInt((r.querySelector('.osCase')||{}).value||'0')||0); var _rt=Math.max(0,parseFloat((r.querySelector('.osRate')||{}).value||'0')||0); _lineSum+=Math.round((_u+_cs*_cq)*_rt); });
-  var _ro2={total:_lineSum, paise:Math.round((_lineSum-tot)*100)};
+  var _ro2=roundOffPaise(tot); /* v36 ROUND OFF paise me */
   var roEl=document.getElementById('osRoundOff'); if(roEl) roEl.textContent=roundOffText(_ro2.paise);
   var tEl=document.getElementById('osTotal'); if(tEl) tEl.textContent='Rs '+_ro2.total;
 }
@@ -1006,9 +998,9 @@ function confirmOrderSummary(){
     items.push({name:name, u:u, cs:cs, cq:cq, rate:rate, orig:orig, unitLabel:r.getAttribute('data-unitlabel')||'UNIT', scheme:sch});
   });
   if(!items.length){ alert('No items left - enter quantity for at least 1 item'); return; }
-  var tot=0, units=0, _rawTot2=0;
-  items.forEach(function(it){ _rawTot2+=(it.u + it.cs*it.cq)*it.rate; units+=(it.u + it.cs*it.cq); if(it.u>0) tot+=Math.round(it.u*it.rate); if(it.cs>0) tot+=Math.round(it.cs*it.rate*it.cq); });
-  var _roFix={total:tot, paise:Math.round((tot-_rawTot2)*100)};
+  var tot=0, units=0;
+  items.forEach(function(it){ tot+=(it.u + it.cs*it.cq)*it.rate; units+=(it.u + it.cs*it.cq); });
+  tot=Math.round(tot);
   var paidAmt=0; /* CREDIT ONLY — koi payment nahi */
   var orderNo=p.editNo || nextOrderNo(); /* Order No AB banega */
   var payReceiptNo='';
@@ -1022,12 +1014,12 @@ function confirmOrderSummary(){
     if(it.orig>0 && Math.abs(it.rate-it.orig)>0.005) lines.push('Note :- rate changed in this product'); /* v13: rate badla to usi product ke neeche note */
     _toDec.push([String(it.name||'').replace(/\s*\(FREE\)\s*$/,''), it.u + it.cs*it.cq]); /* v19: FREE row ka stock sahi naam se kate */
   });
-  var _ro3=_roFix;
+  var _rawTot=0; items.forEach(function(it){ _rawTot+=(it.u + it.cs*it.cq)*it.rate; });
+  var _ro3=roundOffPaise(_rawTot); /* v36 ROUND OFF paise me */
   if(_ro3.paise!==0) lines.push('Round Off: '+roundOffText(_ro3.paise));
   lines.push(''); lines.push('*Total: Rs '+tot+' | '+units+' Unit*');
-  lines.push('Payment: CREDIT');
   /* v34 ORDER MSG PREVIEW: pehle message ka preview dikhao - save / stock / WhatsApp SEND dabane par hoga */
-  var waUrl='https://wa.me/919644554496?text='+encodeURIComponent(lines.join('\n')); /* v59: WHATSAPP BUTTON - 91 ke bina number galat khul raha tha */
+  var waUrl='https://wa.me/9644554496?text='+encodeURIComponent(lines.join('\n'));
   KE._previewOrder={p:p, items:items, tot:tot, units:units, orderNo:orderNo, lines:lines, waUrl:waUrl, _items:_items, _toDec:_toDec};
   var m=document.getElementById('orderSummaryModal'); if(m) m.style.display='none';
   showMsgPreview();
@@ -1053,9 +1045,7 @@ function closeMsgPreview(){
   var s=document.getElementById('orderSummaryModal'); if(s) s.style.display='flex';
 }
 function sendOrderFromPreview(){
-  if(KE._sending) return; KE._sending=true; setTimeout(function(){ KE._sending=false; }, 5000);
-  var pv=KE._previewOrder; if(!pv){ KE._sending=false; return; }
-  var _waUrl=pv.waUrl;
+  var pv=KE._previewOrder; if(!pv) return;
   var p=pv.p;
   pv._toDec.forEach(function(d){ decreaseStock(d[0], d[1]); }); /* STOCK AB katega - SEND dabane par */
   try{ saveOrderToSheet(p.shop,p.mobile,pv._items.join(' | '),String(pv.tot),pv.units,pv.orderNo,p.salesman,p.payType,0,{mode:p.payMode,receivedBy:p.receivedBy,receiptNo:''}); }catch(e){}
@@ -1065,8 +1055,7 @@ function sendOrderFromPreview(){
   var m=document.getElementById('msgPreviewModal'); if(m) m.style.display='none';
   KE._pendingOrder=null; KE._ordering=false; KE._previewOrder=null;
   afterOrderDone(p.shop,p.mobile,pv.orderNo,p.salesman); /* quantities clear + gate clear + banner */
-  /* FIX: pehle saves network pe nikal jaye, phir WhatsApp kholo (turant jaane se Sheet/Supabase save cancel ho jata tha) */
-  setTimeout(function(){ try{ window.open(_waUrl,'_blank'); }catch(e){ window.location.href=_waUrl; } }, 900);
+  window.location.href=pv.waUrl;
 }
 
 </script>
@@ -1202,7 +1191,6 @@ function editProduct(name){
   KE._addProductFrom='edit'; openAddProductForm(); /* v41: MODIFY se aaye - BACK MODIFY list pe jayega */
   KE._editingProductName=name;
   var set=function(i2,v){ var el=document.getElementById(i2); if(el) el.value=(v==null?'':v); };
-  set('npName',pp.name); set('npCat',pp.cat); set('npMrp',pp.mrp); set('npRate',pp.rate); set('npCase',pp.caseQty); set('npHsn',pp.hsn); /* v42: EDIT me purana detail + photo bhara milega */
   var un=document.getElementById('npUnit'); if(un) un.value=pp.unitLabel||'UNIT';
   var nm=document.getElementById('npName'); if(nm) nm.disabled=true;
   var ab=document.querySelector('#adminAddSection button[onclick="addProduct()"]'); if(ab) ab.innerText='✅ UPDATE PRODUCT';
@@ -1290,7 +1278,7 @@ function saveOrderToSheet(shop,mobile,items,tot,units,orderNo,salesman,payType,p
   safeCall(function(){ pushOrderToSb(o); });
   // Google Sheet me bhejo agar URL saved hai
   var url=''; try{url=localStorage.getItem(GS_KEY)||DEFAULT_GS_URL}catch(e){url=DEFAULT_GS_URL;}
-  if(url){ try{ var q='?dt='+encodeURIComponent(o.dt)+'&shop='+encodeURIComponent(o.shop)+'&mobile='+encodeURIComponent(o.mobile)+'&items='+encodeURIComponent(o.items)+'&total='+encodeURIComponent(o.total)+'&units='+encodeURIComponent(o.units)+'&orderNo='+encodeURIComponent(o.orderNo)+'&salesman='+encodeURIComponent(o.salesman)+'&paid='+encodeURIComponent(o.paid); var img=new Image(); img.src=url+q; fetch(url+q,{method:'GET',mode:'no-cors',keepalive:true}).catch(function(){}); }catch(e){} } updateSyncBadge();
+  if(url){ try{ var q='?dt='+encodeURIComponent(o.dt)+'&shop='+encodeURIComponent(o.shop)+'&mobile='+encodeURIComponent(o.mobile)+'&items='+encodeURIComponent(o.items)+'&total='+encodeURIComponent(o.total)+'&units='+encodeURIComponent(o.units)+'&orderNo='+encodeURIComponent(o.orderNo)+'&salesman='+encodeURIComponent(o.salesman)+'&paid='+encodeURIComponent(o.paid); var img=new Image(); img.src=url+q; fetch(url+q,{method:'GET',mode:'no-cors'}).catch(function(){}); }catch(e){} } updateSyncBadge();
   return o;
 }
 function renderSheet(){
@@ -1319,7 +1307,7 @@ function showTab(t){
   safeCall(function(){ document.body.classList.toggle('admin-view', ['admin','stock','report'].indexOf(t)!==-1); });
   safeCall(function(){ document.body.classList.toggle('admin-page-view', t==='admin'); });  /* Admin Page pe top bar chhupao */
   try{ var _md=document.getElementById('adminMenuDrop'); if(_md){ var _r=null; try{ _r=JSON.parse(localStorage.getItem(ROLE_KEY)||'null'); }catch(e){} _md.style.display=((_r&&_r.role==='shop')||document.body.classList.contains('shop-view'))?'none':'block'; } }catch(e){}  /* v24: Shop Owner page pe MENU NAHI hoga - sirf Admin/Salesman ko MENU dikhega */
-  try{ var _md=document.getElementById('adminMenuDrop'); if(_md){ var _rS=null; try{ _rS=JSON.parse(localStorage.getItem(ROLE_KEY)||'null'); }catch(e){} _md.style.display=(_rS&&(_rS.role==='salesman'||_rS.role==='shop'))?'none':'block'; } }catch(e){}  /* v56: Salesman page pe MENU NAHI rahega - sirf Admin ko MENU */
+  try{ var _md=document.getElementById('adminMenuDrop'); if(_md) _md.style.display='block'; }catch(e){}  /* v22: Top tabs delete - MENU ab HAR page pe dikhega, isi se Admin/Order/New sab khulega */
   var orderEls=document.querySelectorAll('.wrap, #orderBottom');
   var hp=document.getElementById('historyPage');
   var ap=document.getElementById('adminPage');
@@ -1434,68 +1422,28 @@ function normalizeHardcodedCategories(){
 safeCall(function(){ normalizeHardcodedCategories(); });
 document.addEventListener('DOMContentLoaded', function(){ safeCall(function(){ normalizeHardcodedCategories(); buildChips(); }); });
 
-function paintMrpSortBtns(){ var m=(KE._mrpSort===undefined)?'asc':KE._mrpSort; var map={asc:'sortMrpAsc',desc:'sortMrpDesc',none:'sortNormal'}; Object.keys(map).forEach(function(k){ var b=document.getElementById(map[k]); if(!b) return; var on=(m===k)||(k==='asc'&&m===''); b.style.background=on?'#1A8A3A':'#fff'; b.style.color=on?'#fff':(k==='none'?'#555':'#1A8A3A'); b.style.borderColor=on?'#1A8A3A':(k==='none'?'#ccc':'#1A8A3A'); }); }
-function setMrpSort(mode){ KE._mrpSort=(mode==='none')?'none':mode; var _q={}; try{ document.querySelectorAll('#all .card').forEach(function(cd){ var nm=(cd.getAttribute('data-name')||'').toLowerCase(); var u=cd.querySelector('.unit'), c=cd.querySelector('.case'), r=cd.querySelector('.rateInp'), s=cd.querySelector('.schemeInp'); _q[nm]={u:u?u.value:'0',c:c?c.value:'0',r:r?r.value:'',s:s?s.value:''}; }); }catch(e){} buildProducts(getCatalog()); try{ document.querySelectorAll('#all .card').forEach(function(cd){ var nm=(cd.getAttribute('data-name')||'').toLowerCase(); var q=_q[nm]; if(!q) return; var u=cd.querySelector('.unit'); if(u) u.value=q.u; var c=cd.querySelector('.case'); if(c) c.value=q.c; var r=cd.querySelector('.rateInp'); if(r&&q.r!=='') r.value=q.r; var s=cd.querySelector('.schemeInp'); if(s) s.value=q.s; }); }catch(e){} if(window.update) update(); paintMrpSortBtns(); }
-var KE_PHOTO_LIST=[["Magic Cream Choco 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-choco-5.jpg"],["Magic Cream Elaichi 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-elaichi-5.jpg"],["Magic Creme Orange 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-orange-5.jpg"],["Magic Creme Pineapple 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-pineapple-5.jpg"],["Magic Creme Strawberry 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-strawberry-5.jpg"],["Magic Cream Choco 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-choco-10.jpg"],["Magic Cream Elaichi 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-elaichi-10.jpg"],["Magic Creme Strawberry 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-strawberry-10.jpg"],["Magic Creme Orange 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-orange-10.jpg"],["Magic Creme Pineapple 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-pineapple-10.jpg"],["Marie Classic 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/marie-classic-5.jpg"],["Milkyz Zero Maida 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/milkyz-zero-maida-5.jpg"],["NS Krack Bite 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/ns-krack-bite-5.jpg"],["NS Party Cracker 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/ns-party-cracker-5.jpg"],["Coconut Cookies 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-cookies-5.jpg"],["Butter Cookies 5/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/butter-cookies-5.jpg"],["Marie Classic 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/marie-classic-10.jpg"],["Cashew Golden Bytes 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/cashew-golden-bytes-10.jpg"],["Rich Golden Bytes 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/rich-golden-bytes-10.jpg"],["Coconut 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-10.jpg"],["Melto Cream 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/melto-cream-10.jpg"],["Bourbon 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bourbon-10.jpg"],["Butter Cookies 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/butter-cookies-10.jpg"],["Coconut Cookies 30/- + FREE BOWL","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-cookies-30-free-bowl.jpg"],["Bailley Water 250ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-250ml.jpg"],["Bailley Water 500ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-500ml.jpg"],["Bailley Water 1 LTR","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-1-ltr.jpg"],["Bailley Water 2 LTR","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-2-ltr.jpg"],["Bailley One 1 LTR - Premium","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-one-1-ltr-premium.jpg"],["Bisleri Water 1 LTR","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bisleri-water-1-ltr.jpg"],["Somya Pouch 250ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/somya-pouch-250ml.jpg"],["Clear Water Bottle 1 LTR","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/clear-water-bottle-1-ltr.jpg"],["Clear Water Bottle 500ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/clear-water-bottle-500ml.jpg"],["Clear Water Bottle 200ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/clear-water-bottle-200ml.jpg"],["Nescafe Iced Cappuccino 170ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nescafe-iced-cappuccino-170ml.jpg"],["Nescafe Iced Frappe 170ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nescafe-iced-frappe-170ml.jpg"],["Nescafe Iced Latte 170ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nescafe-iced-latte-170ml.jpg"],["Swing Anar 125ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-anar-125ml.jpg"],["Swing Coconut 125ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-coconut-125ml.jpg"],["Swing Guava 125ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-guava-125ml.jpg"],["Swing Lychee 125ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-lychee-125ml.jpg"],["Swing Mango 125ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-mango-125ml.jpg"],["Swing Mix Fruit 125ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-mix-fruit-125ml.jpg"],["Swing Orange 125ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-orange-125ml.jpg"],["Top Secret Orange Jello","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/top-secret-orange-jello.jpg"],["Top Secret Strawberry Jello","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/top-secret-strawberry-jello.jpg"],["Swing Jeera 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-jeera-10.jpg"],["Swing Jeera 20/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-jeera-20.jpg"],["Swing Lychee 250ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-lychee-250ml.jpg"],["Mix Fruit 250ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/mix-fruit-250ml.jpg"],["Coconut 250ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-250ml.jpg"],["Guava 250ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/guava-250ml.jpg"],["Anar 250ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/anar-250ml.jpg"],["Paperboat Premium Mix (45)","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/paperboat-premium-mix-45.jpg"],["Nata Mango","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nata-mango.jpg"],["Nata Lychee","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nata-lychee.jpg"],["Nata Mixed Berries","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nata-mixed-berries.jpg"],["Zero Sugar Sparkling Coffee (Can)","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/zero-sugar-sparkling-coffee-can.jpg"],["Lahori Zeera 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-zeera-10.jpg"],["Lahori Zeera 20/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-zeera-20.jpg"],["Lahori Aamras 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-aamras-10.jpg"],["Lahori Nimboo 10/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-nimboo-10.jpg"],["Lahori Aamras 20/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-aamras-20.jpg"],["Lahori Nimboo 20/-","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-nimboo-20.jpg"],["Petroleum Jelly 5 Rs","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-5-rs.jpg"],["Petroleum Jelly 10 Rs","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-10-rs.jpg"],["Petroleum Jelly 20 Rs","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-20-rs.jpg"],["Petroleum Jelly 30 Rs","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-30-rs.jpg"],["Petroleum Jelly 40 Rs","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-40-rs.jpg"],["Petroleum Jelly 50 Rs","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-50-rs.jpg"],["Petroleum Jelly 100 Rs","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-100-rs.jpg"],["Petroleum Jelly 200 Rs","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-200-rs.jpg"],["Lip Balm Strawberry","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lip-balm-strawberry.jpg"],["Blue Chip Glycerine 50 ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-50-ml.jpg"],["Blue Chip Glycerine 100 ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-100-ml.jpg"],["Blue Chip Glycerine 200 ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-200-ml.jpg"],["Blue Chip Glycerine 400 ML","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-400-ml.jpg"],["Blue Chip Lotion 500 Gram","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-500-gram.jpg"],["Blue Chip Lotion 300 Gram","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-300-gram.jpg"],["Blue Chip Lotion 100 Gram","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-100-gram.jpg"],["Blue Chip Lotion 10/- Almond","https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-10-almond.jpg"]]; /* v52: file wali product photo list */
-function _normPhotoName(s){ s=String(s||'').toLowerCase().replace(/creme/g,'cream').replace(/zeera/g,'jeera').replace(/nimboo/g,'niboo').replace(/bailey/g,'bailley'); return s.replace(/[^a-z0-9]/g,''); }
-function cleanCardPhotoUrl(u){ var s=String(u||'').trim().replace(/\\/g,'/'); if(!s) return ''; var m=s.match(/github\.com\/([^\/]+\/[^\/]+)\/blob\/([^\/]+)\/(.+)/); if(m) s='https://raw.githubusercontent.com/'+m[1]+'/'+m[2]+'/'+m[3]; s=s.split('?')[0].split('#')[0]; s=s.replace(/ /g,'%20'); if(!/^https?:\/\//.test(s)) return ''; return s; }
-var ADMIN_PHOTO_KEY='kalyan_admin_photo_v1'; /* v54: Admin ne badli hui photo URL - DATABASE, file list se upar */
-function getAdminPhotoMap(){ try{ return JSON.parse(localStorage.getItem(ADMIN_PHOTO_KEY)||'{}'); }catch(e){ return {}; } }
-function changePhotoUrl(name){ /* v54: Admin MENU > MODIFY > PRODUCT > CHANGE URL - sirf Admin */
-  if(!document.body.classList.contains('admin-role')){ alert('⛔ Photo URL sirf Admin badal sakta hai'); return; }
-  var cat2=[]; try{ cat2=getCatalog(); }catch(e){}
-  var old=null; for(var i=0;i<cat2.length;i++){ if(cat2[i].name===name){ old=cat2[i]; break; } }
-  if(!old){ alert('Product not found'); return; }
-  var val=prompt('📸 Photo URL badlo\n\n'+name, String(old.img||''));
-  if(val===null) return;
-  var url=cleanCardPhotoUrl(val);
-  if(val.trim() && !url){ alert('⚠️ Sahi photo link daalo (http se shuru hona chahiye)'); return; }
-  var map=getAdminPhotoMap();
-  var np={}; for(var k in old) np[k]=old[k];
-  if(url){ map[String(name||'').toLowerCase()]=url; np.img=url; }
-  else { delete map[String(name||'').toLowerCase()]; var fb=''; try{ KE_PHOTO_LIST.forEach(function(r){ if(_normPhotoName(r[0])===_normPhotoName(name)) fb=r[1]; }); }catch(e){} np.img=fb; }
-  try{ localStorage.setItem(ADMIN_PHOTO_KEY, JSON.stringify(map)); }catch(e){}
-  var list=[]; try{ list=getCustomProducts(); }catch(e){}
-  var found=false; for(var j=0;j<list.length;j++){ if(String(list[j].name||'').toLowerCase()===String(name||'').toLowerCase()){ list[j]=np; found=true; break; } }
-  if(!found) list.push(np);
-  try{ localStorage.setItem(CP_KEY, JSON.stringify(list)); }catch(e){}
-  rebuildCatalog(); renderModifyProductList();
-  alert('✅ Photo URL badal gaya!\n'+name);
-}
 function buildProducts(list){
-  if(!list||!list.length) return false;
+  if(!list||!list.length){ var _a=document.getElementById('all'); if(_a) _a.innerHTML='<div style="background:#fff;border-radius:16px;padding:28px 18px;text-align:center;margin:12px 0"><div style="font-size:40px">\uD83D\uDCE6</div><h3 style="margin:8px 0 4px;color:#333">Koi product nahi hai</h3><p style="color:#888;font-size:14px">Saare products aur unki details hatayi gayi hain.<br>Admin &gt; MENU &gt; NEW &gt; ADD PRODUCT se naya product add karo.</p></div>'; return false; } /* v63: khaali catalog ka message */
   var all=document.getElementById('all'); if(!all) return false;
   var cats={}; var order=[];
   list.forEach(function(p){ p.cat=cleanCat(p.cat); if(!cats[p.cat]){cats[p.cat]=[]; order.push(p.cat);} cats[p.cat].push(p); });
-  var _ms=(KE._mrpSort===undefined)?'asc':KE._mrpSort; /* v44 MRP WISE - default chhote se bade */
-  if(_ms==='asc'||_ms==='desc'){ order.forEach(function(cat){ cats[cat].sort(function(a,b){ var am=parseFloat(a.mrp)||parseFloat(a.rate)||0, bm=parseFloat(b.mrp)||parseFloat(b.rate)||0; return _ms==='desc'?bm-am:am-bm; }); }); }
   var h="";
   order.forEach(function(cat){
     h+='<div class="cat" data-cat="'+esc(cat)+'">'+esc(cat)+'<span style="display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:2px">'+esc(catDetailText(cat))+'</span></div>';
     cats[cat].forEach(function(p){
       var rate=parseFloat(p.rate)||0; var _stkMap={}; safeCall(function(){ _stkMap=getStock(); }); if(_stkMap[p.name]!=null && (parseInt(_stkMap[p.name])||0)<=0) return; var unitLabel=p.unitLabel||'UNIT'; var mrp=parseFloat(p.mrp)||rate; var cq=parseInt(p.caseQty)||0; var weight=p.weight||''; var scheme=p.scheme||''; var casePrice=p.casePrice||'';
-      var _imgUrl=String(p.img||'').replace(/"/g,'&quot;');
-      var thumb='<span>'+esc(String(p.name||'?').charAt(0).toUpperCase())+'</span>'+(_imgUrl?'<img src="'+_imgUrl+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':''); /* v52 FILE WALI PHOTO LIST */
-      var caseBox = cq>0 ? '<div class="pc-box"><label>CASE</label><input class="num case" type="number" value="0" min="0" oninput="qtyTyped(this)" onclick="this.select()"><div class="caseinfo">'+cq+' '+unitLabel+' / Case</div><div class="btnrow"><button class="minus" onclick="chg(this,\'c\',-1)">-</button><button class="plus" onclick="chg(this,\'c\',1)">+</button></div></div>' : '<div class="pc-box" style="opacity:.45"><label>CASE</label><div class="num">-</div><small style="font-size:11px">No Case</small></div>';
-      h+='<div class="card" data-cat="'+esc(p.cat)+'" data-name="'+esc(p.name.toLowerCase())+'" data-rate="'+rate+'" data-case="'+cq+'" data-unitlabel="'+unitLabel+'"><div class="pc-top"><div class="pc-thumb'+(_imgUrl?' hasPhoto':'')+'" onclick="zoomProductPhoto(this)">'+thumb+'</div><div class="pc-info"><div class="pc-name">'+esc(p.name)+(weight?' <span class="pc-wt">('+esc(weight)+')</span>':'')+'</div><div class="pc-price"><span class="pc-mrp">MRP Rs '+mrp+'</span><span class="pc-rate">Rs '+rate.toFixed(2)+'</span><span class="pc-per">/ '+unitLabel+'</span>'+(_stkMap[p.name]!=null?'<span class="pc-stock">Stock: '+_stkMap[p.name]+'</span>':'')+'</div>'+'<div class="editRow" style="display:flex;gap:6px;margin-top:6px;align-items:center"><label style="font-size:12px;font-weight:800;color:#555;white-space:nowrap">Rate ₹<input class="rateInp" type="number" step="0.01" min="0" value="'+rate+'" oninput="rateChanged(this)" onclick="this.select()" style="width:76px;padding:6px 6px;border:1.5px solid #FF7A00;border-radius:8px;font-size:14px;font-weight:800;margin-left:3px"></label><input class="schemeInp" type="text" placeholder="Scheme, jaise 10+1" value="'+esc(scheme)+'" style="flex:1;padding:6px 8px;border:1.5px solid #ccc;border-radius:8px;font-size:13px"></div>'+'</div></div><div class="pc-boxes">'+caseBox+'<div class="pc-box"><label>'+unitLabel+'</label><input class="num unit" type="number" value="0" min="0" oninput="qtyTyped(this)" onclick="this.select()"><div class="btnrow"><button class="minus" onclick="chg(this,\'u\',-1)">-</button><button class="plus" onclick="chg(this,\'u\',1)">+</button></div></div></div> /* v46: CASE left, UNIT right */</div>';
+      var img=''; if(p.img){ img='<img class="pimg" src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" onclick="openPhotoZoom(this)" onerror="this.style.display=\'none\'">'; }
+      var caseBox = cq>0 ? '<div class="box"><label>CASE</label><input class="num case" type="number" value="0" min="0" oninput="qtyTyped(this)" onclick="this.select()"><div class="caseinfo">'+cq+' '+unitLabel+' / Case</div><div class="btnrow"><button class="minus" onclick="chg(this,\'c\',-1)">-</button><button class="plus" onclick="chg(this,\'c\',1)">+</button></div></div>' : '<div class="box" style="opacity:.45"><label>CASE</label><div class="num">-</div><small>No Case</small></div>';
+      h+='<div class="card" data-cat="'+esc(p.cat)+'" data-name="'+esc(p.name.toLowerCase())+'" data-rate="'+rate+'" data-case="'+cq+'" data-unitlabel="'+unitLabel+'">'+img+'<h3>'+esc(p.name)+(weight?' <small style="color:#888;font-size:13px">('+esc(weight)+')</small>':'')+'</h3>'+'<span class="mrp">MRP Rs '+mrp+'</span> <span class="rate">Rs '+rate.toFixed(2)+'</span>'+(_stkMap[p.name]!=null?'<span style="display:inline-block;background:#E8F5E9;color:#1A8A3A;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:800;margin-left:4px">Stock: '+_stkMap[p.name]+'</span>':'')+'<div class="editRow" style="display:flex;gap:6px;margin-top:6px;align-items:center"><label style="font-size:12px;font-weight:800;color:#555;white-space:nowrap">Rate ₹<input class="rateInp" type="number" step="0.01" min="0" value="'+rate+'" oninput="rateChanged(this)" onclick="this.select()" style="width:76px;padding:6px 6px;border:1.5px solid #FF7A00;border-radius:8px;font-size:14px;font-weight:800;margin-left:3px"></label><input class="schemeInp" type="text" placeholder="Scheme, jaise 10+1" value="'+esc(scheme)+'" style="flex:1;padding:6px 8px;border:1.5px solid #ccc;border-radius:8px;font-size:13px"></div>'+'<div class="boxes"><div class="box"><label>'+unitLabel+'</label><input class="num unit" type="number" value="0" min="0" oninput="qtyTyped(this)" onclick="this.select()"><div class="btnrow"><button class="minus" onclick="chg(this,\'u\',-1)">-</button><button class="plus" onclick="chg(this,\'u\',1)">+</button></div></div>'+caseBox+'</div></div>';
     });
   });
-  all.innerHTML=h; try{ var _kids=Array.prototype.slice.call(all.children); for(var _ci=0;_ci<_kids.length;_ci++){ if(_kids[_ci].classList.contains('cat')){ var _nx=_kids[_ci+1]; if(!_nx||_nx.classList.contains('cat')){ _kids[_ci].parentNode.removeChild(_kids[_ci]); } } } }catch(e){} try{ KE.expandedCats={}; if(order.length) KE.expandedCats[order[0]]=true; var _cur=''; Array.prototype.forEach.call(all.children,function(el){ if(el.classList.contains('cat')){ _cur=el.getAttribute('data-cat')||''; el.style.cursor='pointer'; var _a=el.querySelector('.catArrow'); if(!_a){ _a=document.createElement('span'); _a.className='catArrow'; _a.style.cssText='float:right;font-size:16px;font-weight:900'; el.appendChild(_a);} _a.innerText=KE.expandedCats[_cur]?'▼':'▶'; } else if(el.classList.contains('card')){ el.style.display=KE.expandedCats[_cur]?'':'none'; } }); }catch(e){} if(window.update) update(); paintMrpSortBtns(); setTimeout(function(){ safeCall(function(){ buildChips(); }); },100); return true;
+  all.innerHTML=h; try{ var _kids=Array.prototype.slice.call(all.children); for(var _ci=0;_ci<_kids.length;_ci++){ if(_kids[_ci].classList.contains('cat')){ var _nx=_kids[_ci+1]; if(!_nx||_nx.classList.contains('cat')){ _kids[_ci].parentNode.removeChild(_kids[_ci]); } } } }catch(e){} try{ KE.expandedCats={}; if(order.length) KE.expandedCats[order[0]]=true; var _cur=''; Array.prototype.forEach.call(all.children,function(el){ if(el.classList.contains('cat')){ _cur=el.getAttribute('data-cat')||''; el.style.cursor='pointer'; var _a=el.querySelector('.catArrow'); if(!_a){ _a=document.createElement('span'); _a.className='catArrow'; _a.style.cssText='float:right;font-size:16px;font-weight:900'; el.appendChild(_a);} _a.innerText=KE.expandedCats[_cur]?'▼':'▶'; } else if(el.classList.contains('card')){ el.style.display=KE.expandedCats[_cur]?'':'none'; } }); }catch(e){} if(window.update) update(); setTimeout(function(){ safeCall(function(){ buildChips(); }); },100); try{ var _sv=((document.getElementById('search')||{}).value||''); if(!_sv.trim() && KE.activeCat && KE.activeCat!=='ALL' && window.filterCat) filterCat(KE.activeCat, null); }catch(e){} /* v61: CATEGORY FIX - list dobara bane to chuni hui category wapas lage */ return true;
 }
-KE.SHEET_PRODUCTS=[{"cat":"cremica biscuits","name":"Magic Cream Choco 5/-","mrp":5,"rate":4,"caseQty":144,"casePrice":576,"margin":1,"marginPct":20,"pktSize":12,"pktPerCase":12,"totalPcs":144,"jarRate":48,"caseRate":576,"caseMargin":144,"scheme":"Margin Rs 1 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-choco-5.jpg"},{"cat":"cremica biscuits","name":"Magic Cream Elaichi 5/-","mrp":5,"rate":4,"caseQty":144,"casePrice":576,"margin":1,"marginPct":20,"pktSize":12,"pktPerCase":12,"totalPcs":144,"jarRate":48,"caseRate":576,"caseMargin":144,"scheme":"Margin Rs 1 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-elaichi-5.jpg"},{"cat":"cremica biscuits","name":"Magic Creme Orange 5/-","mrp":5,"rate":4,"caseQty":144,"casePrice":576,"margin":1,"marginPct":20,"pktSize":12,"pktPerCase":12,"totalPcs":144,"jarRate":48,"caseRate":576,"caseMargin":144,"scheme":"Margin Rs 1 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-orange-5.jpg"},{"cat":"cremica biscuits","name":"Magic Creme Pineapple 5/-","mrp":5,"rate":4,"caseQty":144,"casePrice":576,"margin":1,"marginPct":20,"pktSize":12,"pktPerCase":12,"totalPcs":144,"jarRate":48,"caseRate":576,"caseMargin":144,"scheme":"Margin Rs 1 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-pineapple-5.jpg"},{"cat":"cremica biscuits","name":"Magic Creme Strawberry 5/-","mrp":5,"rate":4,"caseQty":144,"casePrice":576,"margin":1,"marginPct":20,"pktSize":12,"pktPerCase":12,"totalPcs":144,"jarRate":48,"caseRate":576,"caseMargin":144,"scheme":"Margin Rs 1 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-strawberry-5.jpg"},{"cat":"cremica biscuits","name":"Magic Cream Choco 10/-","mrp":10,"rate":8,"caseQty":72,"casePrice":576,"margin":2,"marginPct":20,"pktSize":12,"pktPerCase":12,"totalPcs":72,"jarRate":96,"caseRate":576,"caseMargin":144,"scheme":"Margin Rs 2 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-choco-10.jpg"},{"cat":"cremica biscuits","name":"Magic Cream Elaichi 10/-","mrp":10,"rate":8,"caseQty":72,"casePrice":576,"margin":2,"marginPct":20,"pktSize":12,"pktPerCase":12,"totalPcs":72,"jarRate":96,"caseRate":576,"caseMargin":144,"scheme":"Margin Rs 2 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-elaichi-10.jpg"},{"cat":"cremica biscuits","name":"Magic Creme Strawberry 10/-","mrp":10,"rate":8,"caseQty":72,"casePrice":576,"margin":2,"marginPct":20,"pktSize":12,"pktPerCase":12,"totalPcs":72,"jarRate":96,"caseRate":576,"caseMargin":144,"scheme":"Margin Rs 2 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-strawberry-10.jpg"},{"cat":"cremica biscuits","name":"Magic Creme Orange 10/-","mrp":10,"rate":8,"caseQty":72,"casePrice":576,"margin":2,"marginPct":20,"pktSize":12,"pktPerCase":12,"totalPcs":72,"jarRate":96,"caseRate":576,"caseMargin":144,"scheme":"Margin Rs 2 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-orange-10.jpg"},{"cat":"cremica biscuits","name":"Magic Creme Pineapple 10/-","mrp":10,"rate":8,"caseQty":72,"casePrice":576,"margin":2,"marginPct":20,"pktSize":12,"pktPerCase":12,"totalPcs":72,"jarRate":96,"caseRate":576,"caseMargin":144,"scheme":"Margin Rs 2 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-pineapple-10.jpg"},{"cat":"cremica biscuits","name":"Marie Classic 5/-","mrp":5,"rate":4.25,"caseQty":144,"casePrice":612,"margin":0.75,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":144,"jarRate":51,"caseRate":612,"caseMargin":108,"scheme":"Margin Rs 0.75 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/marie-classic-5.jpg"},{"cat":"cremica biscuits","name":"Milkyz Zero Maida 5/-","mrp":5,"rate":4.25,"caseQty":144,"casePrice":612,"margin":0.75,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":144,"jarRate":51,"caseRate":612,"caseMargin":0,"scheme":"Margin Rs 0.75 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/milkyz-zero-maida-5.jpg"},{"cat":"cremica biscuits","name":"NS Krack Bite 5/-","mrp":5,"rate":4.25,"caseQty":144,"casePrice":612,"margin":0.75,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":144,"jarRate":51,"caseRate":612,"caseMargin":108,"scheme":"Margin Rs 0.75 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/ns-krack-bite-5.jpg"},{"cat":"cremica biscuits","name":"NS Party Cracker 5/-","mrp":5,"rate":4.25,"caseQty":144,"casePrice":612,"margin":0.75,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":144,"jarRate":51,"caseRate":612,"caseMargin":108,"scheme":"Margin Rs 0.75 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/ns-party-cracker-5.jpg"},{"cat":"cremica biscuits","name":"Coconut Cookies 5/-","mrp":5,"rate":4.25,"caseQty":144,"casePrice":612,"margin":0.75,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":144,"jarRate":51,"caseRate":612,"caseMargin":108,"scheme":"Margin Rs 0.75 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-cookies-5.jpg"},{"cat":"cremica biscuits","name":"Butter Cookies 5/-","mrp":5,"rate":4.25,"caseQty":186,"casePrice":790.5,"margin":0.75,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":186,"jarRate":51,"caseRate":790.5,"caseMargin":139.5,"scheme":"Margin Rs 0.75 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/butter-cookies-5.jpg"},{"cat":"cremica biscuits","name":"Marie Classic 10/-","mrp":10,"rate":8.5,"caseQty":72,"casePrice":612,"margin":1.5,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":72,"jarRate":102,"caseRate":612,"caseMargin":108,"scheme":"Margin Rs 1.5 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/marie-classic-10.jpg"},{"cat":"cremica biscuits","name":"Cashew Golden Bytes 10/-","mrp":10,"rate":8.5,"caseQty":72,"casePrice":612,"margin":1.5,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":72,"jarRate":102,"caseRate":612,"caseMargin":108,"scheme":"Margin Rs 1.5 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/cashew-golden-bytes-10.jpg"},{"cat":"cremica biscuits","name":"Rich Golden Bytes 10/-","mrp":10,"rate":8.5,"caseQty":72,"casePrice":612,"margin":1.5,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":72,"jarRate":102,"caseRate":612,"caseMargin":108,"scheme":"Margin Rs 1.5 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/rich-golden-bytes-10.jpg"},{"cat":"cremica biscuits","name":"Coconut 10/-","mrp":10,"rate":8.5,"caseQty":60,"casePrice":510,"margin":1.5,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":60,"jarRate":102,"caseRate":510,"caseMargin":90,"scheme":"Margin Rs 1.5 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-10.jpg"},{"cat":"cremica biscuits","name":"Melto Cream 10/-","mrp":10,"rate":8.5,"caseQty":120,"casePrice":1020,"margin":1.5,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":120,"jarRate":102,"caseRate":1020,"caseMargin":180,"scheme":"Margin Rs 1.5 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/melto-cream-10.jpg"},{"cat":"cremica biscuits","name":"Bourbon 10/-","mrp":10,"rate":8.5,"caseQty":80,"casePrice":680,"margin":1.5,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":80,"jarRate":102,"caseRate":680,"caseMargin":120,"scheme":"Margin Rs 1.5 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bourbon-10.jpg"},{"cat":"cremica biscuits","name":"Butter Cookies 10/-","mrp":10,"rate":8.5,"caseQty":84,"casePrice":714,"margin":1.5,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":84,"jarRate":102,"caseRate":714,"caseMargin":126,"scheme":"Margin Rs 1.5 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/butter-cookies-10.jpg"},{"cat":"cremica biscuits","name":"Coconut Cookies 30/- + FREE BOWL","mrp":30,"rate":25.5,"caseQty":30,"casePrice":765,"margin":4.5,"marginPct":15,"pktSize":12,"pktPerCase":12,"totalPcs":30,"jarRate":306,"caseRate":765,"caseMargin":135,"scheme":"Margin Rs 4.5 (15%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-cookies-30-free-bowl.jpg"},{"cat":"Bailley","name":"Bailley Water 250ML","mrp":7,"rate":5,"caseQty":24,"casePrice":120,"margin":2,"marginPct":28.57,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":120,"caseMargin":48,"scheme":"Margin Rs 2 (28.57%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-250ml.jpg"},{"cat":"Bailley","name":"Bailley Water 500ML","mrp":10,"rate":7.5,"caseQty":24,"casePrice":180,"margin":2.5,"marginPct":25,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":180,"caseMargin":60,"scheme":"Margin Rs 2.5 (25%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-500ml.jpg"},{"cat":"Bailley","name":"Bailley Water 1 LTR","mrp":20,"rate":11.67,"caseQty":12,"casePrice":140.04,"margin":8.33,"marginPct":41.65,"pktSize":0,"pktPerCase":0,"totalPcs":12,"jarRate":0,"caseRate":140.04,"caseMargin":99.96,"scheme":"Margin Rs 8.33 (41.65%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-1-ltr.jpg"},{"cat":"Bailley","name":"Bailley Water 2 LTR","mrp":35,"rate":22.5,"caseQty":6,"casePrice":135,"margin":12.5,"marginPct":35.71,"pktSize":0,"pktPerCase":0,"totalPcs":6,"jarRate":0,"caseRate":135,"caseMargin":75,"scheme":"Margin Rs 12.5 (35.71%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-2-ltr.jpg"},{"cat":"Bailley","name":"Bailley One 1 LTR - Premium","mrp":30,"rate":12.5,"caseQty":12,"casePrice":150,"margin":17.5,"marginPct":58.33,"pktSize":0,"pktPerCase":0,"totalPcs":12,"jarRate":0,"caseRate":150,"caseMargin":210,"scheme":"Margin Rs 17.5 (58.33%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-one-1-ltr-premium.jpg"},{"cat":"Bailley","name":"Bisleri Water 1 LTR","mrp":20,"rate":11.67,"caseQty":12,"casePrice":140.04,"margin":8.33,"marginPct":41.65,"pktSize":0,"pktPerCase":0,"totalPcs":12,"jarRate":0,"caseRate":140.04,"caseMargin":99.96,"scheme":"Margin Rs 8.33 (41.65%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bisleri-water-1-ltr.jpg"},{"cat":"Bailey","name":"Somya Pouch 250ML","mrp":2,"rate":0.74,"caseQty":54,"casePrice":39.96,"margin":1.26,"marginPct":63,"pktSize":0,"pktPerCase":0,"totalPcs":54,"jarRate":0,"caseRate":39.96,"caseMargin":68.04,"scheme":"Margin Rs 1.26 (63%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/somya-pouch-250ml.jpg"},{"cat":"clear water bottle","name":"Clear Water Bottle 1 LTR","mrp":20,"rate":10.83,"caseQty":12,"casePrice":129.96,"margin":9.17,"marginPct":45.85,"pktSize":0,"pktPerCase":0,"totalPcs":12,"jarRate":0,"caseRate":129.96,"caseMargin":110.04,"scheme":"Margin Rs 9.17 (45.85%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/clear-water-bottle-1-ltr.jpg"},{"cat":"clear water bottle","name":"Clear Water Bottle 500ML","mrp":10,"rate":7.29,"caseQty":24,"casePrice":174.96,"margin":2.71,"marginPct":27.1,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":174.96,"caseMargin":65.04,"scheme":"Margin Rs 2.71 (27.1%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/clear-water-bottle-500ml.jpg"},{"cat":"clear water bottle","name":"Clear Water Bottle 200ML","mrp":5,"rate":4.38,"caseQty":48,"casePrice":210.24,"margin":0.62,"marginPct":12.4,"pktSize":0,"pktPerCase":0,"totalPcs":48,"jarRate":0,"caseRate":210.24,"caseMargin":29.76,"scheme":"Margin Rs 0.62 (12.4%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/clear-water-bottle-200ml.jpg"},{"cat":"Nascafe","name":"Nescafe Iced Cappuccino 170ML","mrp":50,"rate":42,"caseQty":60,"casePrice":2520,"margin":8,"marginPct":16,"pktSize":0,"pktPerCase":0,"totalPcs":60,"jarRate":0,"caseRate":2520,"caseMargin":480,"scheme":"Margin Rs 8 (16%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nescafe-iced-cappuccino-170ml.jpg"},{"cat":"Nascafe","name":"Nescafe Iced Frappe 170ML","mrp":50,"rate":42,"caseQty":60,"casePrice":2520,"margin":8,"marginPct":16,"pktSize":0,"pktPerCase":0,"totalPcs":60,"jarRate":0,"caseRate":2520,"caseMargin":480,"scheme":"Margin Rs 8 (16%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nescafe-iced-frappe-170ml.jpg"},{"cat":"Nascafe","name":"Nescafe Iced Latte 170ML","mrp":50,"rate":42,"caseQty":60,"casePrice":2520,"margin":8,"marginPct":16,"pktSize":0,"pktPerCase":0,"totalPcs":60,"jarRate":0,"caseRate":2520,"caseMargin":480,"scheme":"Margin Rs 8 (16%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nescafe-iced-latte-170ml.jpg"},{"cat":"PAPER BOAT","name":"Swing Anar 125ML","mrp":10,"rate":8.61,"caseQty":54,"casePrice":464.94,"margin":1.39,"marginPct":13.9,"pktSize":0,"pktPerCase":0,"totalPcs":54,"jarRate":0,"caseRate":464.94,"caseMargin":75.06,"scheme":"Margin Rs 1.39 (13.9%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-anar-125ml.jpg"},{"cat":"PAPER BOAT","name":"Swing Coconut 125ML","mrp":10,"rate":8.61,"caseQty":54,"casePrice":464.94,"margin":1.39,"marginPct":13.9,"pktSize":0,"pktPerCase":0,"totalPcs":54,"jarRate":0,"caseRate":464.94,"caseMargin":75.06,"scheme":"Margin Rs 1.39 (13.9%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-coconut-125ml.jpg"},{"cat":"PAPER BOAT","name":"Swing Guava 125ML","mrp":10,"rate":8.61,"caseQty":54,"casePrice":464.94,"margin":1.39,"marginPct":13.9,"pktSize":0,"pktPerCase":0,"totalPcs":54,"jarRate":0,"caseRate":464.94,"caseMargin":75.06,"scheme":"Margin Rs 1.39 (13.9%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-guava-125ml.jpg"},{"cat":"PAPER BOAT","name":"Swing Lychee 125ML","mrp":10,"rate":8.61,"caseQty":54,"casePrice":464.94,"margin":1.39,"marginPct":13.9,"pktSize":0,"pktPerCase":0,"totalPcs":54,"jarRate":0,"caseRate":464.94,"caseMargin":75.06,"scheme":"Margin Rs 1.39 (13.9%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-lychee-125ml.jpg"},{"cat":"PAPER BOAT","name":"Swing Mango 125ML","mrp":10,"rate":8.61,"caseQty":54,"casePrice":464.94,"margin":1.39,"marginPct":13.9,"pktSize":0,"pktPerCase":0,"totalPcs":54,"jarRate":0,"caseRate":464.94,"caseMargin":75.06,"scheme":"Margin Rs 1.39 (13.9%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-mango-125ml.jpg"},{"cat":"PAPER BOAT","name":"Swing Mix Fruit 125ML","mrp":10,"rate":8.61,"caseQty":54,"casePrice":464.94,"margin":1.39,"marginPct":13.9,"pktSize":0,"pktPerCase":0,"totalPcs":54,"jarRate":0,"caseRate":464.94,"caseMargin":75.06,"scheme":"Margin Rs 1.39 (13.9%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-mix-fruit-125ml.jpg"},{"cat":"PAPER BOAT","name":"Swing Orange 125ML","mrp":10,"rate":8.61,"caseQty":54,"casePrice":464.94,"margin":1.39,"marginPct":13.9,"pktSize":0,"pktPerCase":0,"totalPcs":54,"jarRate":0,"caseRate":464.94,"caseMargin":75.06,"scheme":"Margin Rs 1.39 (13.9%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-orange-125ml.jpg"},{"cat":"PAPER BOAT","name":"Top Secret Orange Jello","mrp":10,"rate":8.61,"caseQty":54,"casePrice":464.94,"margin":1.39,"marginPct":13.9,"pktSize":0,"pktPerCase":0,"totalPcs":54,"jarRate":0,"caseRate":464.94,"caseMargin":75.06,"scheme":"Margin Rs 1.39 (13.9%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/top-secret-orange-jello.jpg"},{"cat":"PAPER BOAT","name":"Top Secret Strawberry Jello","mrp":10,"rate":8.61,"caseQty":54,"casePrice":464.94,"margin":1.39,"marginPct":13.9,"pktSize":0,"pktPerCase":0,"totalPcs":54,"jarRate":0,"caseRate":464.94,"caseMargin":75.06,"scheme":"Margin Rs 1.39 (13.9%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/top-secret-strawberry-jello.jpg"},{"cat":"PAPER BOAT","name":"Swing Jeera 10/-","mrp":10,"rate":8.54,"caseQty":24,"casePrice":204.96,"margin":1.46,"marginPct":14.6,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":204.96,"caseMargin":35.04,"scheme":"Margin Rs 1.46 (14.6%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-jeera-10.jpg"},{"cat":"PAPER BOAT","name":"Swing Jeera 20/-","mrp":20,"rate":15.42,"caseQty":24,"casePrice":370.08,"margin":4.58,"marginPct":22.9,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":370.08,"caseMargin":109.92,"scheme":"Margin Rs 4.58 (22.9%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-jeera-20.jpg"},{"cat":"PAPER BOAT","name":"Swing Lychee 250ML","mrp":20,"rate":16.67,"caseQty":30,"casePrice":500.1,"margin":3.33,"marginPct":16.65,"pktSize":0,"pktPerCase":0,"totalPcs":30,"jarRate":0,"caseRate":500.1,"caseMargin":99.9,"scheme":"Margin Rs 3.33 (16.65%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-lychee-250ml.jpg"},{"cat":"PAPER BOAT","name":"Mix Fruit 250ML","mrp":20,"rate":16.67,"caseQty":30,"casePrice":500.1,"margin":3.33,"marginPct":16.65,"pktSize":0,"pktPerCase":0,"totalPcs":30,"jarRate":0,"caseRate":500.1,"caseMargin":99.9,"scheme":"Margin Rs 3.33 (16.65%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/mix-fruit-250ml.jpg"},{"cat":"PAPER BOAT","name":"Coconut 250ML","mrp":20,"rate":16.67,"caseQty":30,"casePrice":500.1,"margin":3.33,"marginPct":16.65,"pktSize":0,"pktPerCase":0,"totalPcs":30,"jarRate":0,"caseRate":500.1,"caseMargin":99.9,"scheme":"Margin Rs 3.33 (16.65%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-250ml.jpg"},{"cat":"PAPER BOAT","name":"Guava 250ML","mrp":20,"rate":16.67,"caseQty":30,"casePrice":500.1,"margin":3.33,"marginPct":16.65,"pktSize":0,"pktPerCase":0,"totalPcs":30,"jarRate":0,"caseRate":500.1,"caseMargin":99.9,"scheme":"Margin Rs 3.33 (16.65%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/guava-250ml.jpg"},{"cat":"PAPER BOAT","name":"Anar 250ML","mrp":20,"rate":16.67,"caseQty":30,"casePrice":500.1,"margin":3.33,"marginPct":16.65,"pktSize":0,"pktPerCase":0,"totalPcs":30,"jarRate":0,"caseRate":500.1,"caseMargin":99.9,"scheme":"Margin Rs 3.33 (16.65%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/anar-250ml.jpg"},{"cat":"PAPER BOAT","name":"Paperboat Premium Mix (45)","mrp":25,"rate":20,"caseQty":45,"casePrice":900,"margin":5,"marginPct":20,"pktSize":0,"pktPerCase":0,"totalPcs":45,"jarRate":0,"caseRate":900,"caseMargin":225,"scheme":"Margin Rs 5 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/paperboat-premium-mix-45.jpg"},{"cat":"PAPER BOAT","name":"Nata Mango","mrp":40,"rate":32.5,"caseQty":24,"casePrice":780,"margin":7.5,"marginPct":18.75,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":780,"caseMargin":180,"scheme":"Margin Rs 7.5 (18.75%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nata-mango.jpg"},{"cat":"PAPER BOAT","name":"Nata Lychee","mrp":40,"rate":32.5,"caseQty":24,"casePrice":780,"margin":7.5,"marginPct":18.75,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":780,"caseMargin":180,"scheme":"Margin Rs 7.5 (18.75%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nata-lychee.jpg"},{"cat":"PAPER BOAT","name":"Nata Mixed Berries","mrp":40,"rate":32.5,"caseQty":24,"casePrice":780,"margin":7.5,"marginPct":18.75,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":780,"caseMargin":180,"scheme":"Margin Rs 7.5 (18.75%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nata-mixed-berries.jpg"},{"cat":"PAPER BOAT","name":"Zero Sugar Sparkling Coffee (Can)","mrp":40,"rate":32,"caseQty":6,"casePrice":192,"margin":8,"marginPct":20,"pktSize":0,"pktPerCase":0,"totalPcs":6,"jarRate":0,"caseRate":192,"caseMargin":48,"scheme":"Margin Rs 8 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/zero-sugar-sparkling-coffee-can.jpg"},{"cat":"LAHORI","name":"Lahori Zeera 10/-","mrp":10,"rate":8.54,"caseQty":24,"casePrice":204.96,"margin":1.46,"marginPct":14.6,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":204.96,"caseMargin":35.04,"scheme":"Margin Rs 1.46 (14.6%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-zeera-10.jpg"},{"cat":"LAHORI","name":"Lahori Zeera 20/-","mrp":20,"rate":14.58,"caseQty":24,"casePrice":349.92,"margin":5.42,"marginPct":27.1,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":349.92,"caseMargin":130.08,"scheme":"Margin Rs 5.42 (27.1%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-zeera-20.jpg"},{"cat":"LAHORI","name":"Lahori Aamras 10/-","mrp":10,"rate":8.54,"caseQty":24,"casePrice":204.96,"margin":1.46,"marginPct":14.6,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":204.96,"caseMargin":35.04,"scheme":"Margin Rs 1.46 (14.6%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-aamras-10.jpg"},{"cat":"LAHORI","name":"Lahori Nimboo 10/-","mrp":10,"rate":8.54,"caseQty":24,"casePrice":204.96,"margin":1.46,"marginPct":14.6,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":204.96,"caseMargin":35.04,"scheme":"Margin Rs 1.46 (14.6%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-nimboo-10.jpg"},{"cat":"LAHORI","name":"Lahori Aamras 20/-","mrp":20,"rate":14.58,"caseQty":24,"casePrice":349.92,"margin":5.42,"marginPct":27.1,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":349.92,"caseMargin":130.08,"scheme":"Margin Rs 5.42 (27.1%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-aamras-20.jpg"},{"cat":"LAHORI","name":"Lahori Nimboo 20/-","mrp":20,"rate":14.58,"caseQty":24,"casePrice":349.92,"margin":5.42,"marginPct":27.1,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":349.92,"caseMargin":130.08,"scheme":"Margin Rs 5.42 (27.1%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-nimboo-20.jpg"},{"cat":"BLUE CHIP","name":"Petroleum Jelly 5 Rs","mrp":5,"rate":4,"caseQty":48,"casePrice":192,"margin":1,"marginPct":20,"pktSize":48,"pktPerCase":0,"totalPcs":0,"jarRate":192,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 1 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-5-rs.jpg"},{"cat":"BLUE CHIP","name":"Petroleum Jelly 10 Rs","mrp":10,"rate":7.5,"caseQty":24,"casePrice":180,"margin":2.5,"marginPct":25,"pktSize":24,"pktPerCase":0,"totalPcs":0,"jarRate":180,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 2.5 (25%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-10-rs.jpg"},{"cat":"BLUE CHIP","name":"Petroleum Jelly 20 Rs","mrp":20,"rate":13,"caseQty":12,"casePrice":156,"margin":7,"marginPct":35,"pktSize":12,"pktPerCase":0,"totalPcs":0,"jarRate":156,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 7 (35%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-20-rs.jpg"},{"cat":"BLUE CHIP","name":"Petroleum Jelly 30 Rs","mrp":30,"rate":19,"caseQty":12,"casePrice":228,"margin":11,"marginPct":36.67,"pktSize":12,"pktPerCase":0,"totalPcs":0,"jarRate":228,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 11 (36.67%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-30-rs.jpg"},{"cat":"BLUE CHIP","name":"Petroleum Jelly 40 Rs","mrp":40,"rate":22,"caseQty":12,"casePrice":264,"margin":18,"marginPct":45,"pktSize":12,"pktPerCase":1,"totalPcs":0,"jarRate":264,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 18 (45%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-40-rs.jpg"},{"cat":"BLUE CHIP","name":"Petroleum Jelly 50 Rs","mrp":50,"rate":30,"caseQty":12,"casePrice":360,"margin":20,"marginPct":40,"pktSize":12,"pktPerCase":1,"totalPcs":0,"jarRate":360,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 20 (40%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-50-rs.jpg"},{"cat":"BLUE CHIP","name":"Petroleum Jelly 100 Rs","mrp":100,"rate":62,"caseQty":6,"casePrice":372,"margin":38,"marginPct":38,"pktSize":6,"pktPerCase":1,"totalPcs":0,"jarRate":372,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 38 (38%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-100-rs.jpg"},{"cat":"BLUE CHIP","name":"Petroleum Jelly 200 Rs","mrp":200,"rate":130,"caseQty":6,"casePrice":780,"margin":70,"marginPct":35,"pktSize":6,"pktPerCase":1,"totalPcs":0,"jarRate":780,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 70 (35%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-200-rs.jpg"},{"cat":"BLUE CHIP","name":"Lip Balm Strawberry","mrp":240,"rate":192,"caseQty":20,"unitLabel":"JAR","casePrice":3840,"margin":2,"marginPct":20,"pktSize":24,"pktPerCase":0,"totalPcs":480,"jarRate":192,"caseRate":3840,"caseMargin":960,"scheme":"Margin Rs 2 (20%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lip-balm-strawberry.jpg"},{"cat":"BLUE CHIP","name":"Blue Chip Glycerine 50 ML","mrp":50,"rate":21,"caseQty":24,"casePrice":504,"margin":29,"marginPct":58,"pktSize":24,"pktPerCase":0,"totalPcs":0,"jarRate":504,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 29 (58%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-50-ml.jpg"},{"cat":"BLUE CHIP","name":"Blue Chip Glycerine 100 ML","mrp":90,"rate":36,"caseQty":12,"casePrice":432,"margin":54,"marginPct":60,"pktSize":12,"pktPerCase":0,"totalPcs":0,"jarRate":432,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 54 (60%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-100-ml.jpg"},{"cat":"BLUE CHIP","name":"Blue Chip Glycerine 200 ML","mrp":180,"rate":75,"caseQty":6,"casePrice":450,"margin":105,"marginPct":58.33,"pktSize":6,"pktPerCase":0,"totalPcs":0,"jarRate":450,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 105 (58.33%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-200-ml.jpg"},{"cat":"BLUE CHIP","name":"Blue Chip Glycerine 400 ML","mrp":360,"rate":140,"caseQty":6,"casePrice":840,"margin":220,"marginPct":61.11,"pktSize":6,"pktPerCase":0,"totalPcs":0,"jarRate":840,"caseRate":0,"caseMargin":0,"scheme":"Margin Rs 220 (61.11%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-400-ml.jpg"},{"cat":"BLUE CHIP","name":"Blue Chip Lotion 500 Gram","mrp":350,"rate":128,"caseQty":24,"casePrice":3072,"margin":222,"marginPct":63.43,"pktSize":0,"pktPerCase":0,"totalPcs":24,"jarRate":0,"caseRate":3072,"caseMargin":5328,"scheme":"Margin Rs 222 (63.43%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-500-gram.jpg"},{"cat":"BLUE CHIP","name":"Blue Chip Lotion 300 Gram","mrp":200,"rate":80,"caseQty":48,"casePrice":3840,"margin":120,"marginPct":60,"pktSize":6,"pktPerCase":8,"totalPcs":48,"jarRate":480,"caseRate":3840,"caseMargin":5760,"scheme":"Margin Rs 120 (60%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-300-gram.jpg"},{"cat":"BLUE CHIP","name":"Blue Chip Lotion 100 Gram","mrp":90,"rate":38,"caseQty":72,"casePrice":2736,"margin":52,"marginPct":57.78,"pktSize":6,"pktPerCase":12,"totalPcs":72,"jarRate":228,"caseRate":2736,"caseMargin":3744,"scheme":"Margin Rs 52 (57.78%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-100-gram.jpg"},{"cat":"BLUE CHIP","name":"Blue Chip Lotion 10/- Almond","mrp":240,"rate":180,"caseQty":20,"unitLabel":"JAR","casePrice":3600,"margin":2.5,"marginPct":25,"pktSize":24,"pktPerCase":20,"totalPcs":480,"jarRate":180,"caseRate":3600,"caseMargin":1200,"scheme":"Margin Rs 2.5 (25%)","img":"https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-10-almond.jpg"}];
-function loadProducts(){ /* v52: FILE WALI PHOTO LIST - custom product ka naam list me hai to wahi link lagega */
-  try{ var _pm={}; KE_PHOTO_LIST.forEach(function(r){ _pm[_normPhotoName(r[0])]=r[1]; }); var _cl=getCustomProducts(); var _ch=false; _cl.forEach(function(pr){ var u=_pm[_normPhotoName(pr.name||'')]; if(u && pr.img!==u){ pr.img=u; _ch=true; } }); if(_ch) localStorage.setItem(CP_KEY, JSON.stringify(_cl)); }catch(e){}
-  try{ var _am=getAdminPhotoMap(); var _cl2=getCustomProducts(); var _ch2=false; _cl2.forEach(function(pr){ var u2=_am[String(pr.name||'').toLowerCase()]; if(u2 && pr.img!==u2){ pr.img=u2; _ch2=true; } }); if(_ch2) localStorage.setItem(CP_KEY, JSON.stringify(_cl2)); }catch(e){} /* v54: Admin wali photo URL sabse upar */
-  KE._photoMap={};
-  /* v47 FIX: load pe MERGED catalog dikhega (base + Custom/photo wali copy) - pehle sirf base list aati thi, isliye refresh pe photo gayab ho jaati thi */
-  try{ if(typeof rebuildCatalog==='function'){ rebuildCatalog(); return; } }catch(e){}
-  setTimeout(function(){ try{ if(typeof rebuildCatalog==='function') rebuildCatalog(); }catch(e){} }, 300);
-}
-if(KE.SHEET_PRODUCTS && KE.SHEET_PRODUCTS.length){ safeCall(function(){ buildProducts(KE.SHEET_PRODUCTS); setTimeout(buildChips,300); }); } if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',loadProducts); else loadProducts();
+KE.SHEET_PRODUCTS=[{"cat": "cremica biscuits", "name": "Magic Cream Choco 5/-", "mrp": 5, "rate": 4, "caseQty": 144, "casePrice": 576, "margin": 1, "marginPct": 20, "pktSize": 12, "pktPerCase": 12, "totalPcs": 144, "jarRate": 48, "caseRate": 576, "caseMargin": 144, "scheme": "Margin Rs 1 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-choco-5.jpg"}, {"cat": "cremica biscuits", "name": "Magic Cream Elaichi 5/-", "mrp": 5, "rate": 4, "caseQty": 144, "casePrice": 576, "margin": 1, "marginPct": 20, "pktSize": 12, "pktPerCase": 12, "totalPcs": 144, "jarRate": 48, "caseRate": 576, "caseMargin": 144, "scheme": "Margin Rs 1 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-elaichi-5.jpg"}, {"cat": "cremica biscuits", "name": "Magic Creme Orange 5/-", "mrp": 5, "rate": 4, "caseQty": 144, "casePrice": 576, "margin": 1, "marginPct": 20, "pktSize": 12, "pktPerCase": 12, "totalPcs": 144, "jarRate": 48, "caseRate": 576, "caseMargin": 144, "scheme": "Margin Rs 1 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-orange-5.jpg"}, {"cat": "cremica biscuits", "name": "Magic Creme Pineapple 5/-", "mrp": 5, "rate": 4, "caseQty": 144, "casePrice": 576, "margin": 1, "marginPct": 20, "pktSize": 12, "pktPerCase": 12, "totalPcs": 144, "jarRate": 48, "caseRate": 576, "caseMargin": 144, "scheme": "Margin Rs 1 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-pineapple-5.jpg"}, {"cat": "cremica biscuits", "name": "Magic Creme Strawberry 5/-", "mrp": 5, "rate": 4, "caseQty": 144, "casePrice": 576, "margin": 1, "marginPct": 20, "pktSize": 12, "pktPerCase": 12, "totalPcs": 144, "jarRate": 48, "caseRate": 576, "caseMargin": 144, "scheme": "Margin Rs 1 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-strawberry-5.jpg"}, {"cat": "cremica biscuits", "name": "Magic Cream Choco 10/-", "mrp": 10, "rate": 8, "caseQty": 72, "casePrice": 576, "margin": 2, "marginPct": 20, "pktSize": 12, "pktPerCase": 12, "totalPcs": 72, "jarRate": 96, "caseRate": 576, "caseMargin": 144, "scheme": "Margin Rs 2 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-choco-10.jpg"}, {"cat": "cremica biscuits", "name": "Magic Cream Elaichi 10/-", "mrp": 10, "rate": 8, "caseQty": 72, "casePrice": 576, "margin": 2, "marginPct": 20, "pktSize": 12, "pktPerCase": 12, "totalPcs": 72, "jarRate": 96, "caseRate": 576, "caseMargin": 144, "scheme": "Margin Rs 2 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-elaichi-10.jpg"}, {"cat": "cremica biscuits", "name": "Magic Creme Strawberry 10/-", "mrp": 10, "rate": 8, "caseQty": 72, "casePrice": 576, "margin": 2, "marginPct": 20, "pktSize": 12, "pktPerCase": 12, "totalPcs": 72, "jarRate": 96, "caseRate": 576, "caseMargin": 144, "scheme": "Margin Rs 2 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-strawberry-10.jpg"}, {"cat": "cremica biscuits", "name": "Magic Creme Orange 10/-", "mrp": 10, "rate": 8, "caseQty": 72, "casePrice": 576, "margin": 2, "marginPct": 20, "pktSize": 12, "pktPerCase": 12, "totalPcs": 72, "jarRate": 96, "caseRate": 576, "caseMargin": 144, "scheme": "Margin Rs 2 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-orange-10.jpg"}, {"cat": "cremica biscuits", "name": "Magic Creme Pineapple 10/-", "mrp": 10, "rate": 8, "caseQty": 72, "casePrice": 576, "margin": 2, "marginPct": 20, "pktSize": 12, "pktPerCase": 12, "totalPcs": 72, "jarRate": 96, "caseRate": 576, "caseMargin": 144, "scheme": "Margin Rs 2 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/magic-cream-pineapple-10.jpg"}, {"cat": "cremica biscuits", "name": "Marie Classic 5/-", "mrp": 5, "rate": 4.25, "caseQty": 144, "casePrice": 612, "margin": 0.75, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 144, "jarRate": 51, "caseRate": 612, "caseMargin": 108, "scheme": "Margin Rs 0.75 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/marie-classic-5.jpg"}, {"cat": "cremica biscuits", "name": "Milkyz Zero Maida 5/-", "mrp": 5, "rate": 4.25, "caseQty": 144, "casePrice": 612, "margin": 0.75, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 144, "jarRate": 51, "caseRate": 612, "caseMargin": 0, "scheme": "Margin Rs 0.75 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/milkyz-zero-maida-5.jpg"}, {"cat": "cremica biscuits", "name": "NS Krack Bite 5/-", "mrp": 5, "rate": 4.25, "caseQty": 144, "casePrice": 612, "margin": 0.75, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 144, "jarRate": 51, "caseRate": 612, "caseMargin": 108, "scheme": "Margin Rs 0.75 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/ns-krack-bite-5.jpg"}, {"cat": "cremica biscuits", "name": "NS Party Cracker 5/-", "mrp": 5, "rate": 4.25, "caseQty": 144, "casePrice": 612, "margin": 0.75, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 144, "jarRate": 51, "caseRate": 612, "caseMargin": 108, "scheme": "Margin Rs 0.75 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/ns-party-cracker-5.jpg"}, {"cat": "cremica biscuits", "name": "Coconut Cookies 5/-", "mrp": 5, "rate": 4.25, "caseQty": 144, "casePrice": 612, "margin": 0.75, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 144, "jarRate": 51, "caseRate": 612, "caseMargin": 108, "scheme": "Margin Rs 0.75 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-cookies-5.jpg"}, {"cat": "cremica biscuits", "name": "Butter Cookies 5/-", "mrp": 5, "rate": 4.25, "caseQty": 186, "casePrice": 790.5, "margin": 0.75, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 186, "jarRate": 51, "caseRate": 790.5, "caseMargin": 139.5, "scheme": "Margin Rs 0.75 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/butter-cookies-5.jpg"}, {"cat": "cremica biscuits", "name": "Marie Classic 10/-", "mrp": 10, "rate": 8.5, "caseQty": 72, "casePrice": 612, "margin": 1.5, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 72, "jarRate": 102, "caseRate": 612, "caseMargin": 108, "scheme": "Margin Rs 1.5 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/marie-classic-10.jpg"}, {"cat": "cremica biscuits", "name": "Cashew Golden Bytes 10/-", "mrp": 10, "rate": 8.5, "caseQty": 72, "casePrice": 612, "margin": 1.5, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 72, "jarRate": 102, "caseRate": 612, "caseMargin": 108, "scheme": "Margin Rs 1.5 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/cashew-golden-bytes-10.jpg"}, {"cat": "cremica biscuits", "name": "Rich Golden Bytes 10/-", "mrp": 10, "rate": 8.5, "caseQty": 72, "casePrice": 612, "margin": 1.5, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 72, "jarRate": 102, "caseRate": 612, "caseMargin": 108, "scheme": "Margin Rs 1.5 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/rich-golden-bytes-10.jpg"}, {"cat": "cremica biscuits", "name": "Coconut 10/-", "mrp": 10, "rate": 8.5, "caseQty": 60, "casePrice": 510, "margin": 1.5, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 60, "jarRate": 102, "caseRate": 510, "caseMargin": 90, "scheme": "Margin Rs 1.5 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-10.jpg"}, {"cat": "cremica biscuits", "name": "Melto Cream 10/-", "mrp": 10, "rate": 8.5, "caseQty": 120, "casePrice": 1020, "margin": 1.5, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 120, "jarRate": 102, "caseRate": 1020, "caseMargin": 180, "scheme": "Margin Rs 1.5 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/melto-cream-10.jpg"}, {"cat": "cremica biscuits", "name": "Bourbon 10/-", "mrp": 10, "rate": 8.5, "caseQty": 80, "casePrice": 680, "margin": 1.5, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 80, "jarRate": 102, "caseRate": 680, "caseMargin": 120, "scheme": "Margin Rs 1.5 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bourbon-10.jpg"}, {"cat": "cremica biscuits", "name": "Butter Cookies 10/-", "mrp": 10, "rate": 8.5, "caseQty": 84, "casePrice": 714, "margin": 1.5, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 84, "jarRate": 102, "caseRate": 714, "caseMargin": 126, "scheme": "Margin Rs 1.5 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/butter-cookies-10.jpg"}, {"cat": "cremica biscuits", "name": "Coconut Cookies 30/- + FREE BOWL", "mrp": 30, "rate": 25.5, "caseQty": 30, "casePrice": 765, "margin": 4.5, "marginPct": 15, "pktSize": 12, "pktPerCase": 12, "totalPcs": 30, "jarRate": 306, "caseRate": 765, "caseMargin": 135, "scheme": "Margin Rs 4.5 (15%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-cookies-30-free-bowl.jpg"}, {"cat": "Bailley", "name": "Bailley Water 250ML", "mrp": 7, "rate": 5, "caseQty": 24, "casePrice": 120, "margin": 2, "marginPct": 28.57, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 120, "caseMargin": 48, "scheme": "Margin Rs 2 (28.57%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-250ml.jpg"}, {"cat": "Bailley", "name": "Bailley Water 500ML", "mrp": 10, "rate": 7.5, "caseQty": 24, "casePrice": 180, "margin": 2.5, "marginPct": 25, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 180, "caseMargin": 60, "scheme": "Margin Rs 2.5 (25%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-500ml.jpg"}, {"cat": "Bailley", "name": "Bailley Water 1 LTR", "mrp": 20, "rate": 11.67, "caseQty": 12, "casePrice": 140.04, "margin": 8.33, "marginPct": 41.65, "pktSize": 0, "pktPerCase": 0, "totalPcs": 12, "jarRate": 0, "caseRate": 140.04, "caseMargin": 99.96, "scheme": "Margin Rs 8.33 (41.65%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-1-ltr.jpg"}, {"cat": "Bailley", "name": "Bailley Water 2 LTR", "mrp": 35, "rate": 22.5, "caseQty": 6, "casePrice": 135, "margin": 12.5, "marginPct": 35.71, "pktSize": 0, "pktPerCase": 0, "totalPcs": 6, "jarRate": 0, "caseRate": 135, "caseMargin": 75, "scheme": "Margin Rs 12.5 (35.71%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-water-2-ltr.jpg"}, {"cat": "Bailley", "name": "Bailley One 1 LTR - Premium", "mrp": 30, "rate": 12.5, "caseQty": 12, "casePrice": 150, "margin": 17.5, "marginPct": 58.33, "pktSize": 0, "pktPerCase": 0, "totalPcs": 12, "jarRate": 0, "caseRate": 150, "caseMargin": 210, "scheme": "Margin Rs 17.5 (58.33%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bailley-one-1-ltr-premium.jpg"}, {"cat": "Bailley", "name": "Bisleri Water 1 LTR", "mrp": 20, "rate": 11.67, "caseQty": 12, "casePrice": 140.04, "margin": 8.33, "marginPct": 41.65, "pktSize": 0, "pktPerCase": 0, "totalPcs": 12, "jarRate": 0, "caseRate": 140.04, "caseMargin": 99.96, "scheme": "Margin Rs 8.33 (41.65%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/bisleri-water-1-ltr.jpg"}, {"cat": "Bailey", "name": "Somya Pouch 250ML", "mrp": 2, "rate": 0.74, "caseQty": 54, "casePrice": 39.96, "margin": 1.26, "marginPct": 63, "pktSize": 0, "pktPerCase": 0, "totalPcs": 54, "jarRate": 0, "caseRate": 39.96, "caseMargin": 68.04, "scheme": "Margin Rs 1.26 (63%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/somya-pouch-250ml.jpg"}, {"cat": "clear water bottle", "name": "Clear Water Bottle 1 LTR", "mrp": 20, "rate": 10.83, "caseQty": 12, "casePrice": 129.96, "margin": 9.17, "marginPct": 45.85, "pktSize": 0, "pktPerCase": 0, "totalPcs": 12, "jarRate": 0, "caseRate": 129.96, "caseMargin": 110.04, "scheme": "Margin Rs 9.17 (45.85%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/clear-water-bottle-1-ltr.jpg"}, {"cat": "clear water bottle", "name": "Clear Water Bottle 500ML", "mrp": 10, "rate": 7.29, "caseQty": 24, "casePrice": 174.96, "margin": 2.71, "marginPct": 27.1, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 174.96, "caseMargin": 65.04, "scheme": "Margin Rs 2.71 (27.1%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/clear-water-bottle-500ml.jpg"}, {"cat": "clear water bottle", "name": "Clear Water Bottle 200ML", "mrp": 5, "rate": 4.38, "caseQty": 48, "casePrice": 210.24, "margin": 0.62, "marginPct": 12.4, "pktSize": 0, "pktPerCase": 0, "totalPcs": 48, "jarRate": 0, "caseRate": 210.24, "caseMargin": 29.76, "scheme": "Margin Rs 0.62 (12.4%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/clear-water-bottle-200ml.jpg"}, {"cat": "Nascafe", "name": "Nescafe Iced Cappuccino 170ML", "mrp": 50, "rate": 42, "caseQty": 60, "casePrice": 2520, "margin": 8, "marginPct": 16, "pktSize": 0, "pktPerCase": 0, "totalPcs": 60, "jarRate": 0, "caseRate": 2520, "caseMargin": 480, "scheme": "Margin Rs 8 (16%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nescafe-iced-cappuccino-170ml.jpg"}, {"cat": "Nascafe", "name": "Nescafe Iced Frappe 170ML", "mrp": 50, "rate": 42, "caseQty": 60, "casePrice": 2520, "margin": 8, "marginPct": 16, "pktSize": 0, "pktPerCase": 0, "totalPcs": 60, "jarRate": 0, "caseRate": 2520, "caseMargin": 480, "scheme": "Margin Rs 8 (16%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nescafe-iced-frappe-170ml.jpg"}, {"cat": "Nascafe", "name": "Nescafe Iced Latte 170ML", "mrp": 50, "rate": 42, "caseQty": 60, "casePrice": 2520, "margin": 8, "marginPct": 16, "pktSize": 0, "pktPerCase": 0, "totalPcs": 60, "jarRate": 0, "caseRate": 2520, "caseMargin": 480, "scheme": "Margin Rs 8 (16%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nescafe-iced-latte-170ml.jpg"}, {"cat": "PAPER BOAT", "name": "Swing Anar 125ML", "mrp": 10, "rate": 8.61, "caseQty": 54, "casePrice": 464.94, "margin": 1.39, "marginPct": 13.9, "pktSize": 0, "pktPerCase": 0, "totalPcs": 54, "jarRate": 0, "caseRate": 464.94, "caseMargin": 75.06, "scheme": "Margin Rs 1.39 (13.9%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-anar-125ml.jpg"}, {"cat": "PAPER BOAT", "name": "Swing Coconut 125ML", "mrp": 10, "rate": 8.61, "caseQty": 54, "casePrice": 464.94, "margin": 1.39, "marginPct": 13.9, "pktSize": 0, "pktPerCase": 0, "totalPcs": 54, "jarRate": 0, "caseRate": 464.94, "caseMargin": 75.06, "scheme": "Margin Rs 1.39 (13.9%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-coconut-125ml.jpg"}, {"cat": "PAPER BOAT", "name": "Swing Guava 125ML", "mrp": 10, "rate": 8.61, "caseQty": 54, "casePrice": 464.94, "margin": 1.39, "marginPct": 13.9, "pktSize": 0, "pktPerCase": 0, "totalPcs": 54, "jarRate": 0, "caseRate": 464.94, "caseMargin": 75.06, "scheme": "Margin Rs 1.39 (13.9%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-guava-125ml.jpg"}, {"cat": "PAPER BOAT", "name": "Swing Lychee 125ML", "mrp": 10, "rate": 8.61, "caseQty": 54, "casePrice": 464.94, "margin": 1.39, "marginPct": 13.9, "pktSize": 0, "pktPerCase": 0, "totalPcs": 54, "jarRate": 0, "caseRate": 464.94, "caseMargin": 75.06, "scheme": "Margin Rs 1.39 (13.9%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-lychee-125ml.jpg"}, {"cat": "PAPER BOAT", "name": "Swing Mango 125ML", "mrp": 10, "rate": 8.61, "caseQty": 54, "casePrice": 464.94, "margin": 1.39, "marginPct": 13.9, "pktSize": 0, "pktPerCase": 0, "totalPcs": 54, "jarRate": 0, "caseRate": 464.94, "caseMargin": 75.06, "scheme": "Margin Rs 1.39 (13.9%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-mango-125ml.jpg"}, {"cat": "PAPER BOAT", "name": "Swing Mix Fruit 125ML", "mrp": 10, "rate": 8.61, "caseQty": 54, "casePrice": 464.94, "margin": 1.39, "marginPct": 13.9, "pktSize": 0, "pktPerCase": 0, "totalPcs": 54, "jarRate": 0, "caseRate": 464.94, "caseMargin": 75.06, "scheme": "Margin Rs 1.39 (13.9%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-mix-fruit-125ml.jpg"}, {"cat": "PAPER BOAT", "name": "Swing Orange 125ML", "mrp": 10, "rate": 8.61, "caseQty": 54, "casePrice": 464.94, "margin": 1.39, "marginPct": 13.9, "pktSize": 0, "pktPerCase": 0, "totalPcs": 54, "jarRate": 0, "caseRate": 464.94, "caseMargin": 75.06, "scheme": "Margin Rs 1.39 (13.9%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-orange-125ml.jpg"}, {"cat": "PAPER BOAT", "name": "Top Secret Orange Jello", "mrp": 10, "rate": 8.61, "caseQty": 54, "casePrice": 464.94, "margin": 1.39, "marginPct": 13.9, "pktSize": 0, "pktPerCase": 0, "totalPcs": 54, "jarRate": 0, "caseRate": 464.94, "caseMargin": 75.06, "scheme": "Margin Rs 1.39 (13.9%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/top-secret-orange-jello.jpg"}, {"cat": "PAPER BOAT", "name": "Top Secret Strawberry Jello", "mrp": 10, "rate": 8.61, "caseQty": 54, "casePrice": 464.94, "margin": 1.39, "marginPct": 13.9, "pktSize": 0, "pktPerCase": 0, "totalPcs": 54, "jarRate": 0, "caseRate": 464.94, "caseMargin": 75.06, "scheme": "Margin Rs 1.39 (13.9%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/top-secret-strawberry-jello.jpg"}, {"cat": "PAPER BOAT", "name": "Swing Jeera 10/-", "mrp": 10, "rate": 8.54, "caseQty": 24, "casePrice": 204.96, "margin": 1.46, "marginPct": 14.6, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 204.96, "caseMargin": 35.04, "scheme": "Margin Rs 1.46 (14.6%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-jeera-10.jpg"}, {"cat": "PAPER BOAT", "name": "Swing Jeera 20/-", "mrp": 20, "rate": 15.42, "caseQty": 24, "casePrice": 370.08, "margin": 4.58, "marginPct": 22.9, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 370.08, "caseMargin": 109.92, "scheme": "Margin Rs 4.58 (22.9%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-jeera-20.jpg"}, {"cat": "PAPER BOAT", "name": "Swing Lychee 250ML", "mrp": 20, "rate": 16.67, "caseQty": 30, "casePrice": 500.1, "margin": 3.33, "marginPct": 16.65, "pktSize": 0, "pktPerCase": 0, "totalPcs": 30, "jarRate": 0, "caseRate": 500.1, "caseMargin": 99.9, "scheme": "Margin Rs 3.33 (16.65%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/swing-lychee-250ml.jpg"}, {"cat": "PAPER BOAT", "name": "Mix Fruit 250ML", "mrp": 20, "rate": 16.67, "caseQty": 30, "casePrice": 500.1, "margin": 3.33, "marginPct": 16.65, "pktSize": 0, "pktPerCase": 0, "totalPcs": 30, "jarRate": 0, "caseRate": 500.1, "caseMargin": 99.9, "scheme": "Margin Rs 3.33 (16.65%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/mix-fruit-250ml.jpg"}, {"cat": "PAPER BOAT", "name": "Coconut 250ML", "mrp": 20, "rate": 16.67, "caseQty": 30, "casePrice": 500.1, "margin": 3.33, "marginPct": 16.65, "pktSize": 0, "pktPerCase": 0, "totalPcs": 30, "jarRate": 0, "caseRate": 500.1, "caseMargin": 99.9, "scheme": "Margin Rs 3.33 (16.65%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/coconut-250ml.jpg"}, {"cat": "PAPER BOAT", "name": "Guava 250ML", "mrp": 20, "rate": 16.67, "caseQty": 30, "casePrice": 500.1, "margin": 3.33, "marginPct": 16.65, "pktSize": 0, "pktPerCase": 0, "totalPcs": 30, "jarRate": 0, "caseRate": 500.1, "caseMargin": 99.9, "scheme": "Margin Rs 3.33 (16.65%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/guava-250ml.jpg"}, {"cat": "PAPER BOAT", "name": "Anar 250ML", "mrp": 20, "rate": 16.67, "caseQty": 30, "casePrice": 500.1, "margin": 3.33, "marginPct": 16.65, "pktSize": 0, "pktPerCase": 0, "totalPcs": 30, "jarRate": 0, "caseRate": 500.1, "caseMargin": 99.9, "scheme": "Margin Rs 3.33 (16.65%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/anar-250ml.jpg"}, {"cat": "PAPER BOAT", "name": "Paperboat Premium Mix (45)", "mrp": 25, "rate": 20, "caseQty": 45, "casePrice": 900, "margin": 5, "marginPct": 20, "pktSize": 0, "pktPerCase": 0, "totalPcs": 45, "jarRate": 0, "caseRate": 900, "caseMargin": 225, "scheme": "Margin Rs 5 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/paperboat-premium-mix-45.jpg"}, {"cat": "PAPER BOAT", "name": "Nata Mango", "mrp": 40, "rate": 32.5, "caseQty": 24, "casePrice": 780, "margin": 7.5, "marginPct": 18.75, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 780, "caseMargin": 180, "scheme": "Margin Rs 7.5 (18.75%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nata-mango.jpg"}, {"cat": "PAPER BOAT", "name": "Nata Lychee", "mrp": 40, "rate": 32.5, "caseQty": 24, "casePrice": 780, "margin": 7.5, "marginPct": 18.75, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 780, "caseMargin": 180, "scheme": "Margin Rs 7.5 (18.75%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nata-lychee.jpg"}, {"cat": "PAPER BOAT", "name": "Nata Mixed Berries", "mrp": 40, "rate": 32.5, "caseQty": 24, "casePrice": 780, "margin": 7.5, "marginPct": 18.75, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 780, "caseMargin": 180, "scheme": "Margin Rs 7.5 (18.75%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/nata-mixed-berries.jpg"}, {"cat": "PAPER BOAT", "name": "Zero Sugar Sparkling Coffee (Can)", "mrp": 40, "rate": 32, "caseQty": 6, "casePrice": 192, "margin": 8, "marginPct": 20, "pktSize": 0, "pktPerCase": 0, "totalPcs": 6, "jarRate": 0, "caseRate": 192, "caseMargin": 48, "scheme": "Margin Rs 8 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/zero-sugar-sparkling-coffee-can.jpg"}, {"cat": "LAHORI", "name": "Lahori Zeera 10/-", "mrp": 10, "rate": 8.54, "caseQty": 24, "casePrice": 204.96, "margin": 1.46, "marginPct": 14.6, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 204.96, "caseMargin": 35.04, "scheme": "Margin Rs 1.46 (14.6%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-zeera-10.jpg"}, {"cat": "LAHORI", "name": "Lahori Zeera 20/-", "mrp": 20, "rate": 14.58, "caseQty": 24, "casePrice": 349.92, "margin": 5.42, "marginPct": 27.1, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 349.92, "caseMargin": 130.08, "scheme": "Margin Rs 5.42 (27.1%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-zeera-20.jpg"}, {"cat": "LAHORI", "name": "Lahori Aamras 10/-", "mrp": 10, "rate": 8.54, "caseQty": 24, "casePrice": 204.96, "margin": 1.46, "marginPct": 14.6, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 204.96, "caseMargin": 35.04, "scheme": "Margin Rs 1.46 (14.6%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-aamras-10.jpg"}, {"cat": "LAHORI", "name": "Lahori Nimboo 10/-", "mrp": 10, "rate": 8.54, "caseQty": 24, "casePrice": 204.96, "margin": 1.46, "marginPct": 14.6, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 204.96, "caseMargin": 35.04, "scheme": "Margin Rs 1.46 (14.6%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-nimboo-10.jpg"}, {"cat": "LAHORI", "name": "Lahori Aamras 20/-", "mrp": 20, "rate": 14.58, "caseQty": 24, "casePrice": 349.92, "margin": 5.42, "marginPct": 27.1, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 349.92, "caseMargin": 130.08, "scheme": "Margin Rs 5.42 (27.1%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-aamras-20.jpg"}, {"cat": "LAHORI", "name": "Lahori Nimboo 20/-", "mrp": 20, "rate": 14.58, "caseQty": 24, "casePrice": 349.92, "margin": 5.42, "marginPct": 27.1, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 349.92, "caseMargin": 130.08, "scheme": "Margin Rs 5.42 (27.1%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lahori-nimboo-20.jpg"}, {"cat": "BLUE CHIP", "name": "Petroleum Jelly 5 Rs", "mrp": 5, "rate": 4, "caseQty": 48, "casePrice": 192, "margin": 1, "marginPct": 20, "pktSize": 48, "pktPerCase": 0, "totalPcs": 0, "jarRate": 192, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 1 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-5-rs.jpg"}, {"cat": "BLUE CHIP", "name": "Petroleum Jelly 10 Rs", "mrp": 10, "rate": 7.5, "caseQty": 24, "casePrice": 180, "margin": 2.5, "marginPct": 25, "pktSize": 24, "pktPerCase": 0, "totalPcs": 0, "jarRate": 180, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 2.5 (25%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-10-rs.jpg"}, {"cat": "BLUE CHIP", "name": "Petroleum Jelly 20 Rs", "mrp": 20, "rate": 13, "caseQty": 12, "casePrice": 156, "margin": 7, "marginPct": 35, "pktSize": 12, "pktPerCase": 0, "totalPcs": 0, "jarRate": 156, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 7 (35%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-20-rs.jpg"}, {"cat": "BLUE CHIP", "name": "Petroleum Jelly 30 Rs", "mrp": 30, "rate": 19, "caseQty": 12, "casePrice": 228, "margin": 11, "marginPct": 36.67, "pktSize": 12, "pktPerCase": 0, "totalPcs": 0, "jarRate": 228, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 11 (36.67%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-30-rs.jpg"}, {"cat": "BLUE CHIP", "name": "Petroleum Jelly 40 Rs", "mrp": 40, "rate": 22, "caseQty": 12, "casePrice": 264, "margin": 18, "marginPct": 45, "pktSize": 12, "pktPerCase": 1, "totalPcs": 0, "jarRate": 264, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 18 (45%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-40-rs.jpg"}, {"cat": "BLUE CHIP", "name": "Petroleum Jelly 50 Rs", "mrp": 50, "rate": 30, "caseQty": 12, "casePrice": 360, "margin": 20, "marginPct": 40, "pktSize": 12, "pktPerCase": 1, "totalPcs": 0, "jarRate": 360, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 20 (40%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-50-rs.jpg"}, {"cat": "BLUE CHIP", "name": "Petroleum Jelly 100 Rs", "mrp": 100, "rate": 62, "caseQty": 6, "casePrice": 372, "margin": 38, "marginPct": 38, "pktSize": 6, "pktPerCase": 1, "totalPcs": 0, "jarRate": 372, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 38 (38%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-100-rs.jpg"}, {"cat": "BLUE CHIP", "name": "Petroleum Jelly 200 Rs", "mrp": 200, "rate": 130, "caseQty": 6, "casePrice": 780, "margin": 70, "marginPct": 35, "pktSize": 6, "pktPerCase": 1, "totalPcs": 0, "jarRate": 780, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 70 (35%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/petroleum-jelly-200-rs.jpg"}, {"cat": "BLUE CHIP", "name": "Lip Balm Strawberry", "mrp": 240, "rate": 192, "caseQty": 20, "unitLabel": "JAR", "casePrice": 3840, "margin": 2, "marginPct": 20, "pktSize": 24, "pktPerCase": 0, "totalPcs": 480, "jarRate": 192, "caseRate": 3840, "caseMargin": 960, "scheme": "Margin Rs 2 (20%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/lip-balm-strawberry.jpg"}, {"cat": "BLUE CHIP", "name": "Blue Chip Glycerine 50 ML", "mrp": 50, "rate": 21, "caseQty": 24, "casePrice": 504, "margin": 29, "marginPct": 58, "pktSize": 24, "pktPerCase": 0, "totalPcs": 0, "jarRate": 504, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 29 (58%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-50-ml.jpg"}, {"cat": "BLUE CHIP", "name": "Blue Chip Glycerine 100 ML", "mrp": 90, "rate": 36, "caseQty": 12, "casePrice": 432, "margin": 54, "marginPct": 60, "pktSize": 12, "pktPerCase": 0, "totalPcs": 0, "jarRate": 432, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 54 (60%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-100-ml.jpg"}, {"cat": "BLUE CHIP", "name": "Blue Chip Glycerine 200 ML", "mrp": 180, "rate": 75, "caseQty": 6, "casePrice": 450, "margin": 105, "marginPct": 58.33, "pktSize": 6, "pktPerCase": 0, "totalPcs": 0, "jarRate": 450, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 105 (58.33%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-200-ml.jpg"}, {"cat": "BLUE CHIP", "name": "Blue Chip Glycerine 400 ML", "mrp": 360, "rate": 140, "caseQty": 6, "casePrice": 840, "margin": 220, "marginPct": 61.11, "pktSize": 6, "pktPerCase": 0, "totalPcs": 0, "jarRate": 840, "caseRate": 0, "caseMargin": 0, "scheme": "Margin Rs 220 (61.11%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-glycerine-400-ml.jpg"}, {"cat": "BLUE CHIP", "name": "Blue Chip Lotion 500 Gram", "mrp": 350, "rate": 128, "caseQty": 24, "casePrice": 3072, "margin": 222, "marginPct": 63.43, "pktSize": 0, "pktPerCase": 0, "totalPcs": 24, "jarRate": 0, "caseRate": 3072, "caseMargin": 5328, "scheme": "Margin Rs 222 (63.43%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-500-gram.jpg"}, {"cat": "BLUE CHIP", "name": "Blue Chip Lotion 300 Gram", "mrp": 200, "rate": 80, "caseQty": 48, "casePrice": 3840, "margin": 120, "marginPct": 60, "pktSize": 6, "pktPerCase": 8, "totalPcs": 48, "jarRate": 480, "caseRate": 3840, "caseMargin": 5760, "scheme": "Margin Rs 120 (60%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-300-gram.jpg"}, {"cat": "BLUE CHIP", "name": "Blue Chip Lotion 100 Gram", "mrp": 90, "rate": 38, "caseQty": 72, "casePrice": 2736, "margin": 52, "marginPct": 57.78, "pktSize": 6, "pktPerCase": 12, "totalPcs": 72, "jarRate": 228, "caseRate": 2736, "caseMargin": 3744, "scheme": "Margin Rs 52 (57.78%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-100-gram.jpg"}, {"cat": "BLUE CHIP", "name": "Blue Chip Lotion 10/- Almond", "mrp": 240, "rate": 180, "caseQty": 20, "unitLabel": "JAR", "casePrice": 3600, "margin": 2.5, "marginPct": 25, "pktSize": 24, "pktPerCase": 20, "totalPcs": 480, "jarRate": 180, "caseRate": 3600, "caseMargin": 1200, "scheme": "Margin Rs 2.5 (25%)", "img": "https://raw.githubusercontent.com/umeshsaga/kalyanorderboking/main/Product/blue-chip-lotion-10-almond.jpg"}]; /* v64: saare products + product details wapas - VER26 wali poori list */;
+function loadProducts(){ /* Product list hatayi gayi hai - Sheet se products load nahi honge */ }
+safeCall(function(){ buildProducts(getCatalog()); setTimeout(buildChips,300); }); /* v63: khaali catalog bhi render hoga */ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',loadProducts); else loadProducts();
   /* FIX v12: IIFE ke andar qaid helpers ko global karo — bahar ke blocks (Order Summary, customer search, rebuildCatalog) inhe call karte hain */
   window.esc = esc; window.cleanCat = cleanCat; window.catDetailText = catDetailText; window.normalizeHardcodedCategories = normalizeHardcodedCategories; window.buildProducts = buildProducts; window.loadProducts = loadProducts;
-  /* FIX: Admin product-edit (photo URL) ye helpers IIFE ke bahar se call karta hai - global karo */
-  window.cleanCardPhotoUrl = cleanCardPhotoUrl; window.getAdminPhotoMap = getAdminPhotoMap; window.KE_PHOTO_LIST = KE_PHOTO_LIST; window._normPhotoName = _normPhotoName; window.ADMIN_PHOTO_KEY = ADMIN_PHOTO_KEY;
 })();
 </script>
 
@@ -1654,7 +1602,6 @@ function setTabs(role){
   if(role==='shop'){ safeCall(function(){ setOrderLocked(false); }); }
   safeCall(function(){ document.body.classList.toggle('salesman-view', role==='salesman'); });
   safeCall(function(){ document.body.classList.toggle('shop-view', role==='shop'); });
-  safeCall(function(){ document.body.classList.toggle('admin-role', role==='admin'); }); /* v45: Admin ko bhi pehchano - Card me Rate/Scheme sirf Admin + Salesman ko */
 }
 function getRole(){ try{return JSON.parse(localStorage.getItem(ROLE_KEY)||'null')}catch(e){return null} }
 
@@ -1847,6 +1794,7 @@ function addSalesman(){
   var pw=document.getElementById('smPw').value.trim();
   var err=document.getElementById('smErr');
   if(!name || !id || !pw){ err.style.display='block'; err.innerText='⚠️ Enter Name, Login ID and Password'; return; }
+  if(!/^[0-9]+$/.test(pw)){ err.style.display='block'; err.innerText='⚠️ Password sirf number (digit) me rakho - login me sirf number chalte hain'; return; }
   var list=getSalesmen();
   if(list.find(function(s){return s.id===id;}) && !(KE._editingSalesmanId && KE._editingSalesmanId===id)){ err.style.display='block'; err.innerText='❌ This Login ID already exists! Enter a different ID'; return; }
   if(KE._editingSalesmanId){ var _ei=-1; for(var _si2=0;_si2<list.length;_si2++){ if(list[_si2].id===KE._editingSalesmanId){ _ei=_si2; break; } } if(_ei>=0) list[_ei]={id:id,pw:pw,name:name}; else list.push({id:id,pw:pw,name:name}); } else list.push({id:id,pw:pw,name:name});
@@ -1881,6 +1829,7 @@ function changeAdminPw(){
 var CP_KEY='kalyan_custom_products_v1';
 var RM_KEY='kalyan_removed_products_v1';
 var ST_KEY='kalyan_stock_v1';
+
 function getCustomProducts(){ try{return JSON.parse(localStorage.getItem(CP_KEY)||'[]');}catch(e){return [];} }
 function getRemovedNames(){ try{return JSON.parse(localStorage.getItem(RM_KEY)||'[]');}catch(e){return [];} }
 function getStock(){ try{return JSON.parse(localStorage.getItem(ST_KEY)||'{}');}catch(e){return {};} }
@@ -1945,13 +1894,14 @@ function addProduct(){
   if(!name || !cat || !mrp || !rate){ err.style.display='block'; err.innerText='⚠️ Enter Name, Category, MRP and Rate'; return; }
   if(!KE._editingProductName && getCatalog().find(function(p){return p.name.toLowerCase()===name.toLowerCase();})){ err.style.display='block'; err.innerText='❌ This product already exists!'; return; }
   var list=getCustomProducts();
-  var _np={cat:cat,name:name,mrp:mrp,rate:rate,caseQty:cq,casePrice:Math.round(rate*cq),unitLabel:unit,hsn:hsn}; /* v42 PHOTO RESTORE */ if(KE._editingProductName){ var _pi=-1; for(var _pj=0;_pj<list.length;_pj++){ if(list[_pj].name.toLowerCase()===name.toLowerCase()){ _pi=_pj; break; } } if(_pi>=0) list[_pi]=_np; else list.push(_np); } else list.push(_np);
+  var _np={cat:cat,name:name,mrp:mrp,rate:rate,caseQty:cq,casePrice:Math.round(rate*cq),unitLabel:unit,hsn:hsn}; if(KE._editingProductName){ var _pi=-1; for(var _pj=0;_pj<list.length;_pj++){ if(list[_pj].name.toLowerCase()===name.toLowerCase()){ _pi=_pj; break; } } if(_pi>=0) list[_pi]=_np; else list.push(_np); } else list.push(_np);
   safeCall(function(){ localStorage.setItem(CP_KEY, JSON.stringify(list)); });
   err.style.display='none';
   rebuildCatalog();
   if(KE._editingProductName){ KE._editingProductName=''; var _nm2=document.getElementById('npName'); if(_nm2) _nm2.disabled=false; var _ab4=document.querySelector('#adminAddSection button[onclick="addProduct()"]'); if(_ab4) _ab4.innerText='✅ ADD PRODUCT'; alert('✅ Product UPDATED!\n'+name+' — Rs '+rate+' (MRP Rs '+mrp+')'); } else alert('✅ Product add ho gaya!\n'+name+' — Rs '+rate+' (MRP Rs '+mrp+')');
 }
 function removeProduct(name){
+  if(!name) return;
   if(!confirm('Kya "'+name+'" ko Order page se hatana hai?\nBaad me RESTORE bhi kar sakte ho.')) return;
   var list=getRemovedNames();
   if(list.indexOf(name)===-1) list.push(name);
@@ -1959,6 +1909,7 @@ function removeProduct(name){
   rebuildCatalog(); renderRemoveList();
 }
 function restoreProduct(name){
+  if(!name) return;
   var list=getRemovedNames().filter(function(n){return n!==name;});
   safeCall(function(){ localStorage.setItem(RM_KEY, JSON.stringify(list)); });   try{ var _hasBase=(KE.SHEET_PRODUCTS||[]).some(function(pp){return String(pp.name||'').toLowerCase()===String(name||'').toLowerCase();}); if(_hasBase){ var _cp=getCustomProducts().filter(function(pp){return pp.name.toLowerCase()!==name.toLowerCase();}); localStorage.setItem(CP_KEY, JSON.stringify(_cp)); } }catch(e){} /* base product tha to override hatao (original wapas), custom-only tha to uska data rakho */
   rebuildCatalog(); renderRemoveList();
@@ -1967,7 +1918,7 @@ function restoreProduct(name){
 function renderRemoveRow(p){
   var _e = p.name.replace(/'/g, "\\'");
   var _id = 'ph_' + p.name.replace(/[^a-zA-Z0-9]/g, '_');
-  var _th = p.img ? '<img id="'+_id+'" src="'+String(p.img).replace(/"/g,'&quot;')+'" onerror="this.style.display=\'none\'" style="width:44px;height:44px;border-radius:8px;object-fit:cover;margin-right:10px">' : '<div id="'+_id+'" style="width:44px;height:44px;min-width:44px;border-radius:8px;background:#E8F5E9;color:#1A8A3A;font-weight:900;display:flex;align-items:center;justify-content:center;margin-right:10px">'+esc(String(p.name||'?').charAt(0).toUpperCase())+'</div>';
+  var _th = '';
   return '<div style="background:#F2F4F2;border-radius:10px;padding:10px;margin-bottom:6px">'
     + '<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center">' + _th
     + '<div><b>' + p.name + '</b><br><span style="font-size:13px;color:#555">' + p.cat + ' | Rs ' + p.rate + '</span></div></div>'
@@ -1982,7 +1933,7 @@ function renderRemoveList(){
   var rem=getRemovedNames();
   document.getElementById('removedList').innerHTML = rem.length ? rem.map(function(n){return '<div style="display:flex;justify-content:space-between;align-items:center;background:#FFEBEE;border-radius:10px;padding:10px;margin-bottom:6px"><div><b>'+n+'</b></div><button onclick="restoreProduct(\''+n.replace(/'/g,"\\'")+'\')" style="background:#1A8A3A;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-weight:900;cursor:pointer">RESTORE</button></div>';}).join('') : '<p style="color:#888;font-size:14px">No products removed.</p>';
 }
-
+/* ===== v36 PRODUCT PHOTO URL: Modify/Delete page se URL badlo ya hatao ===== */
 function increaseStock(name, qty){ var s=getStock(); if(s[name]==null) return; s[name]=(parseInt(s[name])||0)+(parseInt(qty)||0); safeCall(function(){ localStorage.setItem(ST_KEY, JSON.stringify(s)); }); } /* MODIFY: purana order kholne par uska kata stock pehle wapas */
 function decreaseStock(name, qty){
   var s=getStock(); if(s[name]==null) return;
@@ -2148,7 +2099,7 @@ function backToReportsHub(){ KE._repType='hub'; var dp=document.getElementById('
 
 
 function getOrderByNo(no){ var arr=[]; try{arr=JSON.parse(localStorage.getItem('kalyan_orders_v1')||'[]');}catch(e){arr=[];} for(var i=0;i<arr.length;i++){ if(arr[i].orderNo===no) return arr[i]; } return null; }
-function hideMainPagesForDetail(){ ['orderDetailPage','billDetailPage','deliveryDetailPage','reportDetailPage','addPage','removePage','cloudPage','syncPage','backupPage','settingPage','newPage','modifyDeletePage','modifyProductPage'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }); ['historyPage','vasuliPage','deliveryPage','reportPage','stockPage','adminPage'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }); }
+function hideMainPagesForDetail(){ ['orderDetailPage','billDetailPage','deliveryDetailPage','reportDetailPage','addPage','removePage','cloudPage','syncPage','backupPage','settingPage','newPage','modifyDeletePage','modifyProductPage'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }); ['historyPage','vasuliPage','deliveryPage','reportPage','stockPage','adminPage','shopInfoPage','customerListPage','addShopPage','changePwPage','salesmanSyncPage'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }); /* FRESH SCREEN: Order page (product list + bottom bar) bhi chhupao, taaki naya page purane ke upar overlap na kare. Wapas showTab('order') se aata hai. */ try{ document.querySelectorAll('.wrap, #orderBottom').forEach(function(el){ el.style.display='none'; }); }catch(e){} }
 function openOrderDetailPage(no){ var o=getOrderByNo(no); if(!o){ alert('Order not found'); return; } KE._detailOrderNo=no; hideMainPagesForDetail(); var pg=document.getElementById('orderDetailPage'); if(pg) pg.style.display='block'; try{window.scrollTo(0,0);}catch(e){} var bal=Math.max(0,(parseFloat(o.total)||0)-(parseFloat(o.paidAmt)||0)); var body=document.getElementById('orderDetailBody'); if(!body) return; body.innerHTML='<div style="background:#fff;border-radius:12px;padding:12px"><b style="color:#1A8A3A;font-size:18px">Order No: '+repEsc(o.orderNo||'-')+'</b><br><b>'+repEsc(o.shop||'')+'</b> - '+repEsc(o.mobile||'')+'<br><span style="font-size:12px;color:#666">'+repEsc(o.dt||'')+'</span><br><br><span style="font-size:14px">'+repEsc(o.items||'')+'</span><br><br><b>Total: '+repMoney(o.total)+' | '+o.units+' Unit</b><br><span>Payment: '+(o.paid?'FULL PAID':'CREDIT - Balance '+repMoney(bal))+'</span><br><span>Stage: '+stageLabel(o)+'</span></div><div style="background:#fff;border-radius:12px;padding:12px;margin-top:10px"><p style="font-weight:900;margin:0 0 8px">OPTIONS FOR THIS ORDER</p><button data-no="'+repEsc(o.orderNo||'')+'" onclick="openModifyOrder(this.dataset.no)" style="width:100%;background:#1A8A3A;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:900;cursor:pointer;margin-bottom:8px">MODIFY ORDER</button><button data-no="'+repEsc(o.orderNo||'')+'" onclick="openBill(this.dataset.no)" style="width:100%;background:#fff;color:#333;border:1.5px solid #ccc;border-radius:10px;padding:12px;font-weight:900;cursor:pointer;margin-bottom:8px">BILL PRINT</button><button data-no="'+repEsc(o.orderNo||'')+'" onclick="advanceStage(this.dataset.no)" style="width:100%;background:#fff;color:#333;border:1.5px solid #ccc;border-radius:10px;padding:12px;font-weight:900;cursor:pointer;margin-bottom:8px">AGLA STAGE</button><button data-no="'+repEsc(o.orderNo||'')+'" onclick="deleteOrder(this.dataset.no)" style="width:100%;background:#FFEBEE;color:#D32F2F;border:none;border-radius:10px;padding:12px;font-weight:900;cursor:pointer">DELETE ORDER</button></div>'; }
 function openBillDetailPage(no){ var o=getOrderByNo(no); if(!o){ alert('Bill not found'); return; } KE._detailOrderNo=no; hideMainPagesForDetail(); var pg=document.getElementById('billDetailPage'); if(pg) pg.style.display='block'; try{window.scrollTo(0,0);}catch(e){} var tt=parseFloat(o.total)||0, pd=parseFloat(o.paidAmt)||0; if(o.paid) pd=tt; var bal=Math.max(0,tt-pd); var hist=''; try{ (o.payments||[]).forEach(function(pp){ hist+='<div style="border-bottom:1px solid #eee;padding:6px 0;font-size:13px">Rs '+pp.amount+' | '+(pp.mode||'')+' | '+(pp.receivedBy||'-')+' | Receipt: '+(pp.receiptNo||'-')+'</div>'; }); }catch(e){} var body=document.getElementById('billDetailBody'); if(!body) return; body.innerHTML='<div style="background:#fff;border-radius:12px;padding:12px"><b style="color:#FF7A00;font-size:18px">Bill - Order No: '+repEsc(o.orderNo||'-')+'</b><br><b>'+repEsc(o.shop||'')+'</b> - '+repEsc(o.mobile||'')+'<br><span style="font-size:12px;color:#666">'+repEsc(o.dt||'')+'</span><br><br><span style="font-size:14px">'+repEsc(o.items||'')+'</span></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px"><div style="background:#E8F5E9;border-radius:12px;padding:12px"><span style="font-size:12px">Total</span><br><b>'+repMoney(tt)+'</b></div><div style="background:#fff;border-radius:12px;padding:12px"><span style="font-size:12px">Paid</span><br><b>'+repMoney(pd)+'</b></div><div style="background:#FFEBEE;border-radius:12px;padding:12px"><span style="font-size:12px">Balance</span><br><b style="color:#D32F2F">'+repMoney(bal)+'</b></div></div><div style="background:#fff;border-radius:12px;padding:12px;margin-top:10px"><p style="font-weight:900;margin:0 0 8px">PAYMENT HISTORY</p>'+(hist||'<p style="color:#888;font-size:13px">No payment entries yet.</p>')+'</div><div style="background:#fff;border-radius:12px;padding:12px;margin-top:10px"><p style="font-weight:900;margin:0 0 8px">OPTIONS FOR THIS BILL</p><button data-no="'+repEsc(o.orderNo||'')+'" onclick="addPartPayment(this.dataset.no)" style="width:100%;background:#FF7A00;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:900;cursor:pointer;margin-bottom:8px">ADD PART PAYMENT</button><button data-no="'+repEsc(o.orderNo||'')+'" onclick="markPaid(this.dataset.no)" style="width:100%;background:#1A8A3A;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:900;cursor:pointer;margin-bottom:8px">MARK FULL PAID</button><button data-no="'+repEsc(o.orderNo||'')+'" onclick="openBill(this.dataset.no)" style="width:100%;background:#fff;color:#333;border:1.5px solid #ccc;border-radius:10px;padding:12px;font-weight:900;cursor:pointer">BILL PRINT</button></div>'; }
 function openDeliveryDetailPage(no){ var o=getOrderByNo(no); if(!o){ alert('Order not found'); return; } KE._detailOrderNo=no; hideMainPagesForDetail(); var pg=document.getElementById('deliveryDetailPage'); if(pg) pg.style.display='block'; try{window.scrollTo(0,0);}catch(e){} var body=document.getElementById('deliveryDetailBody'); if(!body) return; var loc=''; try{ loc=shopLocHtml(o); }catch(e){ loc=''; } body.innerHTML='<div style="background:#fff;border-radius:12px;padding:12px"><b style="font-size:18px">'+stageLabel(o)+'</b><br><b>'+repEsc(o.shop||'')+'</b> - '+repEsc(o.mobile||'')+'<br>Order No: '+repEsc(o.orderNo||'-')+' | Total: '+repMoney(o.total)+'<br><span style="font-size:14px">'+repEsc(o.items||'')+'</span>'+loc+(o.driver?'<br>Driver: '+repEsc(o.driver)+' | Helper: '+repEsc(o.helper||'-'):'')+'</div><div style="background:#fff;border-radius:12px;padding:12px;margin-top:10px"><p style="font-weight:900;margin:0 0 8px">DELIVERY STAGES</p><p style="font-size:13px;margin:0">Order - Godown - Packing - Out for Delivery - Delivered</p><p style="font-size:13px;margin:8px 0 0">Abhi: <b>'+stageLabel(o)+'</b></p></div><div style="background:#fff;border-radius:12px;padding:12px;margin-top:10px"><button data-no="'+repEsc(o.orderNo||'')+'" onclick="advanceStage(this.dataset.no); openDeliveryDetailPage(this.dataset.no)" style="width:100%;background:#1A8A3A;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:900;cursor:pointer">AGLA STAGE</button></div>'; }
@@ -2219,24 +2170,19 @@ function renderModifyProductList(){
     var _id='mp_'+String(p.name||'').replace(/[^a-zA-Z0-9]/g,'_');
     var _open=(KE._modifyOpen===p.name);
     var _escV=function(v){ return String(v==null?'':v).replace(/"/g,'&quot;'); };
-    var _imgRow='<div style="margin-top:10px;display:flex;gap:8px;align-items:center"></div>';
+    var _imgRow='<div style="margin-top:10px;display:flex;gap:8px;align-items:center"></div>'; /* v40 FIX: ye div band nahi hota tha - har card pichhle ke andar ghus ke seedhi banata tha */
     var _form='';
     if(_open){
       _form='<div style="margin-top:10px;display:grid;gap:8px">'
         + '<input id="'+_id+'_cat" value="'+_escV(p.cat)+'" placeholder="Category *" style="padding:10px;border:1.5px solid #ccc;border-radius:8px;font-size:14px">'
         + '<div style="display:flex;gap:8px"><input id="'+_id+'_mrp" type="number" step="0.01" value="'+_escV(p.mrp)+'" placeholder="MRP *" style="flex:1;padding:10px;border:1.5px solid #ccc;border-radius:8px;font-size:14px"><input id="'+_id+'_rate" type="number" step="0.01" value="'+_escV(p.rate)+'" placeholder="Sale Rate *" style="flex:1;padding:10px;border:1.5px solid #FF7A00;border-radius:8px;font-size:14px;font-weight:800"></div>'
         + '<div style="display:flex;gap:8px"><input id="'+_id+'_case" type="number" value="'+_escV(p.caseQty||'')+'" placeholder="1 Case me kitne Pcs?" style="flex:1;padding:10px;border:1.5px solid #ccc;border-radius:8px;font-size:14px"><select id="'+_id+'_unit" style="flex:1;padding:10px;border:1.5px solid #ccc;border-radius:8px;font-size:14px"><option value="UNIT"'+((p.unitLabel||'UNIT')==='UNIT'?' selected':'')+'>UNIT (Pcs)</option><option value="JAR"'+((p.unitLabel||'')==='JAR'?' selected':'')+'>JAR</option></select></div>'
-        + (document.body.classList.contains('admin-role')?'<input id="'+_id+'_photo" value="'+_escV(p.img||'')+'" placeholder="📸 Photo URL (sirf Admin)" style="padding:10px;border:1.5px dashed #1A8A3A;border-radius:8px;font-size:14px">':'') + '<button onclick="saveModifyProduct(\''+_e+'\')" style="background:#1A8A3A;color:#fff;border:none;border-radius:10px;padding:13px;font-size:16px;font-weight:900;cursor:pointer">✅ SAVE</button></div>';
-    }
-    var _changeUrlRow='';
-    if(document.body.classList.contains('admin-role')){
-      var _short=String(p.img||''); _short=_short.length>38?'...'+_short.slice(-35):(_short||'No URL');
-      _changeUrlRow='<div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#555"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📸 '+_short+'</span><a href="javascript:void(0)" onclick="event.stopPropagation();changePhotoUrl(\''+_e+'\')" style="color:#1A8A3A;font-weight:900;white-space:nowrap">🔗 CHANGE URL</a></div>';
+        + '<button onclick="saveModifyProduct(\''+_e+'\')" style="background:#1A8A3A;color:#fff;border:none;border-radius:10px;padding:13px;font-size:16px;font-weight:900;cursor:pointer">✅ SAVE</button></div>';
     }
     return '<div style="background:#fff;border:2px solid ' + (_open?'#1A8A3A':'#ddd') + ';border-radius:12px;padding:12px">'
       + '<div onclick="toggleModifyProduct(\''+_e+'\')" style="display:flex;align-items:center;cursor:pointer">'
       + '<div style="flex:1"><b style="font-size:16px">'+p.name+'</b><br><span style="font-size:13px;color:#555">'+p.cat+' | MRP Rs '+p.mrp+' | Rate Rs '+p.rate+'</span></div>'
-      + '<span style="font-size:18px;font-weight:900;color:#1A8A3A">'+(_open?'▲':'▼')+'</span></div>' + _changeUrlRow + _imgRow + _form + '</div>';
+      + '<span style="font-size:18px;font-weight:900;color:#1A8A3A">'+(_open?'▲':'▼')+'</span></div>' + _imgRow + _form + '</div>';
   }).join('');
 }
 /* ===== v40 SAB PRODUCT ME EK HI IMAGE ===== */
@@ -2244,20 +2190,12 @@ function saveModifyProduct(name){
   var _id='mp_'+String(name||'').replace(/[^a-zA-Z0-9]/g,'_');
   var gv=function(s){ var el=document.getElementById(_id+s); return el?el.value.trim():''; };
   var cat=gv('_cat'), mrp=parseFloat(gv('_mrp')), rate=parseFloat(gv('_rate')), cq=parseInt(gv('_case'))||0;
-  var unit=gv('_unit')||'UNIT';
+  var unit=gv('_unit')||'UNIT', photo=gv('_photo');
   if(!cat || !mrp || !rate){ alert('⚠️ Enter Category, MRP and Rate'); return; }
   var cat2=getCatalog(); var old=null; for(var i=0;i<cat2.length;i++){ if(cat2[i].name===name){ old=cat2[i]; break; } }
   if(!old){ alert('Product not found'); return; }
   var np={}; for(var k in old) np[k]=old[k];
-  np.cat=cat; np.mrp=mrp; np.rate=rate; np.caseQty=cq; np.casePrice=Math.round(rate*cq); np.unitLabel=unit;
-  if(document.body.classList.contains('admin-role')){ /* v54: Photo URL sirf Admin badal sakta hai */
-    var photoUrl=cleanCardPhotoUrl(gv('_photo'));
-    var map2=getAdminPhotoMap();
-    if(photoUrl){ map2[String(name||'').toLowerCase()]=photoUrl; }
-    else { delete map2[String(name||'').toLowerCase()]; var fb2=''; try{ KE_PHOTO_LIST.forEach(function(r){ if(_normPhotoName(r[0])===_normPhotoName(name)) fb2=r[1]; }); }catch(e){} photoUrl=fb2; }
-    try{ localStorage.setItem(ADMIN_PHOTO_KEY, JSON.stringify(map2)); }catch(e){}
-    np.img=photoUrl;
-  } else { np.img=old.img; }
+  np.cat=cat; np.mrp=mrp; np.rate=rate; np.caseQty=cq; np.casePrice=Math.round(rate*cq); np.unitLabel=unit; np.img=photo||old.img||'';
   var list=getCustomProducts(); var found=false;
   for(var j=0;j<list.length;j++){ if(String(list[j].name||'').toLowerCase()===String(name||'').toLowerCase()){ list[j]=np; found=true; break; } }
   if(!found) list.push(np);
@@ -2271,6 +2209,8 @@ function backFromMenuPage(){ ['addPage','removePage','cloudPage','syncPage','bac
 function showBillOptions(mode){ KE._billOptMode=mode||'detail'; var box=document.getElementById('billOptionsList'); if(!box) return; box.style.display='block'; var arr=[]; try{arr=JSON.parse(localStorage.getItem('kalyan_orders_v1')||'[]');}catch(e){arr=[];} var list=arr.slice(-20).reverse(); var title={detail:'BILL DETAIL - kis bill ki detail dekhni hai, uspe BILL PAGE dabao',payment:'PAYMENT - kis bill me payment jodna hai, uspe PAYMENT dabao',print:'BILL PRINT - kis bill ka print nikalna hai, uspe PRINT dabao'}[mode]||'BILL DETAIL'; if(!list.length){ box.innerHTML='<p style="color:#888;font-size:13px">No bills yet.</p>'; return; } box.innerHTML='<p style="font-weight:900;font-size:13px;margin:0 0 8px">'+title+'</p>'+list.map(function(o){ var no=repEsc(o.orderNo||''); var b=''; if(mode==='detail') b='<button data-no="'+no+'" onclick="openBillDetailPage(this.dataset.no)" style="background:#FF7A00;color:#fff;border:none;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:900;cursor:pointer;margin:2px">BILL PAGE</button>'; if(mode==='payment') b='<button data-no="'+no+'" onclick="addPartPayment(this.dataset.no)" style="background:#FF7A00;color:#fff;border:none;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:900;cursor:pointer;margin:2px">PART PAYMENT</button> <button data-no="'+no+'" onclick="markPaid(this.dataset.no)" style="background:#1A8A3A;color:#fff;border:none;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:900;cursor:pointer;margin:2px">FULL PAID</button>'; if(mode==='print') b='<button data-no="'+no+'" onclick="openBill(this.dataset.no)" style="background:#1A8A3A;color:#fff;border:none;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:900;cursor:pointer;margin:2px">BILL PRINT</button>'; return '<div style="border-top:1px solid #eee;padding:8px 0"><b>'+repEsc(o.shop||'')+'</b> - '+repEsc(o.mobile||'')+'<br><span style="font-size:12px;color:#666">Order No: '+no+' | Total: '+repMoney(o.total)+'</span><br>'+b+'</div>'; }).join(''); try{ box.scrollIntoView({behavior:'smooth'}); }catch(e){} }
 function showPrintOptions(){ var box=document.getElementById('printOptionsList'); if(!box) return; box.style.display='block'; var arr=[]; try{arr=JSON.parse(localStorage.getItem('kalyan_orders_v1')||'[]');}catch(e){arr=[];} var list=arr.slice(-20).reverse(); if(!list.length){ box.innerHTML='<p style="color:#888;font-size:13px">Abhi koi order nahi hai.</p>'; return; } box.innerHTML='<p style="font-weight:900;font-size:13px;margin:0 0 8px">PRINT - tap BILL PRINT on the order whose bill you want to print</p>'+list.map(function(o){ var no=repEsc(o.orderNo||''); return '<div style="border-top:1px solid #eee;padding:8px 0"><b>'+repEsc(o.shop||'')+'</b> - '+repEsc(o.mobile||'')+'<br><span style="font-size:12px;color:#666">Order No: '+no+' | Total: '+repMoney(o.total)+'</span><br><button data-no="'+no+'" onclick="openBill(this.dataset.no)" style="background:#1A8A3A;color:#fff;border:none;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:900;cursor:pointer;margin:2px">BILL PRINT</button> <button data-no="'+no+'" onclick="openOrderDetailPage(this.dataset.no)" style="background:#fff;color:#333;border:1.5px solid #ccc;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:900;cursor:pointer;margin:2px">ORDER PAGE</button></div>'; }).join(''); }
 function renderReportFrom(arr){
+  /* FRESH SCREEN: user Report se hat gaya ho to late data se Report page upar na aaye */
+  try{ var _rpg=document.getElementById('reportPage'), _rdg=document.getElementById('reportDetailPage'); if(!((_rpg&&_rpg.style.display!=='none')||(_rdg&&_rdg.style.display!=='none'))) return; }catch(e){}
   var tot=0,pending=0,collected=0;
   var bySalesman={}, byShop={}, byDay={};
   arr.forEach(function(o){
@@ -2364,15 +2304,14 @@ function parseBillItems(itemsStr, total){
   var parts=(itemsStr||'').split(' | ').filter(function(s){return s.trim();});
   var cat={}; try{ getCatalog().forEach(function(p){ cat[p.name.toLowerCase()]=p; }); }catch(e){}
   var lines=parts.map(function(s){
-    var _sch=''; var _sp=s.indexOf(' | Scheme:'); if(_sp>=0){ _sch=s.slice(_sp+10).trim(); s=s.slice(0,_sp); }
-    var m=s.match(/^(.+?) - (\d+) CASE \((\d+) ([A-Z]+)\)(?: @ ([\d.]+))?$/);
+    var m=s.match(/^(.+?) - (\d+) CASE \((\d+) (UNIT|JAR)\)(?: @ ([\d.]+))?$/);
     var name='', qtyTxt='', units=0, rate=0, hsn='';
     if(m){ name=m[1].trim(); qtyTxt=m[2]+' CASE ('+m[3]+' '+m[4]+')'; units=parseInt(m[2])*parseInt(m[3]); rate=m[5]?parseFloat(m[5]):0; }
-    else { var m2=s.match(/^(.+?) - (\d+) ([A-Z]+)(?: @ ([\d.]+))?$/); if(m2){ name=m2[1].trim(); qtyTxt=m2[2]+' '+m2[3]; units=parseInt(m2[2]); rate=m2[4]?parseFloat(m2[4]):0; } else { name=s; qtyTxt=''; units=0; rate=0; } }
+    else { var m2=s.match(/^(.+?) - (\d+) (UNIT|JAR)(?: @ ([\d.]+))?$/); if(m2){ name=m2[1].trim(); qtyTxt=m2[2]+' '+m2[3]; units=parseInt(m2[2]); rate=m2[4]?parseFloat(m2[4]):0; } else { name=s; qtyTxt=''; units=0; rate=0; } }
     var prod=cat[name.toLowerCase()];
     if(!rate && prod) rate=parseFloat(prod.rate)||0;
     if(prod && prod.hsn) hsn=prod.hsn;
-    return {name:name, qtyTxt:qtyTxt, units:units, rate:rate, hsn:hsn, amount:0, scheme:_sch};
+    return {name:name, qtyTxt:qtyTxt, units:units, rate:rate, hsn:hsn, amount:0};
   });
   // Rate na mile to total ko units ke hisab se baant do
   if(lines.some(function(l){return !l.rate;})){
@@ -2399,7 +2338,7 @@ function openBill(orderNo){
   var current=prev+total-received;
   var rows=lines.map(function(l){
     var tax=l.amount - l.amount/1.05;
-    return '<tr><td>'+escBill(l.name)+(l.scheme?' <span style="font-size:11px;color:#666">(Scheme: '+escBill(l.scheme)+')</span>':'')+'</td><td>'+escBill(l.hsn||'—')+'</td><td>'+escBill(l.qtyTxt)+'</td><td class="num">₹ '+(l.rate?l.rate.toFixed(2):'—')+'</td><td class="num">₹ '+tax.toFixed(2)+'</td><td class="num">₹ '+l.amount.toFixed(2)+'</td></tr>';
+    return '<tr><td>'+escBill(l.name)+'</td><td>'+escBill(l.hsn||'—')+'</td><td>'+escBill(l.qtyTxt)+'</td><td class="num">₹ '+(l.rate?l.rate.toFixed(2):'—')+'</td><td class="num">₹ '+tax.toFixed(2)+'</td><td class="num">₹ '+l.amount.toFixed(2)+'</td></tr>';
   }).join('');
   var upi=getUpiId();
   var qrHtml = upi
@@ -2452,15 +2391,11 @@ function shareBillFromPreview(){
   var lines=parseBillItems(o.items, parseFloat(o.total)||0);
   var msg=['*KALYAN ENTERPRISES - BILL*','*Invoice No:* '+(o.orderNo||'-'),'*Date:* '+(o.dt||''),'','*Shop:* '+o.shop,'*Mobile:* '+o.mobile,''];
   if(o.salesman) msg.push('*Salesman:* '+o.salesman,'');
-  lines.forEach(function(l){ msg.push('\u2022 '+l.name+' - '+l.qtyTxt+' x Rs '+(l.rate?l.rate.toFixed(2):'-')+(l.scheme?' | Scheme: '+l.scheme:'')+' = Rs '+l.amount.toFixed(2)); });
+  lines.forEach(function(l){ msg.push('\u2022 '+l.name+' - '+l.qtyTxt+' = Rs '+l.amount.toFixed(2)); });
   var total=parseFloat(o.total)||0;
   var received=o.paid?(parseFloat(o.paidAmt)||total):0;
-  var _arr2=[]; try{ _arr2=JSON.parse(localStorage.getItem('kalyan_orders_v1')||'[]'); }catch(e){ _arr2=[]; }
-  var _prev=0; _arr2.forEach(function(x){ if(x.shop===o.shop && (x.orderNo||'')<(o.orderNo||'') && !x.paid) _prev+=Math.max(0,(parseFloat(x.total)||0)-(parseFloat(x.paidAmt)||0)); });
-  var _sub=0; lines.forEach(function(l){ _sub+=l.amount; }); var _roB=Math.round((total-_sub)*100);
-  if(_roB!==0) msg.push('Round Off: '+(_roB>=0?'+':'-')+Math.abs(_roB)+' paise');
-  msg.push('', '*Total: Rs '+total.toFixed(2)+'*', 'Received: Rs '+received.toFixed(2), 'Previous Balance: Rs '+_prev.toFixed(2), 'Current Balance: Rs '+(_prev+total-received).toFixed(2));
-  window.open('https://wa.me/'+(function(){var _m=String(o.mobile||'').replace(/\D/g,'').replace(/^0+/,''); if(_m.length===10) _m='91'+_m; return _m;})()+'?text='+encodeURIComponent(msg.join('\n')), '_blank'); /* v59: Bill wala WhatsApp - dukaan ka number 10-digit ho to 91 lagao */
+  msg.push('', '*Total: Rs '+total.toFixed(2)+'*', 'Received: Rs '+received.toFixed(2), 'Balance: Rs '+(total-received).toFixed(2));
+  window.open('https://wa.me/'+String(o.mobile||'').replace(/\D/g,'')+'?text='+encodeURIComponent(msg.join('\n')), '_blank');
 }
 function shareBill(orderNo){ /* v37 FIX: Bill Detail ka SHARE BILL button pehle toota tha (function tha hi nahi) */
   var arr=[]; try{arr=JSON.parse(localStorage.getItem('kalyan_orders_v1')||'[]')}catch(e){arr=[]}
@@ -2678,7 +2613,7 @@ function getSB(){
 function sbFetch(sb, path, method, body){
   var h={'apikey':sb.key,'Authorization':'Bearer '+sb.key,'Content-Type':'application/json'};
   if(method==='POST') h['Prefer']='return=minimal,resolution=merge-duplicates';
-  return fetch(sb.url + '/rest/v1/' + path, {method:method, headers:h, body: body ? JSON.stringify(body) : undefined, keepalive: (method!=='GET')}); /* FIX: WhatsApp pe jaate waqt save cancel na ho */
+  return fetch(sb.url + '/rest/v1/' + path, {method:method, headers:h, body: body ? JSON.stringify(body) : undefined});
 }
 function sbStatus(msg, ok){
   var el=document.getElementById('sbStatus'); if(!el) return;
@@ -2866,7 +2801,7 @@ function saveAddShop(){
   alert(_editMob ? '✅ Customer UPDATED!\n'+shop.name : '✅ Shop Saved!\n'+shop.name);
   var p=document.getElementById('addShopPage'); if(p) p.style.display='none';
   KE._editingShopMobile=''; KE._suppressLiveLoc=false; var _mm2=document.getElementById('asMobile'); if(_mm2) _mm2.disabled=false; var _sb3=document.getElementById('asSaveBtn'); if(_sb3) _sb3.innerText='✅ SAVE AND EXIT';
-  if(_editMob){ showTab('admin'); showAdminEntity('customer'); renderCustomers(); } else { showTab('order'); }
+  if(_editMob){ showTab('admin'); showAdminEntity('customer'); renderCustomers(); } else { showTab('order'); safeCall(function(){ populateCustomerSelect(); var _s2=document.getElementById('customerSelect'); if(_s2){ _s2.value=shop.mobile; _s2.dispatchEvent(new Event('change',{bubbles:true})); } }); /* v61: naya customer save hote hi auto-select - gate turant khule, dobara lock na lage */ }
 }
 function updateSalesmanBar(){ try{ var r=getRole(); var sb=document.getElementById('salesmanBar'); if(sb) sb.style.display = (r && r.role==='salesman') ? 'flex' : 'none'; }catch(e){} }
 
@@ -2889,7 +2824,7 @@ function populateCustomerSelect(){
   sel.innerHTML='<option value="">-- Select Customer ('+list.length+' customer) --</option>' + list.map(function(c){ return '<option value="'+c.mobile+'">'+c.name.replace(/</g,'')+' — '+c.mobile+'</option>'; }).join('');
 }
 function setOrderLocked(locked){
-  var msg=document.getElementById('orderLockMsg'); if(msg) msg.style.display = locked ? 'block' : 'none';
+  var msg=document.getElementById('orderLockMsg'); if(msg) msg.style.display = locked ? 'block' : 'none'; if(locked && msg){ try{ var _rl=null; try{ _rl=JSON.parse(localStorage.getItem(ROLE_KEY)||'null'); }catch(e){} if(_rl && (_rl.role==='salesman'||_rl.role==='admin') && msg.innerHTML.indexOf('Naya Customer')===-1){ var _nc=0; try{ _nc=(typeof getAllCustomers==='function')?getAllCustomers().length:0; }catch(e){} msg.innerHTML += '<br><button onclick="openAddShopPage()" style="margin-top:10px;background:#1A8A3A;color:#fff;border:none;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:900;cursor:pointer">\u2795 Naya Customer Add Karo</button>' + (_nc===0 ? '<div style="font-size:13px;font-weight:700;margin-top:6px;color:#666">Customer list khaali hai - pehle ek customer add karo</div>' : ''); } }catch(e){} } /* v61: lock se nikalne ka rasta - customer na ho to yahin se add karo */
   var bar=document.getElementById('customerSelectBar'); if(bar) bar.style.borderColor = locked ? '#FF7A00' : '#1A8A3A';
   ['all','search','catChips','catDetail','orderBottom'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.style.pointerEvents = locked ? 'none' : 'auto'; el.style.opacity = locked ? '0.4' : '1'; }});
   try{ var wa=document.querySelector('#orderBottom .wa'); if(wa) wa.disabled=locked; }catch(e){}
@@ -3163,7 +3098,7 @@ body.salesman-view .card .editRow{display:flex !important;}
 <style>
 /* Customer Selection Bar: Shop Owner dashboard me nahi dikhega */
 body.shop-view #customerSelectBar{display:none !important;}
-body.shop-view #adminMenuDrop{display:none !important;}  /* v24: Shop Owner page pe MENU nahi hoga */ body.salesman-view #adminMenuDrop{display:none !important;}  /* v56: Salesman page pe MENU nahi hoga */
+body.shop-view #adminMenuDrop{display:none !important;}  /* v24: Shop Owner page pe MENU nahi hoga */
 #shopNavBar{display:none} body.shop-view #shopNavBar{display:block !important;}  /* v26: Shop Owner ko MENU ki jagah ORDER / SUMMARY / LEDGER wali patti */
 body.shop-view #allOrderOptionsBox{display:none !important;}  /* v25: Shop Owner page pe ALL ORDER OPTIONS button bhi nahi honge - NEW ORDER / ORDER LIST / MODIFY / DELETE / UPDATE / ORDER BILL sab chhupenge */
 </style>
@@ -3474,7 +3409,7 @@ document.addEventListener('click', function(e){
     var inside = tg && tg.closest && (tg.closest('#all') || tg.closest('#catChips') || tg.closest('#search') || tg.closest('#orderBottom'));
     if(!inside) return;
     var bar=document.getElementById('customerSelectBar');
-    if(bar){ bar.scrollIntoView({behavior:'smooth', block:'center'}); bar.style.boxShadow='0 0 0 3px #D32F2F'; setTimeout(function(){ bar.style.boxShadow=''; }, 2500); }
+    if(bar){ bar.style.boxShadow='0 0 0 3px #D32F2F'; setTimeout(function(){ bar.style.boxShadow=''; }, 2500); } /* v61: lock pe page upar kudna BAND - scrollIntoView hi product ko upar-neeche dikha raha tha */
     var sel=document.getElementById('customerSelect');
     if(sel){ safeCall(function(){ sel.focus(); }); }
     alert('🔒 Pehle Customer Name Select Karo!\n\nTabhi Order Page aur Category Button chalenge.\n\nUpar wale Customer dropdown se customer chuno, phir Cremica Biscuit wali category khulegi.');
@@ -3789,21 +3724,6 @@ function pushPaymentToSb(p){
    3) Khali fields me bhar deta hai: Location, Address1, Landmark, District, State
    4) Lat/Lon save ho jata hai - Delivery me NAVIGATE exact GPS pin pe khulega
    Pehle se bhara hua field overwrite NAHI hoga. */
-function resetShopLocation(){ /* v58: LOCATION RESET - location saaf + browser se dobara LIVE location maango */
-  var locEl=document.getElementById('asLocation'); if(locEl) locEl.value='';
-  KE._liveLoc=null; KE._liveLocText='';
-  var st=document.getElementById('asLocStatus');
-  if(st) st.innerText='🔄 Location reset - dobara LIVE location maang raha hoon...';
-  try{
-    if(navigator.permissions && navigator.permissions.query){
-      navigator.permissions.query({name:'geolocation'}).then(function(res){
-        if(res.state==='denied'){
-          if(st) st.innerText='⛔ Browser ne Location band kar rakha hai - upar address bar ke 🔒 lock pe tap karo > Location > Allow karo, phir RESET dobara dabao';
-        } else { autoFillLiveLocation(); }
-      }).catch(function(){ autoFillLiveLocation(); });
-    } else { autoFillLiveLocation(); }
-  }catch(e){ autoFillLiveLocation(); }
-}
 function autoFillLiveLocation(){
   var st=document.getElementById('asLocStatus');
   if(!('geolocation' in navigator)){ if(st) st.innerText='⚠️ This phone has no GPS'; return; }
@@ -4118,7 +4038,7 @@ function handleEsc(){
   }catch(e){ if(typeof goBack==='function') goBack(); }
 }
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape' || e.key==='Esc' || e.keyCode===27){ e.preventDefault(); if(closePhotoZoom()) return; handleEsc(); }
+  if(e.key==='Escape' || e.key==='Esc' || e.keyCode===27){ e.preventDefault(); handleEsc(); }
 });
 document.body.classList.add('showEsc');
 </script>
@@ -4188,7 +4108,7 @@ document.addEventListener('click', function(e){
     if(!el) return;
     var oc=el.getAttribute('onclick')||'';
     if(!oc) return; /* onclick hi nahi hai to kuch hoga hi nahi */
-    var allowed=/^(shopNav|order\(\)|chg\(|qtyTyped|goBack|close|backFrom|toggle|filterCat|applySearchFilter|handleEsc|doLogout|toggleDesktopView|toggleFullscreen|unlockGate|showTab\('order'\)|confirmOrder|sendOrder|placeOrder|submitOrder|afterOrderDone|closePayScreen|resetPayScreen|onPayTypeChange|updatePayInfo|escBill|cancelOrderSummary|removeSummaryRow|cancelModifyOrder|zoomProductPhoto|if\(event\.target===this\)closePhotoZoom|this\.classList\.toggle\('zoomed'\))/; /* v55: SHOP OWNER ZOOM - photo dekhna allowed hai, badalna nahi */ /* v35 FIX: Summary ka CANCEL / row-X lock se block ho raha tha - ye sirf modal band karte hain, koi asli change nahi */
+    var allowed=/^(shopNav|openPhotoZoom|pzStep|pzReset|order\(\)|chg\(|qtyTyped|goBack|close|backFrom|toggle|filterCat|applySearchFilter|handleEsc|doLogout|toggleDesktopView|toggleFullscreen|unlockGate|showTab\('order'\)|confirmOrder|sendOrder|placeOrder|submitOrder|afterOrderDone|closePayScreen|resetPayScreen|onPayTypeChange|updatePayInfo|escBill|cancelOrderSummary|removeSummaryRow|cancelModifyOrder)/; /* v35 FIX: Summary ka CANCEL / row-X lock se block ho raha tha - ye sirf modal band karte hain, koi asli change nahi */
     if(allowed.test(oc)) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     alert('🔒 Shop Owner page LOCKED hai.\n\nSirf order kar sakte ho - koi change nahi hoga.');
@@ -4202,174 +4122,281 @@ document.addEventListener('click', function(e){
   if(_sc){ window.schemeChanged=function(inp){ try{ var _r2=JSON.parse(localStorage.getItem(ROLE_KEY)||'null'); if(_r2&&_r2.role==='shop') return; }catch(e){} return _sc(inp); }; }
 })();
 </script>
-<style>
-#all .card{display:flex!important;flex-direction:column!important;gap:10px!important;padding:12px!important;margin-bottom:10px!important;border-radius:16px!important;background:#fff!important;box-shadow:0 3px 12px rgba(0,0,0,.07)!important;border:1px solid #F0F0F0!important;min-height:0!important}
-#all .card .pc-top{display:flex;gap:12px;align-items:flex-start}
-#all .card .pc-thumb{width:84px;height:84px;min-width:84px;border-radius:12px;overflow:hidden;background:#E8F5E9;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#1A8A3A;position:relative}
-#all .card .pc-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#all .card .pc-info{flex:1;min-width:0}
-#all .card .pc-name{font-size:17px;font-weight:900;line-height:1.25;color:#12291C;word-break:break-word}
-#all .card .pc-wt{font-size:13px;color:#888;font-weight:600}
-#all .card .pc-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:4px}
-#all .card .pc-mrp{font-size:13px;color:#999;text-decoration:line-through}
-#all .card .pc-rate{font-size:20px;color:#1A8A3A;font-weight:900}
-#all .card .pc-per{font-size:11px;color:#888;font-weight:700}
-#all .card .pc-stock{display:inline-block;background:#E8F5E9;color:#1A8A3A;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:800}
-#all .card .pc-boxes{display:flex;gap:8px}
-#all .card .pc-box{flex:1;background:#F7FAF7;border:1px solid #EDEDED;border-radius:12px;padding:8px 6px;text-align:center}
-#all .card .pc-box label{font-size:11px;font-weight:800;color:#555;letter-spacing:.5px}
-#all .card .pc-box .num{width:100%;text-align:center;border:none;background:transparent;font-size:22px;font-weight:900;margin:2px 0;padding:2px;outline:none;box-sizing:border-box}
-#all .card .pc-box input.num{border:1.5px solid #1A8A3A;border-radius:8px;background:#fff}
-#all .card .pc-box .caseinfo{font-size:11px;color:#666}
-#all .card .btnrow{display:flex;justify-content:center;gap:10px;margin-top:4px}
-#all .card .btnrow button{width:34px!important;height:34px!important;border-radius:10px!important;border:none;font-size:20px!important;font-weight:900;cursor:pointer;box-shadow:none!important}
-#all .card .minus{background:#EDEDED!important;color:#333!important}
-#all .card .plus{background:#1A8A3A!important;color:#fff!important}
-#all .card .editRow{margin-top:6px!important}
-</style>
-<style>
-/* v45: Card me RATE + SCHEME badalne ka option SIRF Salesman aur Admin ko - Shop Owner pe LOCK */
-#all .card .editRow{display:none!important}
-body.salesman-view #all .card .editRow, body.admin-role #all .card .editRow{display:flex!important}
-body.shop-view #all .card .editRow{display:none!important}
-</style>
-<div id="photoZoomModal" onclick="if(event.target===this)closePhotoZoom()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99999;flex-direction:column;align-items:center;justify-content:center;padding:12px;box-sizing:border-box">
-  <button onclick="closePhotoZoom()" style="position:absolute;top:12px;right:14px;background:#fff;border:none;border-radius:50%;width:38px;height:38px;font-size:18px;font-weight:900;cursor:pointer">✕</button>
-  <div id="photoZoomName" style="color:#fff;font-size:17px;font-weight:900;margin-bottom:10px;text-align:center"></div>
-  <div style="overflow:auto;max-width:96vw;max-height:80vh;display:flex;align-items:center;justify-content:center">
-    <img id="photoZoomImg" onclick="this.classList.toggle('zoomed')" style="max-width:92vw;max-height:78vh;object-fit:contain;border-radius:12px;cursor:zoom-in;display:block">
-  </div>
-  <div style="color:#ccc;font-size:12px;margin-top:10px">Photo pe tap karo = Zoom In / Out &nbsp;•&nbsp; Bahar tap karo ya ✕ = Band</div>
-</div>
-<style>
-/* v53: PRODUCT PHOTO ZOOM - photo pe tap = badi photo */
-#all .card .pc-thumb{cursor:pointer}
-#all .card .pc-thumb.hasPhoto::after{content:'🔍';position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 5px;border-radius:8px}
-#photoZoomImg.zoomed{width:180%;max-width:180%;max-height:none;cursor:zoom-out}
-</style>
 <script>
-function zoomProductPhoto(el){ /* v53: card ki photo pe tap = badi photo */
-  var img=el.querySelector('img'); if(!img) return;
-  var card=el.closest?el.closest('.card'):null;
-  var nm=card?(card.getAttribute('data-name')||''):''; var disp=nm;
-  try{ var c2=getCatalog(); for(var i=0;i<c2.length;i++){ if(String(c2[i].name||'').toLowerCase()===nm){ disp=c2[i].name; break; } } }catch(e){}
-  var zi=document.getElementById('photoZoomImg'); zi.src=img.src; zi.classList.remove('zoomed');
-  document.getElementById('photoZoomName').textContent=disp||'';
-  document.getElementById('photoZoomModal').style.display='flex';
-}
-function closePhotoZoom(){ var m=document.getElementById('photoZoomModal'); if(!m||m.style.display==='none') return false; m.style.display='none'; return true; }
-</script>
-<script>
-/* ===== OFFLINE ORDERS: phone pe backup + internet aate hi auto-sync =====
-   1) Order hamesha pehle phone me save hota hai (localStorage) + IndexedDB me doosri copy (backup).
-   2) Net band ho to order phone me safe rehta hai, banner dikhta hai.
-   3) Net wapas aate hi Supabase / Google Sheet me apne aap chala jata hai. */
+/* ===== FRESH SCREEN: koi bhi button naya page khole to purana page / Order page peeche overlap na kare ===== */
 (function(){
-  var OKEY='kalyan_orders_v1', GSQ='kalyan_gs_queue_v1', DBN='kalyan_offline_db', STORE='kv';
-  var _ls=window.localStorage, _setI=Storage.prototype.setItem, _remI=Storage.prototype.removeItem, _clr=Storage.prototype.clear;
-
-  /* ---------- IndexedDB backup ---------- */
-  function idb(){ return new Promise(function(res,rej){ try{ var r=indexedDB.open(DBN,1); r.onupgradeneeded=function(){ r.result.createObjectStore(STORE); }; r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }catch(e){ rej(e); } }); }
-  function idbSet(k,v){ return idb().then(function(d){ return new Promise(function(res,rej){ var t=d.transaction(STORE,'readwrite'); t.objectStore(STORE).put(v,k); t.oncomplete=function(){ d.close(); res(); }; t.onerror=function(){ d.close(); rej(t.error); }; }); }); }
-  function idbGet(k){ return idb().then(function(d){ return new Promise(function(res,rej){ var q=d.transaction(STORE,'readonly').objectStore(STORE).get(k); q.onsuccess=function(){ d.close(); res(q.result); }; q.onerror=function(){ d.close(); rej(q.error); }; }); }); }
-  function idbDel(k){ return idb().then(function(d){ return new Promise(function(res){ var t=d.transaction(STORE,'readwrite'); t.objectStore(STORE).delete(k); t.oncomplete=function(){ d.close(); res(); }; t.onerror=function(){ d.close(); res(); }; }); }); }
-
-  var _t=null, _last=null;
-  function mirror(v){ _last=v; clearTimeout(_t); _t=setTimeout(function(){ idbSet(OKEY,_last).catch(function(){}); }, 250); }
-  Storage.prototype.setItem=function(k,v){
-    if(this===_ls && k===OKEY){ mirror(String(v)); } /* IDB me pehle - localStorage full ho jaye tab bhi copy bachi rahe */
-    return _setI.apply(this,arguments);
+  ['openCustomerList','openModifyCustomerList','openAddShopPage','openReport','showAdminPageForBox'].forEach(function(n){
+    var f=window[n]; if(typeof f!=='function') return;
+    window[n]=function(){ try{ hideMainPagesForDetail(); }catch(e){} return f.apply(this,arguments); };
+  });
+})();
+</script>
+<style>
+/* ===== PRODUCT PHOTO (card ke andar chhota photo, tap = zoom) ===== */
+.card .pimg{float:left;width:86px;height:86px;object-fit:contain;background:#f4f4f4;border:1px solid #eee;border-radius:12px;margin:2px 12px 6px 0;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+/* ===== PHOTO ZOOM PAGE (alag full-screen page) ===== */
+body.pzOpen{overflow:hidden}
+#photoZoomPage{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:10050;background:#000;color:#fff;flex-direction:column;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);font-family:inherit}
+#photoZoomPage .pzBar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1A8A3A;flex:0 0 auto}
+#photoZoomPage .pzTitle{flex:1;min-width:0;font-size:16px;font-weight:900;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#photoZoomPage .pzBtn{background:#fff;color:#1A8A3A;border:none;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:900;cursor:pointer;width:auto;margin:0}
+#photoZoomPage #pzStage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;background:#111}
+#photoZoomPage #pzImg{max-width:100%;max-height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none;pointer-events:none}
+#photoZoomPage #pzMsg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:15px;font-weight:800;color:#bbb}
+#photoZoomPage .pzCtl{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px;flex:0 0 auto;background:#000}
+#photoZoomPage .pzRound{width:52px;height:52px;border-radius:50%;font-size:28px;line-height:1;padding:0}
+#photoZoomPage #pzPct{min-width:64px;text-align:center;font-size:16px;font-weight:900}
+#photoZoomPage .pzHint{text-align:center;font-size:12px;color:#aaa;padding:0 10px 10px;flex:0 0 auto}
+</style>
+<div id="photoZoomPage">
+  <div class="pzBar">
+    <button type="button" class="pzBtn" onclick="closePhotoZoom()">⬅ BACK</button>
+    <div id="pzTitle" class="pzTitle"></div>
+    <button type="button" class="pzBtn" onclick="pzReset()">RESET</button>
+  </div>
+  <div id="pzStage"><div id="pzMsg">Loading…</div><img id="pzImg" alt="" draggable="false"></div>
+  <div class="pzCtl">
+    <button type="button" class="pzBtn pzRound" onclick="pzStep(-1)">−</button>
+    <span id="pzPct">100%</span>
+    <button type="button" class="pzBtn pzRound" onclick="pzStep(1)">+</button>
+  </div>
+  <div class="pzHint">Do ungli se zoom • double-tap se bada/chhota • ungli se khiskao</div>
+</div>
+<script>
+(function(){
+  var page=document.getElementById('photoZoomPage'), stage=document.getElementById('pzStage'),
+      im=document.getElementById('pzImg'), pct=document.getElementById('pzPct'),
+      msg=document.getElementById('pzMsg'), ttl=document.getElementById('pzTitle');
+  if(!page||!stage||!im) return;
+  var MIN=1, MAX=6, st={s:1,x:0,y:0}, ptrs={}, pinch=null, lastTap=0, lastX=0, lastY=0, savedScroll=0, isOpen=false;
+  function apply(){ im.style.transform='translate('+st.x+'px,'+st.y+'px) scale('+st.s+')'; pct.textContent=Math.round(st.s*100)+'%'; }
+  function clamp(){
+    st.s=Math.max(MIN,Math.min(MAX,st.s));
+    var w=im.offsetWidth*st.s, h=im.offsetHeight*st.s, mx=Math.max(0,(w-stage.clientWidth)/2), my=Math.max(0,(h-stage.clientHeight)/2);
+    st.x=Math.max(-mx,Math.min(mx,st.x)); st.y=Math.max(-my,Math.min(my,st.y));
+    if(st.s<=1.001){ st.s=1; st.x=0; st.y=0; }
+  }
+  function zoomAt(cx,cy,ns){
+    var r=stage.getBoundingClientRect(), px=cx-(r.left+r.width/2), py=cy-(r.top+r.height/2);
+    ns=Math.max(MIN,Math.min(MAX,ns)); var k=ns/st.s;
+    st.x=px-(px-st.x)*k; st.y=py-(py-st.y)*k; st.s=ns; clamp(); apply();
+  }
+  stage.addEventListener('pointerdown',function(e){
+    try{ stage.setPointerCapture(e.pointerId); }catch(_){}
+    ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(ptrs);
+    if(ids.length===2){ var a=ptrs[ids[0]], b=ptrs[ids[1]]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1, s:st.s}; }
+    else if(ids.length===1){
+      var t=Date.now();
+      if(t-lastTap<320 && Math.hypot(e.clientX-lastX,e.clientY-lastY)<40){ lastTap=0; zoomAt(e.clientX,e.clientY, st.s>1.05?1:2.5); }
+      else { lastTap=t; lastX=e.clientX; lastY=e.clientY; }
+    }
+  });
+  stage.addEventListener('pointermove',function(e){
+    var p=ptrs[e.pointerId]; if(!p) return;
+    var ids=Object.keys(ptrs);
+    if(ids.length>=2 && pinch){
+      p.x=e.clientX; p.y=e.clientY;
+      var a=ptrs[ids[0]], b=ptrs[ids[1]], d=Math.hypot(a.x-b.x,a.y-b.y)||1;
+      zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.s*d/pinch.d);
+    } else if(ids.length===1 && st.s>1){
+      st.x+=e.clientX-p.x; st.y+=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY; clamp(); apply();
+    } else { p.x=e.clientX; p.y=e.clientY; }
+  });
+  function up(e){ delete ptrs[e.pointerId]; if(Object.keys(ptrs).length<2) pinch=null; clamp(); apply(); }
+  stage.addEventListener('pointerup',up); stage.addEventListener('pointercancel',up);
+  stage.addEventListener('wheel',function(e){ e.preventDefault(); zoomAt(e.clientX,e.clientY,st.s*(e.deltaY<0?1.2:1/1.2)); },{passive:false});
+  window.pzStep=function(dir){ var r=stage.getBoundingClientRect(); zoomAt(r.left+r.width/2,r.top+r.height/2,st.s*(dir>0?1.5:1/1.5)); };
+  window.pzReset=function(){ st={s:1,x:0,y:0}; apply(); };
+  window.openPhotoZoom=function(el){
+    var src=(el&&(el.currentSrc||el.src))||''; if(!src) return;
+    savedScroll=window.pageYOffset||0; isOpen=true; ptrs={}; pinch=null;
+    try{ hideMainPagesForDetail(); }catch(e){}   /* purana screen (Order page) chhup jaye - overlap nahi */
+    ttl.textContent=el.alt||''; msg.textContent='Loading…'; msg.style.display='block'; im.style.visibility='hidden';
+    st={s:1,x:0,y:0}; apply();
+    im.onload=function(){ msg.style.display='none'; im.style.visibility='visible'; st={s:1,x:0,y:0}; apply(); };
+    im.onerror=function(){ msg.textContent='Photo load nahi hui'; };
+    im.src=src;
+    page.style.display='flex'; document.body.classList.add('pzOpen');
   };
-  Storage.prototype.removeItem=function(k){
-    if(this===_ls && k===OKEY){ clearTimeout(_t); idbDel(OKEY).catch(function(){}); } /* app ne jaan-boojh ke delete kiya = backup bhi delete */
-    return _remI.apply(this,arguments);
+  window.closePhotoZoom=function(){
+    if(!isOpen) return; isOpen=false;
+    page.style.display='none'; document.body.classList.remove('pzOpen'); im.removeAttribute('src');
+    try{ document.querySelectorAll('.wrap, #orderBottom').forEach(function(e){ e.style.display=''; }); }catch(e){}
+    try{ window.scrollTo(0,savedScroll); }catch(e){}
   };
-  Storage.prototype.clear=function(){
-    if(this===_ls){ clearTimeout(_t); idbDel(OKEY).catch(function(){}); }
-    return _clr.apply(this,arguments);
+  document.addEventListener('keydown',function(e){ if(isOpen && e.key==='Escape') closePhotoZoom(); });
+  document.addEventListener('gesturestart',function(e){ if(isOpen) e.preventDefault(); });
+})();
+</script>
+<style>
+/* ===== CHANGE PASSWORD PAGE (alag page) ===== */
+#changePwPage{display:none;padding:12px;padding-bottom:140px;background:#F2F4F2;min-height:100vh}
+#changePwPage .cpHead{background:#1A8A3A;color:#fff;border-radius:12px;padding:16px;text-align:center}
+#changePwPage .cpHead h2{font-size:22px;margin:0}
+#changePwPage .cpHead p{font-size:13px;margin:6px 0 0;opacity:.95}
+#changePwPage .cpBox{background:#fff;border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+#changePwPage label.cpLbl{display:block;font-size:14px;font-weight:800;color:#333;margin:4px 0 6px}
+#changePwPage .cpInp{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1.5px solid #ddd;font-size:19px;letter-spacing:3px;background:#fff;outline:none;margin-bottom:12px}
+#changePwPage .cpInp:focus{border-color:#1A8A3A}
+#changePwPage .cpShow{display:flex;align-items:center;gap:8px;font-size:14px;color:#555;margin:2px 0 12px}
+#changePwPage .cpShow input{width:20px;height:20px;margin:0}
+#changePwPage .cpMsg{display:none;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:800;margin-bottom:12px;line-height:1.4}
+#changePwPage .cpMsg.err{display:block;background:#FDECEA;color:#C62828}
+#changePwPage .cpMsg.ok{display:block;background:#E8F5E9;color:#1B7A34}
+#changePwPage .cpBtn{width:100%;border:none;border-radius:12px;padding:15px;font-size:17px;font-weight:900;cursor:pointer;margin-top:4px}
+#changePwPage .cpSave{background:#1A8A3A;color:#fff}
+#changePwPage .cpBack{background:#fff;color:#D32F2F;border:1.5px solid #D32F2F;margin-top:10px}
+#changePwPage .cpNote{font-size:12px;color:#888;margin-top:12px;line-height:1.5}
+</style>
+<div id="changePwPage">
+  <div class="cpHead"><h2>🔑 CHANGE PASSWORD</h2><p id="cpWho"></p></div>
+  <div class="cpBox">
+    <label class="cpLbl" for="cpOld">Abhi ka Password</label>
+    <input id="cpOld" class="cpInp" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password" placeholder="Abhi ka password">
+    <label class="cpLbl" for="cpNew">Naya Password (sirf number, 4 se 12 digit)</label>
+    <input id="cpNew" class="cpInp" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="Naya password">
+    <label class="cpLbl" for="cpNew2">Naya Password dobara</label>
+    <input id="cpNew2" class="cpInp" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="Dobara likho">
+    <label class="cpShow"><input type="checkbox" id="cpShowChk" onchange="cpToggle(this.checked)"> Password dikhao</label>
+    <div id="cpMsg" class="cpMsg"></div>
+    <button type="button" class="cpBtn cpSave" onclick="cpSave()">🔐 PASSWORD BADLO</button>
+    <button type="button" class="cpBtn cpBack" onclick="cpBack()">← BACK</button>
+    <p class="cpNote">Login me sirf number (digit) chalte hain, isliye password sirf number ka rakho. Password isi phone me badalta hai.</p>
+  </div>
+</div>
+<script>
+/* ===== CHANGE PASSWORD: Admin aur Salesman apna password badal sakte hain ===== */
+(function(){
+  var pg=document.getElementById('changePwPage'); if(!pg) return;
+  function $(i){ return document.getElementById(i); }
+  function msg(t,ok){ var m=$('cpMsg'); m.className='cpMsg '+(ok?'ok':'err'); m.textContent=t; }
+  function clearMsg(){ var m=$('cpMsg'); m.className='cpMsg'; m.textContent=''; }
+  function fields(){ return ['cpOld','cpNew','cpNew2'].map($); }
+  window.cpToggle=function(on){ fields().forEach(function(f){ f.type=on?'text':'password'; }); };
+  window.openChangePassword=function(){
+    var r=null; try{ r=getRole(); }catch(e){}
+    if(!r || (r.role!=='admin' && r.role!=='salesman')){ alert('Password sirf Admin ya Salesman badal sakte hain'); return; }
+    try{ hideMainPagesForDetail(); }catch(e){}
+    fields().forEach(function(f){ f.value=''; f.type='password'; }); $('cpShowChk').checked=false; clearMsg();
+    var who=''; try{ who = r.role==='admin' ? 'Admin ID: '+getAdminCred().id : 'Salesman: '+(r.name||''); }catch(e){}
+    $('cpWho').textContent=who;
+    pg.style.display='block'; try{ window.scrollTo(0,0); }catch(e){}
   };
-
-  /* Browser ne localStorage uda diya ho to backup se orders wapas lao */
-  function restoreIfWiped(){
-    var cur=null; try{ cur=_ls.getItem(OKEY); }catch(e){ return; }
-    if(cur!==null) { try{ if(cur) mirror(cur); }catch(e){} return; }
-    idbGet(OKEY).then(function(v){
-      if(!v) return; var arr=[]; try{ arr=JSON.parse(v); }catch(e){}
-      if(!arr||!arr.length) return;
-      try{ if(_ls.getItem(OKEY)!==null) return; }catch(e){ return; }
-      _setI.call(_ls,OKEY,v);
-      try{ updateSyncBadge(); }catch(e){}
-      showBar('♻️ '+arr.length+' order backup se wapas aaye', '#1565C0', 4000);
-    }).catch(function(){});
+  window.cpBack=function(){
+    pg.style.display='none'; var r=null; try{ r=getRole(); }catch(e){}
+    try{ showTab(r && r.role==='admin' ? 'admin' : 'order'); }catch(e){}
+  };
+  window.cpSave=function(){
+    var r=null; try{ r=getRole(); }catch(e){}
+    if(!r || (r.role!=='admin' && r.role!=='salesman')){ msg('Password sirf Admin ya Salesman badal sakte hain'); return; }
+    var oldp=$('cpOld').value.trim(), n1=$('cpNew').value.trim(), n2=$('cpNew2').value.trim();
+    if(!oldp){ msg('⚠️ Abhi ka password dalo'); $('cpOld').focus(); return; }
+    if(!/^[0-9]{4,12}$/.test(n1)){ msg('⚠️ Naya password sirf number ka ho, 4 se 12 digit'); $('cpNew').focus(); return; }
+    if(n1!==n2){ msg('⚠️ Dono naye password same nahi hain'); $('cpNew2').focus(); return; }
+    if(n1===oldp){ msg('⚠️ Naya password abhi ke password se alag rakho'); $('cpNew').focus(); return; }
+    var saved=false;
+    if(r.role==='admin'){
+      var c=getAdminCred();
+      if(String(c.pw)!==oldp){ msg('❌ Abhi ka password galat hai'); $('cpOld').focus(); return; }
+      c.pw=n1; try{ localStorage.setItem('kalyan_admin_v1', JSON.stringify(c)); saved=true; }catch(e){}
+    } else {
+      var list=getSalesmen(), nm=String(r.name||'').toLowerCase(), idx=-1;
+      for(var i=0;i<list.length;i++){ if(String(list[i].name||'').toLowerCase()===nm && String(list[i].pw)===oldp){ idx=i; break; } }
+      if(idx<0){ msg('❌ Abhi ka password galat hai'); $('cpOld').focus(); return; }
+      list[idx].pw=n1; try{ saveSalesmen(list); saved=true; }catch(e){}
+    }
+    if(!saved){ msg('❌ Password save nahi hua, dobara try karo'); return; }
+    fields().forEach(function(f){ f.value=''; }); $('cpShowChk').checked=false; cpToggle(false);
+    msg('✅ Password badal gaya. Agli baar naye password se login karo.',true);
+  };
+  /* fresh screen: koi aur page khule to ye page chhup jaye */
+  var _st=window.showTab;
+  if(typeof _st==='function'){ window.showTab=function(){ pg.style.display='none'; return _st.apply(this,arguments); }; }
+  /* purane "ADMIN PASSWORD" box ka function: ab naye page par bhejta hai (purana letters wala password admin ko lock kar deta tha) */
+  window.changeAdminPw=function(){ openChangePassword(); };
+})();
+</script>
+<style>
+/* ===== SALESMAN: MENU button nahi dikhega (Shop Owner ki tarah) ===== */
+body.salesman-view #adminMenuDrop{display:none !important}
+/* ===== SALESMAN SYNC PAGE (alag page) ===== */
+#salesmanSyncPage{display:none;padding:12px;padding-bottom:140px;background:#F2F4F2;min-height:100vh}
+#salesmanSyncPage .smHead{background:#1A8A3A;color:#fff;border-radius:12px;padding:16px;text-align:center}
+#salesmanSyncPage .smHead h2{font-size:22px;margin:0}
+#salesmanSyncPage .smHead p{font-size:13px;margin:6px 0 0;opacity:.95}
+#salesmanSyncPage .smBox{background:#fff;border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+#salesmanSyncPage .smSyncPending{font-size:15px;font-weight:900;border-radius:10px;padding:12px;text-align:center;margin-bottom:10px}
+#salesmanSyncPage .smSyncPending.ok{background:#E8F5E9;color:#1B7A34}
+#salesmanSyncPage .smSyncPending.warn{background:#FFF3E0;color:#E65100}
+#salesmanSyncPage .smSyncLast{font-size:13px;color:#666;text-align:center;margin-bottom:14px}
+#salesmanSyncPage .smBtn{width:100%;border:none;border-radius:12px;padding:16px;font-size:18px;font-weight:900;cursor:pointer}
+#salesmanSyncPage .smBtn:disabled{opacity:.65}
+#salesmanSyncPage .smGo{background:#1A8A3A;color:#fff}
+#salesmanSyncPage .smBack{background:#fff;color:#D32F2F;border:1.5px solid #D32F2F;margin-top:10px;font-size:17px}
+#salesmanSyncPage .smSyncStatus{display:none;border-radius:10px;padding:12px;font-size:14px;font-weight:800;margin-top:12px;line-height:1.4;word-break:break-word}
+#salesmanSyncPage .smSyncStatus.ok{background:#E8F5E9;color:#1B7A34}
+#salesmanSyncPage .smSyncStatus.err{background:#FDECEA;color:#C62828}
+#salesmanSyncPage .smNote{font-size:12px;color:#888;margin-top:12px;line-height:1.5}
+</style>
+<div id="salesmanSyncPage">
+  <div class="smHead"><h2>🔄 SYNC</h2><p id="smSyncWho"></p></div>
+  <div class="smBox">
+    <div id="smSyncPending" class="smSyncPending ok"></div>
+    <div id="smSyncLast" class="smSyncLast"></div>
+    <button type="button" id="smSyncBtn" class="smBtn smGo" onclick="smSyncNow()">🔄 SYNC NOW</button>
+    <div id="smSyncStatus" class="smSyncStatus"></div>
+    <button type="button" class="smBtn smBack" onclick="smSyncBack()">← BACK</button>
+    <p class="smNote">SYNC NOW se aapke phone ke orders aur customers cloud par chale jaate hain. Internet chalu hona chahiye.</p>
+  </div>
+</div>
+<script>
+/* ===== SALESMAN SYNC: menu ke bina seedha SYNC ===== */
+(function(){
+  var pg=document.getElementById('salesmanSyncPage'); if(!pg) return;
+  function $(i){ return document.getElementById(i); }
+  var mirror=false, lastMsg={t:'',ok:true};
+  function setStatus(t,ok){ var el=$('smSyncStatus'); el.style.display='block'; el.className='smSyncStatus '+(ok===false?'err':'ok'); el.textContent=t; }
+  function refresh(){
+    var n=0; try{ n=getUnsyncedCount(); }catch(e){}
+    var p=$('smSyncPending'); p.className='smSyncPending '+(n>0?'warn':'ok');
+    p.textContent = n>0 ? (n+' order abhi cloud par bhejna baaki hai') : 'Sab orders cloud par bhej diye gaye hain ✅';
+    var l=''; try{ l=localStorage.getItem('kalyan_sm_last_sync_v1')||''; }catch(e){}
+    $('smSyncLast').textContent = l ? ('Last sync: '+l) : 'Abhi tak sync nahi hua';
   }
-
-  /* ---------- Banner ---------- */
-  var bar=null, hideT=null;
-  function showBar(txt,bg,ms){
-    if(!bar){ bar=document.createElement('div'); bar.id='offlineBar'; bar.style.cssText='position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:9000;padding:10px 12px;border-radius:12px;color:#fff;font:700 14px/1.4 Arial,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;display:none'; document.body.appendChild(bar); }
-    clearTimeout(hideT); bar.style.background=bg; bar.textContent=txt; bar.style.display='block';
-    if(ms) hideT=setTimeout(function(){ bar.style.display='none'; }, ms);
-  }
-  function hideBar(){ if(bar) bar.style.display='none'; }
-  function pendingCount(){ try{ return getUnsyncedCount(); }catch(e){ return 0; } }
-  function offlineBanner(){ var n=pendingCount(); showBar('📴 Internet nahi hai — order phone me SAFE hai'+(n?' ('+n+' bhejna baki)':'')+'. Net aate hi apne aap chala jayega.', '#E65100'); }
-
-  /* ---------- Google Sheet queue (sirf offline me bane orders) ---------- */
-  function gsq(){ try{ return JSON.parse(_ls.getItem(GSQ)||'[]'); }catch(e){ return []; } }
-  function gsqSave(a){ try{ _setI.call(_ls,GSQ,JSON.stringify(a)); }catch(e){} }
-  function gsUrl(){ try{ return _ls.getItem('kalyan_gs_url_v2')||DEFAULT_GS_URL; }catch(e){ return ''; } }
-  function gsSend(o){
-    var url=gsUrl(); if(!url) return Promise.resolve();
-    var q='?dt='+encodeURIComponent(o.dt)+'&shop='+encodeURIComponent(o.shop)+'&mobile='+encodeURIComponent(o.mobile)+'&items='+encodeURIComponent(o.items)+'&total='+encodeURIComponent(o.total)+'&units='+encodeURIComponent(o.units)+'&orderNo='+encodeURIComponent(o.orderNo)+'&salesman='+encodeURIComponent(o.salesman)+'&paid='+encodeURIComponent(o.paid);
-    return fetch(url+q,{method:'GET',mode:'no-cors',keepalive:true});
-  }
-  var _origSave=window.saveOrderToSheet;
-  if(typeof _origSave==='function'){
-    window.saveOrderToSheet=function(shop,mobile,items,tot,units,orderNo){
-      var o=_origSave.apply(this,arguments);
-      try{ if(!navigator.onLine && o && o.orderNo){ var q=gsq(); if(q.indexOf(o.orderNo)<0){ q.push(o.orderNo); gsqSave(q); } offlineBanner(); } }catch(e){}
-      return o;
-    };
-  }
-
-  /* ---------- Auto-sync ---------- */
-  var busy=false;
-  async function syncPending(){
-    if(busy || !navigator.onLine) return; busy=true;
-    try{
-      var orders=[]; try{ orders=JSON.parse(_ls.getItem(OKEY)||'[]'); }catch(e){}
-      var sm={}; try{ sm=JSON.parse(_ls.getItem('kalyan_synced_v1')||'{}'); }catch(e){}
-      var todo=orders.filter(function(o){ return !sm[o.orderNo||'']; });
-      var gq=gsq();
-      if(!todo.length && !gq.length){ return; }
-      showBar('🔄 '+(todo.length||gq.length)+' order bhej rahe hain...', '#1565C0');
-      if(todo.length && getSB()){ for(var i=0;i<todo.length;i++){ if(!navigator.onLine) break; await pushOrderToSb(todo[i]); } }
-      if(gq.length){
-        var left=[];
-        for(var j=0;j<gq.length;j++){
-          var o=null; for(var k=0;k<orders.length;k++){ if(orders[k].orderNo===gq[j]){ o=orders[k]; break; } }
-          if(!o) continue;
-          try{ await gsSend(o); }catch(e){ left.push(gq[j]); }
-        }
-        gsqSave(left);
-      }
-      try{ updateSyncBadge(); }catch(e){}
-      var rem=pendingCount();
-      if(rem===0) showBar('✅ Sab orders send ho gaye', '#2E7D32', 3000); else showBar('⚠️ '+rem+' order abhi baki hain — thodi der me dobara koshish hogi', '#E65100', 4000);
-    }catch(e){ }
-    finally{ busy=false; }
-  }
-  window.syncPendingOrders=syncPending;
-
-  window.addEventListener('online', function(){ hideBar(); setTimeout(syncPending, 800); });
-  window.addEventListener('offline', function(){ offlineBanner(); });
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ if(navigator.onLine) syncPending(); else offlineBanner(); } });
-  setInterval(function(){ if(navigator.onLine) syncPending(); }, 60000);
-
-  /* ---------- Start ---------- */
-  restoreIfWiped();
-  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){} /* browser ko bolo: ye data mat udana */
-  setTimeout(function(){ if(!navigator.onLine) offlineBanner(); else syncPending(); }, 3500);
+  /* doSync / syncAllToSb jo status likhte hain, wo is page par bhi dikhao */
+  var _sbs=window.sbStatus;
+  window.sbStatus=function(t,ok){ if(mirror){ lastMsg={t:String(t),ok:ok}; try{ setStatus(t,ok); }catch(e){} } return (typeof _sbs==='function') ? _sbs.apply(this,arguments) : undefined; };
+  window.openSalesmanSync=function(){
+    var r=null; try{ r=getRole(); }catch(e){}
+    if(!r || r.role!=='salesman'){ alert('Ye option sirf Salesman ke liye hai'); return; }
+    try{ hideMainPagesForDetail(); }catch(e){}
+    $('smSyncWho').textContent='Salesman: '+(r.name||'');
+    $('smSyncStatus').style.display='none'; refresh();
+    pg.style.display='block'; try{ window.scrollTo(0,0); }catch(e){}
+  };
+  window.smSyncBack=function(){ pg.style.display='none'; try{ showTab('order'); }catch(e){} };
+  window.smSyncNow=async function(){
+    var btn=$('smSyncBtn'); if(btn.disabled) return;
+    btn.disabled=true; btn.textContent='⏳ Sync ho raha hai...'; lastMsg={t:'',ok:true}; mirror=true;
+    setStatus('⏳ Sync ho raha hai, thoda ruko...',true);
+    try{ await doSync(); }catch(e){ lastMsg={t:'❌ Sync fail: '+(e&&e.message||e),ok:false}; }
+    mirror=false; btn.disabled=false; btn.textContent='🔄 SYNC NOW';
+    var okDone = lastMsg.ok!==false && /^✅/.test(lastMsg.t);
+    var left=0; try{ left=getUnsyncedCount(); }catch(e){}
+    /* purana sync code network fail hone par bhi "SYNC DONE" likh deta hai - isliye pending orders khud check karte hain */
+    if(okDone && left>0){ setStatus('⚠️ '+left+' order cloud par nahi ja paye. Internet check karke dobara SYNC dabao.',false); }
+    else if(okDone){
+      var d=new Date(), t=d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+      try{ localStorage.setItem('kalyan_sm_last_sync_v1',t); }catch(e){}
+      setStatus(lastMsg.t,true);
+    } else if(lastMsg.ok===false){ setStatus(lastMsg.t,false); }
+    else if(/^⏳/.test(lastMsg.t)||!lastMsg.t){ setStatus('⚠️ Sync poora hua ya nahi, pakka nahi. Internet check karke dobara dabao.',false); }
+    refresh();
+  };
+  /* fresh screen: koi aur page khule to ye page chhup jaye */
+  var _st=window.showTab;
+  if(typeof _st==='function'){ window.showTab=function(){ pg.style.display='none'; return _st.apply(this,arguments); }; }
 })();
 </script>
 </body>
